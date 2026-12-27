@@ -1,0 +1,119 @@
+{
+  "python": {
+    "label": "Python", "version": "3.12", "image": "python:3.12-alpine",
+    "ext": "py", "source_exts": ["py"], "entry": "main.py",
+    "compile": null, "run": "python3 -B -u {entry}",
+    "env": { "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUNBUFFERED": "1" }
+  },
+  "c": {
+    "label": "C", "version": "gcc 13", "image": "gcc:13-bookworm",
+    "ext": "c", "source_exts": ["c"], "entry": "main.c",
+    "compile": "gcc -std=gnu17 -O2 -pipe -Wall -o main {sources} -lm", "run": "./main"
+  },
+  "cpp": {
+    "label": "C++", "version": "g++ 13 (C++20)", "image": "gcc:13-bookworm",
+    "ext": "cpp", "source_exts": ["cpp", "cc", "cxx"], "entry": "main.cpp",
+    "compile": "g++ -std=c++20 -O2 -pipe -Wall -o main {sources} -lm", "run": "./main"
+  },
+  "java": {
+    "label": "Java", "version": "21", "image": "eclipse-temurin:21-jdk",
+    "ext": "java", "source_exts": ["java"], "entry": "Main.java",
+    "compile": "javac -J-XX:+UseSerialGC -J-Xmx384m -encoding UTF-8 -d . {sources}",
+    "run": "java -XX:+UseSerialGC -XX:MaxRAMPercentage=70 -Xss16m -cp . {main}",
+    "min_memory_mb": 512, "compile_timeout_ms": 45000
+  },
+  "javascript": {
+    "label": "JavaScript (Node.js)", "version": "20", "image": "node:20-alpine",
+    "ext": "js", "source_exts": ["js", "mjs", "cjs"], "entry": "main.js",
+    "compile": null, "run": "node {entry}"
+  },
+  "typescript": {
+    "label": "TypeScript", "version": "5 (Node 20)", "image": "turnin-runner/typescript:5-node20",
+    "ext": "ts", "source_exts": ["ts"], "entry": "main.ts",
+    "compile": "tsc --target es2022 --module commonjs --moduleResolution node10 --lib es2022 --types node --typeRoots /opt/ts/node_modules/@types --strict --skipLibCheck --outDir out {sources}",
+    "run": "node out/{main}.js",
+    "min_memory_mb": 384, "compile_timeout_ms": 45000
+  },
+  "go": {
+    "label": "Go", "version": "1.22", "image": "golang:1.22-alpine",
+    "ext": "go", "source_exts": ["go"], "entry": "main.go",
+    "compile": "go build -o main {sources}", "run": "./main",
+    "env": { "GOCACHE": "/tmp/gocache", "GOPATH": "/tmp/gopath", "GO111MODULE": "off", "CGO_ENABLED": "0" },
+    "min_memory_mb": 512, "compile_timeout_ms": 60000
+  },
+  "rust": {
+    "label": "Rust", "version": "1.80", "image": "rust:1.80-alpine",
+    "ext": "rs", "source_exts": ["rs"], "entry": "main.rs",
+    "compile": "rustc --edition 2021 -O -o main {entry}", "run": "./main",
+    "min_memory_mb": 512, "compile_timeout_ms": 60000
+  },
+  "kotlin": {
+    "label": "Kotlin", "version": "2.0", "image": "turnin-runner/kotlin:2.0",
+    "ext": "kt", "source_exts": ["kt"], "entry": "Main.kt",
+    "compile": "kotlinc -nowarn -J-XX:+UseSerialGC -J-Xmx512m -include-runtime -d main.jar {sources}",
+    "run": "java -XX:+UseSerialGC -XX:MaxRAMPercentage=70 -jar main.jar",
+    "min_memory_mb": 768, "compile_timeout_ms": 90000
+  },
+  "csharp": {
+    "label": "C#", "version": "Mono 6.12 (C# 7)", "image": "mono:6.12",
+    "ext": "cs", "source_exts": ["cs"], "entry": "Main.cs",
+    "compile": "mcs -out:main.exe {sources}", "run": "mono main.exe",
+    "min_memory_mb": 384, "compile_timeout_ms": 45000
+  },
+  "ruby": {
+    "label": "Ruby", "version": "3.3", "image": "ruby:3.3-alpine",
+    "ext": "rb", "source_exts": ["rb"], "entry": "main.rb",
+    "compile": null, "run": "ruby {entry}"
+  },
+  "php": {
+    "label": "PHP", "version": "8.3", "image": "php:8.3-cli-alpine",
+    "ext": "php", "source_exts": ["php"], "entry": "main.php",
+    "compile": null, "run": "php -d display_errors=stderr -d memory_limit=-1 {entry}"
+  },
+  "r": {
+    "label": "R", "version": "4.4", "image": "r-base:4.4.1",
+    "ext": "R", "source_exts": ["r"], "entry": "main.R",
+    "compile": null, "run": "Rscript --vanilla {entry}",
+    "min_memory_mb": 256
+  },
+  "sql": {
+    "label": "SQL (SQLite)", "version": "3", "image": "turnin-runner/sqlite:3",
+    "ext": "sql", "source_exts": ["sql"], "entry": "main.sql",
+    "compile": null, "run": "sqlite3 -batch -bail -header -column :memory: \".read {entry}\""
+  },
+  "bash": {
+    "label": "Bash", "version": "5.2", "image": "bash:5.2",
+    "ext": "sh", "source_exts": ["sh"], "entry": "main.sh",
+    "compile": null, "run": "bash {entry}"
+  },
+  "haskell": {
+    "label": "Haskell", "version": "GHC 9.8", "image": "haskell:9.8",
+    "ext": "hs", "source_exts": ["hs"], "entry": "Main.hs",
+    "compile": "ghc -O1 -outputdir /tmp/ghc -o main {entry}", "run": "./main",
+    "min_memory_mb": 768, "compile_timeout_ms": 90000
+  },
+  "lua": {
+    "label": "Lua", "version": "5.4", "image": "turnin-runner/lua:5.4",
+    "ext": "lua", "source_exts": ["lua"], "entry": "main.lua",
+    "compile": null, "run": "lua5.4 {entry}"
+  },
+  "dart": {
+    "label": "Dart", "version": "3.4", "image": "dart:3.4",
+    "ext": "dart", "source_exts": ["dart"], "entry": "main.dart",
+    "compile": null, "run": "dart run --disable-analytics {entry}",
+    "env": { "PUB_CACHE": "/tmp/pub", "XDG_CONFIG_HOME": "/tmp/cfg" },
+    "min_memory_mb": 512
+  },
+  "scala": {
+    "label": "Scala", "version": "2.13", "image": "turnin-runner/scala:2.13",
+    "ext": "scala", "source_exts": ["scala"], "entry": "Main.scala",
+    "compile": "scalac -nowarn -J-XX:+UseSerialGC -J-Xmx512m -d out {sources}",
+    "run": "scala -J-XX:+UseSerialGC -J-Xmx384m -cp out {main}",
+    "min_memory_mb": 768, "compile_timeout_ms": 120000
+  },
+  "perl": {
+    "label": "Perl", "version": "5.40", "image": "perl:5.40-slim",
+    "ext": "pl", "source_exts": ["pl"], "entry": "main.pl",
+    "compile": null, "run": "perl {entry}"
+  }
+}

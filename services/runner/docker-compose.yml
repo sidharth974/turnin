@@ -1,0 +1,26 @@
+# Turnin code runner. Read docs/RUNNER.md first: mounting the Docker socket gives this service control of the host
+# Docker daemon. Deploy it on a dedicated VM, preferably with rootless Docker or gVisor (RUNNER_DOCKER_RUNTIME=runsc).
+services:
+  runner:
+    build: .
+    image: turnin-runner:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      RUNNER_WORK_DIR: /var/lib/turnin-runner
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"   # put a TLS reverse proxy (caddy/nginx) in front; do not expose plain HTTP
+    group_add:
+      - "${DOCKER_GID:-999}"             # numeric gid of the host 'docker' group (stat -c %g /var/run/docker.sock)
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Same absolute path on host and in the container: sandbox containers bind-mount it from the HOST daemon.
+      - /var/lib/turnin-runner:/var/lib/turnin-runner
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    pids_limit: 256

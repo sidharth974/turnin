@@ -1,0 +1,16 @@
+{
+  "name": "turnin-functions",
+  "private": true,
+  "type": "module",
+  "description": "Pure-logic tests and type checks for the Turnin edge functions (functions themselves run on Deno).",
+  "scripts": {
+    "test": "node --import tsx --test _shared/__tests__/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "@types/node": "^20.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
