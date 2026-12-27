@@ -28,6 +28,7 @@ const webAppUrl = env.SITE_WEB_APP_URL || cfg.webAppUrl;
 const repo = env.SITE_REPO || cfg.repo;
 const repoUrl = `https://github.com/${repo}`;
 const releasesUrl = `${repoUrl}/releases/latest`;
+const apkUrl = `${repoUrl}/releases/latest/download/turnin.apk`; // direct download of the newest release asset
 const placeholders = [];
 if (/example\.invalid/.test(baseUrl)) placeholders.push('baseUrl');
 if (/example\.invalid/.test(contactEmail)) placeholders.push('contactEmail');
@@ -42,7 +43,7 @@ const basePath = new URL(baseUrl).pathname.replace(/\/+$/, '');
 const host = new URL(baseUrl).host;
 const vars = {
   name: cfg.name, tagline: cfg.tagline, baseUrl, CONTACT_EMAIL: contactEmail, WEB_APP_URL: webAppUrl,
-  REPO_URL: repoUrl, RELEASES_URL: releasesUrl, OPERATOR: cfg.operatorName, UPDATED: cfg.lastUpdated,
+  REPO_URL: repoUrl, RELEASES_URL: releasesUrl, APK_URL: apkUrl, OPERATOR: cfg.operatorName, UPDATED: cfg.lastUpdated,
   YEAR: String(new Date().getFullYear()),
 };
 
