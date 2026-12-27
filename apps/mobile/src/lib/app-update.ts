@@ -102,53 +102,85 @@ export function dismissUpdate() {
 
 export const openDownloadPage = () => void Linking.openURL(release?.url ?? PAGE);
 
+type Found = { tag: string; url: string; size: number };
+
+/** Latest release via the GitHub API; falls back to the public releases feed (the API is rate-limited per IP). */
+async function fetchLatestRelease(): Promise<Found | null> {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
+    if (res.ok) {
+      const rel = (await res.json()) as { tag_name?: string; assets?: { name: string; size: number; browser_download_url: string }[] };
+      const asset = rel.assets?.find((a) => a.name.endsWith('.apk'));
+      if (rel.tag_name && asset) return { tag: rel.tag_name, url: asset.browser_download_url, size: asset.size };
+      return null;
+    }
+  } catch {
+    // fall through to the feed
+  }
+  try {
+    const res = await fetch(`https://github.com/${REPO}/releases.atom`);
+    if (!res.ok) return null;
+    const m = /releases\/tag\/([^"<]+)"/.exec(await res.text());
+    if (!m) return null;
+    const tag = decodeURIComponent(m[1]);
+    return { tag, url: `https://github.com/${REPO}/releases/download/${tag}/turnin.apk`, size: 0 };
+  } catch {
+    return null;
+  }
+}
+
+export type UpdateCheck = 'available' | 'up-to-date' | 'error' | 'busy';
+
+/**
+ * Checks the latest GitHub release and, if it is newer than the installed version, puts the banner into 'available'
+ * (or 'ready' when the APK is already downloaded). `force` ignores the "Later" snooze (used by the manual button).
+ */
+export async function checkForApkUpdate(force = false): Promise<UpdateCheck> {
+  if (Platform.OS !== 'android') return 'up-to-date';
+  const current = Constants.expoConfig?.version;
+  if (!current) return 'error';
+  if (state.kind !== 'idle') return state.kind === 'downloading' ? 'busy' : 'available';
+  const rel = await fetchLatestRelease();
+  if (!rel) return 'error';
+  if (!isNewerVersion(rel.tag, current)) {
+    void cleanOld();
+    return 'up-to-date';
+  }
+  if (!force) {
+    const snoozed = await AsyncStorage.getItem(SNOOZE_KEY).catch(() => null);
+    if (snoozed) {
+      const [v, until] = snoozed.split('|');
+      if (v === rel.tag && Number(until) > Date.now()) return 'available';
+    }
+  }
+  release = rel;
+  const version = rel.tag.replace(/^v/i, '');
+  const uri = apkPath(rel.tag);
+  void cleanOld(uri);
+  const have = await FileSystem.getInfoAsync(uri).catch(() => null);
+  if (state.kind !== 'idle') return 'available';
+  if (have && have.exists && rel.size > 0 && 'size' in have && have.size === rel.size) set({ kind: 'ready', tag: rel.tag, version, uri });
+  else set({ kind: 'available', tag: rel.tag, version, url: rel.url, size: rel.size });
+  return 'available';
+}
+
 /**
  * Native changes (icon, native modules, permissions) can't ship over the air, so the Android app checks the
  * latest GitHub release, downloads the new APK in the app, and opens Android's installer (one confirm tap).
+ * Checks at launch, whenever the app returns to the foreground, and every 30 minutes while it stays open.
  */
 export function useApkUpdatePrompt() {
   useEffect(() => {
     if (__DEV__ || Platform.OS !== 'android') return;
-    const current = Constants.expoConfig?.version;
-    if (!current) return;
-
-    const check = async () => {
-      if (state.kind !== 'idle') return;
-      try {
-        const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
-        if (!res.ok) return;
-        const rel = (await res.json()) as { tag_name?: string; assets?: { name: string; size: number; browser_download_url: string }[] };
-        const tag = rel.tag_name;
-        if (!tag || !isNewerVersion(tag, current)) {
-          void cleanOld();
-          return;
-        }
-        const snoozed = await AsyncStorage.getItem(SNOOZE_KEY);
-        if (snoozed) {
-          const [v, until] = snoozed.split('|');
-          if (v === tag && Number(until) > Date.now()) return;
-        }
-        const asset = rel.assets?.find((a) => a.name.endsWith('.apk'));
-        if (!asset) return;
-        release = { tag, url: asset.browser_download_url, size: asset.size };
-        const version = tag.replace(/^v/i, '');
-        const uri = apkPath(tag);
-        void cleanOld(uri);
-        const have = await FileSystem.getInfoAsync(uri);
-        if (state.kind !== 'idle') return;
-        if (have.exists && 'size' in have && have.size === asset.size) set({ kind: 'ready', tag, version, uri });
-        else set({ kind: 'available', tag, version, url: asset.browser_download_url, size: asset.size });
-      } catch {
-        // Offline or rate-limited: try again next time the app is opened.
-      }
-    };
-
-    const t = setTimeout(() => void check(), 4000);
-    const sub = AppState.addEventListener('change', (s) => {
-      if (s === 'active') void check();
+    const check = () => void checkForApkUpdate();
+    const t = setTimeout(check, 3000);
+    const every = setInterval(check, 30 * 60 * 1000);
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st === 'active') check();
     });
     return () => {
       clearTimeout(t);
+      clearInterval(every);
       sub.remove();
     };
   }, []);

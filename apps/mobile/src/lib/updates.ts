@@ -25,9 +25,17 @@ export function useAutoUpdate() {
         busy = false;
       }
     };
+    // Check at launch too (the bundle is also fetched in the background by expo-updates itself, but that only takes
+    // effect on the next launch), whenever the app returns to the foreground, and every 30 minutes while open.
+    const t = setTimeout(() => void sync(), 2000);
+    const every = setInterval(() => void sync(), 30 * 60 * 1000);
     const sub = AppState.addEventListener('change', (s) => {
       if (s === 'active') void sync();
     });
-    return () => sub.remove();
+    return () => {
+      clearTimeout(t);
+      clearInterval(every);
+      sub.remove();
+    };
   }, []);
 }

@@ -28,6 +28,8 @@ jobs:
     steps:
       - name: Check configuration
         id: cfg
+        # Runs before checkout, so apps/mobile does not exist yet: override the job's working directory.
+        working-directory: .
         run: |
           if [ -z "$EXPO_TOKEN" ]; then echo "EXPO_TOKEN not set: skipping OTA update."; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4

@@ -16,7 +16,7 @@ export default function LoginScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={{ paddingTop: insets.top + (isWide ? 28 : 20), paddingHorizontal: isWide ? 48 : 24, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <Logo size={24} color={colors.accent} markColor={colors.onAccent} />
+        <Logo size={32} color={colors.accent} markColor={colors.onAccent} />
         <Text size={16} weight="medium">
           Turnin
         </Text>

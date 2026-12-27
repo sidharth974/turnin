@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="Turnin">
-  <rect width="100" height="100" fill="#0A0A0A"/>
-  <path fill="#FFFFFF" d="M22.0 20.0L55.0 20.0L55.0 35.0L22.0 35.0Z"/>
-  <path fill="#FFFFFF" d="M40.0 20.0L55.0 20.0L55.0 78.0L40.0 78.0Z"/>
-  <circle fill="#FFFFFF" cx="69.3" cy="28.1" r="8.9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" role="img" aria-label="Turnin">
+  <rect width="64" height="64" fill="#0A0A0A"/>
+  <path fill="#FFFFFF" d="M14 14L35 14L35 23L14 23Z"/>
+  <path fill="#FFFFFF" d="M26 14L35 14L35 51L26 51Z"/>
+  <circle fill="#FFFFFF" cx="44.5" cy="19.5" r="5.5"/>
 </svg>

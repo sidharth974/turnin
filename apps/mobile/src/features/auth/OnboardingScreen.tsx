@@ -98,7 +98,7 @@ export function OnboardingScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={{ paddingTop: insets.top + (isWide ? 28 : 20), paddingHorizontal: isWide ? 48 : 24, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <Logo size={24} color={colors.accent} markColor={colors.onAccent} />
+        <Logo size={32} color={colors.accent} markColor={colors.onAccent} />
         <Text size={16} weight="medium" style={{ flex: 1 }}>
           Turnin
         </Text>
@@ -165,7 +165,7 @@ export function OnboardingScreen() {
               {notRegistered ? (
                 <FadeRise index={0}>
                   <View accessibilityRole="alert" style={{ gap: 10, padding: 18, borderRadius: radius.card, borderWidth: HAIRLINE, borderColor: colors.border, backgroundColor: colors.surface2 }}>
-                    <Text size={15} weight="medium">
+                    <Text size={14} weight="medium">
                       We could not find your institution
                     </Text>
                     <Text variant="meta" color="muted">

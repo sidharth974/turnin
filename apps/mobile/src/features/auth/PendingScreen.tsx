@@ -21,7 +21,7 @@ export function PendingScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={{ paddingTop: insets.top + 24, paddingHorizontal: 24, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <Logo size={24} color={colors.accent} markColor={colors.onAccent} />
+        <Logo size={32} color={colors.accent} markColor={colors.onAccent} />
         <Text size={16} weight="medium">
           Turnin
         </Text>
