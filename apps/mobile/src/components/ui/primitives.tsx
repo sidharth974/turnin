@@ -15,6 +15,16 @@ export const HAIRLINE = Platform.OS === 'web' ? 0.5 : StyleSheet.hairlineWidth;
 
 export const PadContext = createContext<number>(GUTTER);
 
+/**
+ * True inside a bleeding `ListGroup` (its children are pulled out to the screen edges by -pad). Non-row content there
+ * (empty states, notes, skeletons) uses `useBleedInset()` to put the screen padding back, so text never leaves the page margin.
+ */
+export const BleedContext = createContext<boolean>(false);
+export function useBleedInset(): number {
+  const pad = useContext(PadContext);
+  return useContext(BleedContext) ? pad : 0;
+}
+
 /** Light haptic tick; silently ignored on web / unsupported devices. */
 export const tick = () => {
   if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
@@ -256,8 +266,9 @@ export function Divider({ inset = 0 }: { inset?: number }) {
 
 /** Small muted helper text. */
 export function Note({ children, style, align }: { children: ReactNode; style?: StyleProp<ViewStyle>; align?: 'center' | 'right' }) {
+  const inset = useBleedInset();
   return (
-    <View style={style}>
+    <View style={[inset ? { paddingHorizontal: inset } : null, style]}>
       <Text variant="caption" color="muted" align={align}>
         {children}
       </Text>

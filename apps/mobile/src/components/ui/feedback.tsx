@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Animated, Easing, View, type DimensionValue, type StyleProp, type ViewStyle } from 'react-native';
 
 import { USE_NATIVE_DRIVER, useReducedMotion } from '@/components/ui/motion';
-import { Button } from '@/components/ui/primitives';
+import { Button, useBleedInset } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { errorMessage } from '@/lib/errors';
 import { useTheme } from '@/theme/theme-provider';
@@ -12,8 +12,9 @@ import { radius } from '@/theme/tokens';
 /** Friendly empty list / empty tab. Always say what the area is for and what to do next (`action`). Quiet: a small line icon, no bubble. */
 export function EmptyState({ title, message, icon: Icon = Inbox, action, compact }: { title: string; message?: string; icon?: LucideIcon; action?: ReactNode; compact?: boolean }) {
   const { colors } = useTheme();
+  const inset = useBleedInset();
   return (
-    <View accessibilityRole="summary" style={{ alignItems: 'center', paddingVertical: compact ? 24 : 48, paddingHorizontal: 24, gap: 8 }}>
+    <View accessibilityRole="summary" style={{ alignItems: 'center', paddingVertical: compact ? 24 : 48, paddingHorizontal: 24 + inset, gap: 8 }}>
       <Icon size={20} color={colors.muted} strokeWidth={1.5} />
       <Text size={18} lineHeight={26} weight="regular" align="center" accessibilityRole="header" style={{ marginTop: 4 }}>
         {title}
@@ -31,8 +32,9 @@ export function EmptyState({ title, message, icon: Icon = Inbox, action, compact
 /** Failed load. Pass the thrown `error` (or a `message`) and `onRetry` (usually `query.refetch`). */
 export function ErrorState({ error, message, onRetry }: { error?: unknown; message?: string; onRetry?: () => void }) {
   const { colors } = useTheme();
+  const inset = useBleedInset();
   return (
-    <View accessibilityRole="alert" style={{ alignItems: 'center', paddingVertical: 48, paddingHorizontal: 24, gap: 8 }}>
+    <View accessibilityRole="alert" style={{ alignItems: 'center', paddingVertical: 48, paddingHorizontal: 24 + inset, gap: 8 }}>
       <CircleAlert size={16} color={colors.danger} strokeWidth={1.5} />
       <Text size={18} lineHeight={26} weight="regular" align="center" style={{ marginTop: 4 }}>
         Something went wrong
@@ -85,8 +87,9 @@ export function Skeleton({ width = '100%', height = 16, round = radius.thumb, st
 
 /** List placeholder: `count` rows with an avatar-sized lead and two text lines. */
 export function SkeletonRows({ count = 4 }: { count?: number }) {
+  const inset = useBleedInset();
   return (
-    <View accessibilityRole="progressbar" accessibilityLabel="Loading" style={{ paddingVertical: 4 }}>
+    <View accessibilityRole="progressbar" accessibilityLabel="Loading" style={{ paddingVertical: 4, paddingHorizontal: inset }}>
       {Array.from({ length: count }, (_, i) => (
         <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 60, paddingVertical: 10 }}>
           <Skeleton width={32} height={32} round={16} />

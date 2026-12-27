@@ -17,8 +17,21 @@ const json = (status, body, extra = {}) => ({ status, headers: { ...CORS, 'conte
  * `role` is one of the harness roles; anon/new/pending/broken are the auth-state screens.
  */
 export function createBackend({ fixtures, role, theme, accent }) {
-  const dataRole = role === 'student' ? 'student' : role === 'admin' ? 'admin' : 'prof';
+  const dataRole = role === 'student' || role === 'student-idle' ? 'student' : role === 'admin' ? 'admin' : 'prof';
   const tables = fixtures.buildTables(dataRole, theme, accent);
+  if (role === 'prof-new') for (const k of ['v_courses', 'v_assignments', 'v_roster', 'v_course_members', 'v_submissions', 'v_doubts', 'v_regrades', 'v_cases', 'v_agenda', 'v_notifications', 'v_grade_book', 'v_class_health']) tables[k] = [];
+  if (role === 'prof-zero') {
+    // Everything graded and answered, nothing waiting.
+    tables.v_assignments = tables.v_assignments.map((a) => ({ ...a, graded_count: a.submitted_count }));
+    tables.v_doubts = tables.v_doubts.map((d) => ({ ...d, status: 'resolved' }));
+    tables.v_regrades = tables.v_regrades.map((r) => ({ ...r, status: 'accepted' }));
+    tables.v_cases = tables.v_cases.map((c) => ({ ...c, status: 'resolved' }));
+    tables.v_notifications = [];
+  }
+  if (role === 'student-idle') {
+    tables.v_assignments = tables.v_assignments.map((a) => ({ ...a, my_status: a.my_status === 'missing' || a.my_status === 'draft' || a.my_status === 'returned' ? 'submitted' : a.my_status }));
+    tables.v_my_stats = tables.v_my_stats.map((s) => ({ ...s, due_this_week: 0, open_doubts: 0 }));
+  }
   if (role === 'new') tables.v_me = [];
   if (role === 'pending') tables.v_me = [{ ...tables.v_me[0], status: 'pending' }];
   const ctx = { role: dataRole, theme, accent, tables };

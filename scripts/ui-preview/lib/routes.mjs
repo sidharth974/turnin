@@ -2,7 +2,7 @@
 import { readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 
-export const ROLES = ['student', 'prof', 'admin', 'anon', 'new', 'pending', 'broken'];
+export const ROLES = ['student', 'student-idle', 'prof', 'prof-zero', 'prof-new', 'admin', 'anon', 'new', 'pending', 'broken'];
 
 export function routesFor(role, IDS) {
   const c = IDS.course, a = IDS.assignment, s = IDS.submission, d = IDS.doubt, g = IDS.group;
@@ -50,6 +50,9 @@ export function routesFor(role, IDS) {
     ];
     return role === 'admin' ? ['/admin', ...prof] : prof;
   }
+  // Home-screen states: a professor with courses but nothing waiting, a brand-new professor, a student with nothing due.
+  if (role === 'student-idle') return ['/student/home'];
+  if (role === 'prof-zero' || role === 'prof-new') return ['/prof/home'];
   if (role === 'anon') return ['/login', '/auth-callback'];
   if (role === 'new') return ['/onboarding'];
   if (role === 'pending') return ['/pending'];

@@ -32,3 +32,29 @@ export function useNeedsReview() {
     .sort((x, y) => y.waiting - x.waiting);
   return { ...q, rows, totalWaiting: rows.reduce((s, x) => s + x.waiting, 0) };
 }
+
+export type CaseLite = { id: string; submission_id: string; assignment_title: string; student_name: string; status: 'open' | 'responded'; created_at: string };
+
+/** Integrity cases that are not resolved yet (professor). `responded` = the student answered, so it waits for you. A missing view counts as none. */
+export function useOpenCases() {
+  return useQuery({
+    queryKey: ['prof-open-cases'] as const,
+    queryFn: async (): Promise<CaseLite[]> => {
+      try {
+        return await readRows<CaseLite>(view('v_cases').neq('status', 'resolved').order('created_at', { ascending: true }).limit(100));
+      } catch {
+        return [];
+      }
+    },
+  });
+}
+
+export type FeedbackLite = { id: string; assignment_id: string; score: number | null; grade_published_at: string; my_status: string };
+
+/** My latest published grades, newest first (student). */
+export function useRecentFeedback(limit = 4) {
+  return useQuery({
+    queryKey: ['my-recent-feedback', limit] as const,
+    queryFn: () => readRows<FeedbackLite>(view('v_my_submissions').not('grade_published_at', 'is', null).order('grade_published_at', { ascending: false }).limit(limit)),
+  });
+}

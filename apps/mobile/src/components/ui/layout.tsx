@@ -10,7 +10,7 @@ import { MenuButton, type MenuEntry } from '@/components/ui/popover';
 import { previewFlag } from '@/lib/preview-flags';
 import { useUnreadCount } from '@/lib/api/badge';
 import { useHover } from '@/components/ui/motion';
-import { Divider, HAIRLINE, IconButton, PadContext } from '@/components/ui/primitives';
+import { BleedContext, Divider, HAIRLINE, IconButton, PadContext } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { breakpointFor, type Breakpoint } from '@/lib/layout';
 import { useTheme } from '@/theme/theme-provider';
@@ -255,14 +255,17 @@ export function ListGroup({ children, bleed = true }: { children: ReactNode; /**
   const pad = useContext(PadContext);
   const items = Children.toArray(children).filter(Boolean);
   return (
-    <View style={bleed ? { marginHorizontal: -pad } : null}>
-      {items.map((c, i) => (
-        <Fragment key={isValidElement(c) && c.key != null ? c.key : i}>
-          {i > 0 ? <Divider inset={pad} /> : null}
-          {c}
-        </Fragment>
-      ))}
-    </View>
+    <BleedContext.Provider value={bleed}>
+      <View style={bleed ? { marginHorizontal: -pad } : null}>
+        {items.map((c, i) => (
+          <Fragment key={isValidElement(c) && c.key != null ? c.key : i}>
+            {i > 0 ? <Divider inset={pad} /> : null}
+            {/* plain text is not a row: give them the page padding back so they align with the heading */}
+            {bleed && isValidElement(c) && c.type === Text ? <View style={{ paddingHorizontal: pad }}>{c}</View> : c}
+          </Fragment>
+        ))}
+      </View>
+    </BleedContext.Provider>
   );
 }
 

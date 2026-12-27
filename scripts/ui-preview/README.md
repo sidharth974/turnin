@@ -34,7 +34,7 @@ node scripts/ui-preview/run.mjs --role student --list                           
 node scripts/ui-preview/run.mjs --role admin --route-check                             # smoke test, exit 1 on any problem
 ```
 
-Options: `--role student|prof|admin|anon|new|pending|broken`, `--all`, `--routes a,b` (query strings allowed),
+Options: `--role student|prof|admin|anon|new|pending|broken` (home-screen states: `student-idle`, `prof-zero`, `prof-new`), `--all`, `--routes a,b` (query strings allowed),
 `--out DIR` (default `/private/tmp/claude-502/s/402026664366/scratchpad/preview/<role>`), `--widths 1440,390`,
 `--themes light,dark`, `--accent indigo|teal|forest|amber|rose|slate`, `--route-check`, `--viewport-only`
 (default captures the whole scrollable page by growing the viewport up to 6000 px), `--strict` (console warnings fail too),

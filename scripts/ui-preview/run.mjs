@@ -11,7 +11,7 @@ import { serveDist } from './lib/static-server.mjs';
 const DEFAULT_OUT = '/private/tmp/claude-502/s/402026664366/scratchpad/preview';
 const HELP = `Usage: node scripts/ui-preview/run.mjs --role <${ROLES.join('|')}> [--all | --routes a,b,c] [options]
 
-  --role         student | prof | admin (signed-in) or anon | new | pending | broken (auth-state screens)
+  --role         student | prof | admin (signed-in; also student-idle, prof-zero, prof-new = home-screen states) or anon | new | pending | broken (auth-state screens)
   --all          every route of the role (see README for the list; --list prints it)
   --routes       comma separated paths (query strings allowed, e.g. /doubts?course=<id>)
   --out DIR      screenshot directory (default ${DEFAULT_OUT}/<role>)

@@ -215,4 +215,6 @@ Use `QueryBoundary` (above) or hand-roll: `isLoading` -> `SkeletonRows`/`Skeleto
 - `ScreenScaffold` props: `right` (one contextual icon), `menu` (⋮ items: `{label, icon, onPress, disabled, danger, hint}` or `{ separator: true }`), `panel` (`{title, icon?, children, actions?, defaultOpen?, badge?, open?, onOpenChange?}`: right drawer, docked on wide).
 - Use `confirm()` for destructive confirmations (renders `Dialog`), `Dialog`/`Stepper` for multi-step flows, `SidePanel` instead of `Sheet` for filters and settings, `SelectField` for choices, `ToggleRow`/`Switch` for settings.
 - UI harness flags (preview builds only): `?drawer=left`, `?panel=open`, `?menu=open`, `?dialog=confirm|steps`.
+- Home (both roles): `features/home/*` shared parts; professor home = summary, quick actions, Needs attention (grade, doubts, regrades, integrity cases; all-zero collapses to one calm line), This week strip + due list, courses and recent activity in the right rail, and a numbered first-run guide for a new professor. Student home = next up, week strip, courses, recent feedback, doubts.
+- Preview roles for the home states: `--role prof-zero` (nothing waiting), `prof-new` (no courses), `student-idle` (nothing due).
 - Profile: appearance (theme select, accent option cards) and notification toggles live in its right panel; Android shows "Check for updates".
