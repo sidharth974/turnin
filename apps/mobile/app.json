@@ -2,7 +2,7 @@
   "expo": {
     "name": "Turnin",
     "slug": "turnin",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "turnin",
@@ -17,6 +17,7 @@
     },
     "android": {
       "package": "com.turnin.app",
+      "permissions": ["android.permission.REQUEST_INSTALL_PACKAGES"],
       "predictiveBackGestureEnabled": false,
       "adaptiveIcon": {
         "backgroundColor": "#3F4BD8",

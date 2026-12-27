@@ -10,6 +10,9 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppDialogHost } from '@/components/ui/dialog';
 import { registerForPush, usePushLinks } from '@/lib/push';
 import { queryClient } from '@/lib/query';
+import { UpdateBanner } from '@/components/update-banner';
+import { useApkUpdatePrompt } from '@/lib/app-update';
+import { useAutoUpdate } from '@/lib/updates';
 import { AuthProvider, useAuth } from '@/providers/auth-provider';
 import { ProfileProvider, useProfile } from '@/providers/profile-provider';
 import { ToastProvider } from '@/providers/toast-provider';
@@ -71,6 +74,8 @@ function RootStack() {
 }
 
 export default function RootLayout() {
+  useAutoUpdate();
+  useApkUpdatePrompt();
   const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold });
   if (!fontsLoaded) return null;
   return (
@@ -85,6 +90,7 @@ export default function RootLayout() {
                     <RootStack />
                   </TourProvider>
                   <AppDialogHost />
+                  <UpdateBanner />
                 </ProfileProvider>
               </ToastProvider>
             </AuthProvider>
