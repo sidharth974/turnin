@@ -1,24 +1,29 @@
-<!--meta {"title":"Get Turnin","description":"Use Turnin on the web, install the Android app from GitHub Releases, or wait for the App Store and Google Play listings, which are not live yet.","ogTitle":"Get Turnin"}-->
-<section class="page-hero"><div class="wrap">
-  <p class="eyebrow rv">Download</p>
-  <h1 class="rv">One app. <em>Wherever</em> you hand things in.</h1>
-  <p class="lede rv">The web app works in any modern browser. The Android app is distributed directly. Store listings are not live yet, and we would rather say that than show a badge you cannot use.</p>
+<!--meta {"title":"Download","description":"Open the Turnin web app in any browser, or install the Android app from GitHub Releases. iPhone and Google Play listings are coming soon.","ogTitle":"One app, wherever you hand things in"}-->
+<section class="page-hero"><span class="blob a"></span><span class="blob b"></span><div class="wrap">
+  <span class="pill">{{icon:download}}Get Turnin</span>
+  <h1>One app. Wherever you <em>hand things in.</em></h1>
+  <p class="lead">The web app works in any modern browser. The Android app is distributed directly. Store listings are not live yet, and we would rather say so than show a badge you cannot use.</p>
 </div></section>
 
-<section class="sec" style="padding-top:20px"><div class="wrap">
-  <div class="dl" data-stagger>
-    <article class="card tile"><div class="ico">{{icon:globe}}</div><h3>Web app</h3><p>Everything, including the Code Lab, in your browser. Works on laptops, tablets and phones. Sign in and your courses appear.</p><a class="btn btn-primary" href="{{WEB_APP_URL}}" data-magnetic rel="noopener">Open the web app {{icon:arrow-up-right}}</a></article>
-    <article class="card tile"><div class="ico">{{icon:smartphone}}</div><h3>Android (APK)</h3><p>Download the latest release from GitHub. It is a single <code>.apk</code> file. Allow installs from your browser or file manager when Android asks, then open it. The app checks for newer releases itself.</p><a class="btn" href="{{RELEASES_URL}}" data-magnetic rel="noopener">GitHub Releases {{icon:arrow-up-right}}</a></article>
-    <article class="card tile"><div class="ico">{{icon:store}}</div><h3>App Store and Google Play</h3><p>Store listings are <strong>coming soon</strong>. Until then, iPhone and iPad users can use the web app in Safari.</p><span class="soon">{{icon:clock}} Coming soon</span></article>
+<section><div class="wrap">
+  <div class="split">
+    <div class="card reveal"><div class="ico a">{{icon:globe}}</div><h3 style="font-family:var(--serif);font-size:24px;margin-top:16px">Web app</h3>
+      <p>Everything, including the Code Lab, in your browser on laptops, tablets and phones. Sign in and your courses appear.</p>
+      <p style="margin-top:16px"><a class="btn primary" href="{{WEB_APP_URL}}">{{icon:arrow-up-right}}Open web app</a></p></div>
+    <div class="card reveal" style="--d:.08s"><div class="ico b">{{icon:smartphone}}</div><h3 style="font-family:var(--serif);font-size:24px;margin-top:16px">Android (APK)</h3>
+      <p>Download the latest release from GitHub. It is a single .apk file. Allow installs from your browser or file manager when Android asks, then open it.</p>
+      <p style="margin-top:16px"><a class="btn secondary" href="{{RELEASES_URL}}">{{icon:download}}GitHub Releases</a></p></div>
   </div>
-  <div class="callout rv" style="margin-top:28px;max-width:46em"><p><strong>Install from the official page only.</strong> Get the APK from the releases link above, which is the repository this site links to, and from nowhere else. An APK from a chat group or a file-sharing site could be modified.</p></div>
+  <p class="soon reveal" style="margin-top:20px"><span><b>iPhone and iPad:</b> coming soon. Use the web app in Safari today.</span><span><b>Google Play:</b> coming soon.</span></p>
+  <div class="note reveal">{{icon:lock}}<span>Install from the official Releases page only. An APK from a chat group or a file-sharing site could be modified. To update, install the newer release over the old one.</span></div>
 </div></section>
 
-<section class="sec alt"><div class="wrap">
-  <div class="sec-head rv"><h2>Getting started</h2></div>
-  <ol class="steps" data-stagger>
-    <li><div><h3>Students</h3><p>Ask your professor to add you to the course roster with the email or phone you will sign in with. Sign in, confirm your details, and the course appears.</p></div></li>
-    <li><div><h3>Professors</h3><p>Sign up with your institution email. Once approved you can create courses, add a roster and publish assignments.</p></div></li>
-    <li><div><h3>Institutions</h3><p>Turnin is run per institution, with the allowed email domains and available code languages configured by the operator. Contact <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> to talk about your college.</p></div></li>
-  </ol>
+<section><div class="wrap">
+  <div class="eyebrow reveal">Getting started</div>
+  <h2 class="reveal">Who you are decides the first step</h2>
+  <div class="grid three" style="margin-top:22px">
+    <div class="card reveal"><div class="ico a">{{icon:graduation-cap}}</div><h3>Students</h3><p>Ask your professor to add you to the roster with the email or phone you will sign in with. Sign in and the course appears.</p></div>
+    <div class="card reveal" style="--d:.08s"><div class="ico c">{{icon:presentation}}</div><h3>Professors</h3><p>Sign up and wait for approval. Then create courses, add a roster and publish assignments.</p></div>
+    <div class="card reveal" style="--d:.16s"><div class="ico f">{{icon:building-2}}</div><h3>Institutions</h3><p>Turnin is configured per institution. <a href="mailto:{{CONTACT_EMAIL}}">Get in touch</a> to talk about your college.</p></div>
+  </div>
 </div></section>

@@ -1,47 +1,48 @@
-<!--meta {"title":"Code Lab","description":"Write, run and test code in any of 20+ languages inside the app. Paste is blocked and logged, tests run in a locked-down container with no network.","ogTitle":"Code assignments, in the app"}-->
-<section class="page-hero"><div class="wrap">
-  <p class="eyebrow rv">Code Lab</p>
-  <h1 class="rv">Write it, run it, test it. <em>Where it is assigned.</em></h1>
-  <p class="lede rv">Code assignments usually mean a local setup, a screenshot, a zip file and a prayer. In Turnin the editor, the compiler and the tests are part of the assignment itself, on web and mobile.</p>
+<!--meta {"title":"Code Lab","description":"Write, run and test code inside the assignment: starter files, visible and hidden tests, 20+ languages, paste blocked and logged, no network in the sandbox.","ogTitle":"Write it. Run it. Test it."}-->
+<section class="page-hero"><span class="blob a"></span><span class="blob b"></span><div class="wrap">
+  <span class="pill">{{icon:code}}Code Lab</span>
+  <h1>Write it, run it, <em>test it.</em></h1>
+  <p class="lead">Code assignments usually mean a local setup, a screenshot, a zip file and a prayer. In Turnin the editor, the runner and the tests are part of the assignment, on web and mobile.</p>
+  <div class="cta"><a class="btn primary" href="{{WEB_APP_URL}}">{{icon:arrow-up-right}}Open web app</a><a class="btn secondary" href="integrity.html">How integrity works</a></div>
 </div></section>
 
-<section class="sec" style="padding-top:20px"><div class="wrap split">
-  <div class="rv">{{scene:codelab-js}}</div>
-  <div class="copy">
-    <h2 class="rv">What a student sees</h2>
-    <ul class="ticks rv">
-      <li>{{icon:check}}<span>A starter file from the professor, ready to edit.</span></li>
-      <li>{{icon:check}}<span><strong>Run</strong> with your own input as often as you like. Free runs are rate-limited to keep the runners fair.</span></li>
-      <li>{{icon:check}}<span><strong>Test</strong> against the visible cases and see exactly which fail.</span></li>
-      <li>{{icon:check}}<span><strong>Submit</strong> to run every case, hidden ones included, and save a receipt.</span></li>
-    </ul>
-    <p class="rv">The scene on the left is an illustration: the student types a solution, a paste is refused, two tests fail on an off-by-one, and typing the fix turns them green.</p>
+<section><div class="wrap">
+  <div class="eyebrow reveal">What a student sees</div>
+  <h2 class="reveal">Everything in the editor</h2>
+  <div class="grid core" style="margin-top:22px">
+    <div class="card reveal"><div class="ico a">{{icon:file-code}}</div><h3>Starter files</h3><p>A starting point from the professor, ready to edit.</p></div>
+    <div class="card reveal" style="--d:.08s"><div class="ico b">{{icon:play}}</div><h3>Run with your own input</h3><p>As often as you like. Free runs are rate-limited to keep the runners fair.</p></div>
+    <div class="card reveal" style="--d:.16s"><div class="ico d">{{icon:list-checks}}</div><h3>Visible tests</h3><p>See exactly which cases fail before you hand in.</p></div>
+    <div class="card reveal" style="--d:.24s"><div class="ico f">{{icon:lock}}</div><h3>Hidden tests</h3><p>They run when you submit. Their inputs and answers never reach your device.</p></div>
   </div>
+  <h3 class="more-h reveal">Languages. Each institution switches on the ones it needs.</h3>
+  <ul class="more langs reveal">{{macro:lang-grid}}</ul>
 </div></section>
 
-<section class="sec alt"><div class="wrap">
-  <div class="sec-head rv"><p class="eyebrow"><b>20+</b> languages</p><h2>Any language the course teaches.</h2><p>The runner ships with {{macro:lang-count}} languages. Each institution switches on the ones it needs, and each assignment can restrict the choice further.</p></div>
-  <ul class="lang-grid rv">{{macro:lang-grid}}</ul>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="sec-head rv"><p class="eyebrow"><b>How</b> it works</p><h2>From keystroke to grade.</h2></div>
-  <ol class="steps" data-stagger>
-    <li><div><h3>The professor sets the problem</h3><p>Starter files, allowed languages, time and memory limits, visible tests that students can see and hidden tests that they cannot, each with its own points and comparison mode (exact, trimmed or token-wise).</p></div></li>
-    <li><div><h3>The student writes in the editor</h3><p>A full code editor with syntax highlighting. Paste is blocked inside it. Each blocked attempt is counted and shown to the professor.</p></div></li>
-    <li><div><h3>The code runs in a sandbox</h3><p>Every run starts a fresh container with no network, a read-only filesystem, no extra privileges, a hard time limit and a memory cap. Output is capped, so a runaway print loop cannot flood anything.</p></div></li>
-    <li><div><h3>Results come back, carefully</h3><p>Students see their own output and which visible tests passed. Hidden test inputs and expected outputs are never sent to the student's device, only whether they passed, if the professor allows it.</p></div></li>
-    <li><div><h3>Submitting is a snapshot</h3><p>Submitting saves the files, runs the full test suite and stores an immutable version with a receipt. The score appears to the student only when the professor publishes grades.</p></div></li>
+<section><div class="wrap">
+  <div class="eyebrow reveal">How it works</div>
+  <h2 class="reveal">From keystroke to grade</h2>
+  <ol class="steps reveal" style="margin-top:22px">
+    <li><h3>Professor sets the problem</h3><p>Starter files, allowed languages, time and memory limits, and tests with points and comparison modes.</p></li>
+    <li><h3>Student writes in the editor</h3><p>Syntax highlighting, paste blocked. Each blocked attempt is counted and shown to the professor.</p></li>
+    <li><h3>Code runs in a sandbox</h3><p>A fresh container per run: no network, read-only filesystem, a hard time limit, a memory cap and capped output.</p></li>
+    <li><h3>Submit is a snapshot</h3><p>Files saved, full suite run, an immutable version stored with a receipt. The score shows when grades publish.</p></li>
   </ol>
 </div></section>
 
-<section class="sec alt"><div class="wrap">
-  <div class="sec-head rv"><h2>About "no copy and paste"</h2><p>We would rather be exact about this than make a bigger claim.</p></div>
-  <div class="compare">
-    <div class="card"><h3>What Turnin does</h3><ul class="ticks"><li>{{icon:check}}<span>Blocks paste and drop inside the editor and logs each attempt.</span></li><li>{{icon:check}}<span>Notices text that appeared without matching keystrokes and records it as "unexplained" characters.</span></li><li>{{icon:check}}<span>Keeps a revision history, so a professor can replay how the code grew.</span></li><li>{{icon:check}}<span>Compares the finished code with the rest of the cohort.</span></li></ul></div>
-    <div class="card"><h3>What nobody can promise</h3><ul class="ticks no"><li>{{icon:x}}<span>A person can still read from another screen and retype it. Similarity review and edit replay exist for exactly that.</span></li><li>{{icon:x}}<span>No tool can prove who wrote something. Turnin shows evidence; a professor weighs it.</span></li><li>{{icon:x}}<span>Turnin does not claim to detect AI-written text.</span></li></ul></div>
+<section><div class="wrap">
+  <div class="eyebrow reveal">About "no copy and paste"</div>
+  <h2 class="reveal">Exact, not exaggerated</h2>
+  <div class="compare" style="margin-top:22px">
+    <div class="card reveal"><h3>What Turnin does</h3><ul class="ticks">
+      <li>{{icon:check}}<span>Blocks paste and drop inside the editor and logs each attempt</span></li>
+      <li>{{icon:check}}<span>Notices text that appeared without matching keystrokes</span></li>
+      <li>{{icon:check}}<span>Keeps a revision history so a professor can replay how the code grew</span></li>
+      <li>{{icon:check}}<span>Compares finished code with the rest of the cohort</span></li></ul></div>
+    <div class="card reveal no" style="--d:.08s"><h3>What nobody can promise</h3><ul class="ticks">
+      <li>{{icon:x}}<span>Someone can still read from another screen and retype. Similarity review and replay exist for that</span></li>
+      <li>{{icon:x}}<span>No tool can prove who wrote something. Turnin shows evidence and a professor weighs it</span></li>
+      <li>{{icon:x}}<span>Turnin does not claim to detect AI-written text</span></li></ul></div>
   </div>
-  <p class="rv" style="margin-top:26px"><a class="link-arrow" href="integrity.html">The full integrity picture {{icon:arrow-right}}</a></p>
+  <p style="margin-top:20px"><a class="link-arrow" href="security.html">How the sandbox is secured{{icon:arrow-right}}</a></p>
 </div></section>
-
-<section class="sec" style="padding-top:0"><div class="wrap"><div class="band rv"><h2>Bring your own course language.</h2><p>If the course teaches it and the runner supports it, students can submit it. No installs, no setup week.</p><div class="cta-row"><a class="btn btn-primary" href="download.html" data-magnetic>Get {{name}}</a><a class="btn" href="security.html" data-magnetic>How the sandbox is secured</a></div></div></div></section>

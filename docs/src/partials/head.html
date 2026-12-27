@@ -4,8 +4,8 @@
 <meta name="description" content="{{page:description}}">
 <link rel="canonical" href="{{page:canonical}}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F7F3EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14131A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14151A" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{name}}">
 <meta property="og:title" content="{{page:title}}">
@@ -23,9 +23,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 {{page:extraHead}}
-<script>(function(){try{var t=localStorage.getItem('turnin-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')})()</script>
-<style>{{page:critical}}</style>
-<link rel="stylesheet" href="style.css" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="style.css"></noscript>
+<script>(function(){var d=document.documentElement,t,a;try{t=localStorage.getItem('turnin-theme');a=localStorage.getItem('turnin-accent')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;if(a&&a!=='indigo')d.dataset.acc=a;d.classList.add('js')})()</script>
+<link rel="stylesheet" href="style.css">

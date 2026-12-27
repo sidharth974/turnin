@@ -125,7 +125,7 @@ for (const m of css.matchAll(/url\(["']?([^)"']+)["']?\)/g)) {
   checkedLinks++;
   if (!existsSync(join(docs, m[1]))) err('style.css', `url(${m[1]}) not found`);
 }
-if (!existsSync(join(docs, 'site.js')) || statSync(join(docs, 'site.js')).size < 5000) err('site.js', 'missing or too small');
+if (!existsSync(join(docs, 'site.js')) || statSync(join(docs, 'site.js')).size < 1000) err('site.js', 'missing or too small');
 
 // sitemap + robots + manifest
 const sm = readFileSync(join(docs, 'sitemap.xml'), 'utf8');

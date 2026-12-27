@@ -1,131 +1,279 @@
-<!--meta {"title":"Turnin: assignments, handed in calmly","description":"Professors post assignments, schedules and notes. Students hand in typed answers, files, quizzes and real code in 20+ languages, with honest integrity checks. Web, iOS and Android.","home":true,"ogTitle":"Assignments, handed in calmly."}-->
-<section class="hero" data-sec="Overview">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow rv"><b>For colleges</b> Web, iOS and Android</p>
-      <h1 class="display rv">Assignments, <em>handed in</em> <span class="hl">calmly.</span></h1>
-      <p class="lede rv" style="--d:1">Turnin is where professors post work and students hand it in: typed answers, files, quizzes and real code in {{macro:lang-count}} languages, all inside one app. Integrity checks flag what deserves a look. People decide.</p>
-      <div class="cta-row rv" style="--d:2">
-        <a class="btn btn-primary" href="download.html" data-magnetic>{{icon:download}} Get {{name}}</a>
-        <a class="btn" href="#kinds" data-magnetic>See how it works {{icon:arrow-down}}</a>
+<!--meta {"title":"Turnin: hand it in, then get it back graded","description":"Professors post assignments, students hand in typed answers, files, quizzes and real code in 20+ languages, with honest integrity checks. Web and Android, free.","home":true,"ogTitle":"Hand it in. Then get it back graded."}-->
+<section class="hero"><span class="blob a"></span><span class="blob b"></span><div class="wrap">
+  <div>
+    <span class="pill">{{icon:file-check}}Assignments &middot; quizzes &middot; code</span>
+    <h1><span>Hand it in.</span> <span>Then <em>get graded.</em></span></h1>
+    <p class="lead">Professors post the work. Students write it, code it or attach it, and see one clear status from draft to graded. Integrity checks flag what deserves a look, and a person always decides.</p>
+    <div class="cta">
+      <a class="btn primary" href="{{WEB_APP_URL}}">{{icon:arrow-up-right}}Open web app</a>
+      <a class="btn secondary" href="{{RELEASES_URL}}">{{icon:download}}Download for Android</a>
+    </div>
+    <div class="facts">
+      <span>{{icon:smartphone}}Web + Android</span>
+      <span>{{icon:users}}Roster-verified students</span>
+      <span>{{icon:code}}Code in {{macro:lang-count}} languages</span>
+    </div>
+  </div>
+
+  <div class="stagehero" aria-hidden="true">
+    <div class="phone">
+    <span class="fc one">{{icon:circle-check}}Submitted, receipt saved</span>
+    <span class="fc two">{{icon:award}}Graded 18 / 20</span>
+    <div class="ph"><div class="scr">
+      <div class="t"><b>Today</b><span class="streak">{{icon:flame}}6</span></div>
+      <div class="cd">
+        <div class="lbl">Due next</div>
+        <div class="lst"><div><h5>Linked list lab</h5><small>CS201 &middot; Python &middot; code</small></div><span class="sp draft">Draft</span></div>
+        <div class="time" style="margin-top:9px">{{icon:clock}}Due in <b class="cdn">3h 42m</b></div>
+        <div class="mb" style="margin-top:9px">{{icon:send}}Submit</div>
       </div>
-      <p class="fine rv" style="--d:3">No copy and paste in the editor. No AI-text detector guessing at authorship. Every flag can be answered by the student.</p>
-    </div>
-    <div class="rv" style="--d:2">{{scene:lifecycle}}</div>
+      <div class="ring"><div class="rg" style="--p:75%" data-n="3/4"></div><div><b>This week</b><small>3 of 4 handed in on time</small></div></div>
+      <div class="cd"><div class="lst"><div><h5>Essay: the industrial revolution</h5><small>HIS110 &middot; Fri 5:00 pm</small></div><span class="sp sub">Submitted</span></div></div>
+      <div class="cd"><div class="lst"><div><h5>Sorting report</h5><small>CS201 &middot; graded 18 / 20</small></div><span class="sp gr">Graded</span></div></div>
+      <div class="tb"><div class="on">{{icon:house}}Today</div><div>{{icon:book-open}}Courses</div><div>{{icon:message-circle}}Doubts</div><div>{{icon:user}}Profile</div></div>
+    </div></div></div>
   </div>
-</section>
+</div></section>
 
-<section class="sec tight" style="padding-top:0" aria-label="Supported languages">
-  <div class="wrap"><p class="eyebrow rv" style="margin-bottom:18px">Write it in whatever the course uses</p></div>
-  <div class="marquee" aria-hidden="true"><div class="mq-row"><ul>{{macro:lang-ticker-a}}</ul><ul>{{macro:lang-ticker-a}}</ul><ul>{{macro:lang-ticker-a}}</ul><ul>{{macro:lang-ticker-a}}</ul></div></div>
-  <div class="marquee" aria-hidden="true"><div class="mq-row rev"><ul>{{macro:lang-ticker-b}}</ul><ul>{{macro:lang-ticker-b}}</ul><ul>{{macro:lang-ticker-b}}</ul><ul>{{macro:lang-ticker-b}}</ul></div></div>
-  <p class="wrap cap" style="text-align:center">Python, JavaScript, TypeScript, Java, C, C++, C#, Go, Rust, Kotlin, Swift, Ruby, PHP, R, Haskell, Scala, Lua, Perl, Dart, Bash, SQL and Julia. Each institution decides which are switched on.</p>
-</section>
-
-<section class="sec" id="kinds" data-sec="Kinds of work">
-  <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow"><b>01</b> One place for the work</p><h2>Four kinds of assignment. <em>One calm</em> screen to hand them in.</h2><p>A professor picks the kind; the student sees exactly what is asked, when it is due, and what happens next. No portal maze, no email thread of attachments.</p></div>
-    <div class="grid c4" data-stagger>
-      <article class="card tile" data-tilt><div class="ico">{{icon:pen-line}}</div><h3>Written</h3><p>Type the answer in the app. Drafts save as you go, and the final text is stored as an immutable version when you submit.</p><p class="meta">typed answers</p></article>
-      <article class="card tile" data-tilt><div class="ico">{{icon:paperclip}}</div><h3>File</h3><p>Attach your own solved work: PDFs, images, archives. Files are checked on upload and kept in private storage.</p><p class="meta">attachments</p></article>
-      <article class="card tile" data-tilt><div class="ico">{{icon:code}}</div><h3>Code</h3><p>Write, run and test in the built-in editor. Visible tests guide you; hidden tests grade you.</p><p class="meta">{{macro:lang-count}} languages</p></article>
-      <article class="card tile" data-tilt><div class="ico">{{icon:list-checks}}</div><h3>Quiz</h3><p>Single choice, multiple choice and short answers, marked on submit against a key only the professor can see.</p><p class="meta">auto-marked</p></article>
-    </div>
-    <p class="rv" style="margin-top:28px"><a class="link-arrow" href="features.html">Everything Turnin does {{icon:arrow-right}}</a></p>
+<section id="screens"><div class="wrap showcase">
+  <div class="eyebrow reveal">Inside the app</div>
+  <h2 class="reveal">A closer look</h2>
+  <p class="sub reveal">The app's main screens, redrawn for the web. Pick an accent colour, or switch to dark, and watch every screen change. Swipe sideways for more, from the Code Lab to the professor's review queue.</p>
+  <div class="themebar reveal" role="group" aria-label="Try an accent colour">
+    <span>Try a theme</span>
+    <button type="button" style="--c:#3F4BD8" data-acc="indigo" aria-pressed="true" aria-label="Indigo"></button>
+    <button type="button" style="--c:#0F766E" data-acc="teal" aria-pressed="false" aria-label="Teal"></button>
+    <button type="button" style="--c:#2F6B3F" data-acc="forest" aria-pressed="false" aria-label="Forest"></button>
+    <button type="button" style="--c:#B45309" data-acc="amber" aria-pressed="false" aria-label="Amber"></button>
+    <button type="button" style="--c:#BE1E4D" data-acc="rose" aria-pressed="false" aria-label="Rose"></button>
+    <button type="button" style="--c:#334155" data-acc="slate" aria-pressed="false" aria-label="Slate"></button>
+    <i class="sep" aria-hidden="true"></i>
+    <button type="button" class="mode-btn" data-mode aria-pressed="false">{{icon:moon}}Dark mode</button>
   </div>
-</section>
+  <div class="track">
 
-<section class="sec alt" data-sec="Code Lab">
-  <div class="wrap split">
-    <div class="copy">
-      <p class="eyebrow rv"><b>02</b> Code Lab</p>
-      <h2 class="rv">Code in the app. <em>No setup,</em> no screenshots of terminals.</h2>
-      <p class="rv">Whatever language the course uses, students open the assignment and start typing. Run it as often as you like, watch the visible tests turn green, and submit when you are ready.</p>
-      <ul class="ticks rv">
-        <li>{{icon:check}}<span>Runs in a fresh, locked-down container with no network access.</span></li>
-        <li>{{icon:check}}<span>Paste is blocked inside the editor, and every attempt is logged for the professor.</span></li>
-        <li>{{icon:check}}<span>Hidden tests run at submission, so passing the examples is not enough.</span></li>
-      </ul>
-      <a class="link-arrow rv" href="code-lab.html">How the Code Lab works {{icon:arrow-right}}</a>
-    </div>
-    <div class="rv">{{scene:codelab}}</div>
+    <div class="item reveal"><div class="ph" aria-hidden="true"><div class="scr">
+      <div class="t"><b>Today</b><div class="ic"><span class="streak">{{icon:flame}}6</span>{{icon:bell}}</div></div>
+      <div class="ring"><div class="rg" style="--p:75%" data-n="3/4"></div><div><b>This week</b><small>3 of 4 handed in on time</small></div></div>
+      <div class="lbl">Due soon</div>
+      <div class="cd"><div class="lst"><div><h5>Linked list lab</h5><small>CS201 &middot; today, 6:00 pm</small></div><span class="sp draft">Draft</span></div></div>
+      <div class="cd"><div class="lst"><div><h5>Quiz 3: normalization</h5><small>DB301 &middot; Sat 10:00 am</small></div><span class="sp mi">Not started</span></div></div>
+      <div class="cd"><div class="lst"><div><h5>Essay: industrial revolution</h5><small>HIS110 &middot; Fri 5:00 pm</small></div><span class="sp sub">Submitted</span></div></div>
+      <div class="cd"><div class="lst"><div><h5>Sorting report</h5><small>CS201 &middot; 18 / 20</small></div><span class="sp gr">Graded</span></div></div>
+      <div class="tb"><div class="on">{{icon:house}}Today</div><div>{{icon:book-open}}Courses</div><div>{{icon:message-circle}}Doubts</div><div>{{icon:user}}Profile</div></div>
+    </div></div><h3>Know what is due</h3><p>One list, one clear status per assignment.</p></div>
+
+    <div class="item reveal" style="--d:.06s"><div class="ph" aria-hidden="true"><div class="scr">
+      <div class="back">{{icon:chevron-left}}CS201 &middot; Data Structures</div>
+      <div class="t"><b>Linked list lab</b></div>
+      <div style="display:flex;gap:6px;align-items:center"><span class="sp draft">Draft</span><span class="chip">{{icon:code}}Code</span><span class="chip">20 pts</span></div>
+      <div class="time">{{icon:clock}}Due in<b>03:42:10</b></div>
+      <div class="lbl">Instructions</div>
+      <div class="txt">Implement a singly linked list with insert, delete and reverse. Keep every operation O(1) where possible. Late work loses 10% a day until Sunday.</div>
+      <span class="file">{{icon:paperclip}}spec.pdf &middot; 84 KB</span>
+      <div class="saved">{{icon:check}}Draft saved a moment ago</div>
+      <div class="mb" style="margin-top:auto">{{icon:send}}Submit</div>
+    </div></div><h3>Everything on one screen</h3><p>Instructions, countdown, late policy, submit.</p></div>
+
+    <div class="item reveal" style="--d:.12s"><div class="ph" aria-hidden="true"><div class="scr">
+      <div class="t"><b>Code Lab</b><span class="chip">Python</span></div>
+      <div class="warn">{{icon:lock}}Paste is blocked in this editor. Attempts are logged for your professor.</div>
+      <div class="code">
+        <div data-n="1"><span class="k">def</span> <span class="f">reverse</span>(head):</div>
+        <div data-n="2">    prev = <span class="k">None</span></div>
+        <div data-n="3">    <span class="k">while</span> head:</div>
+        <div data-n="4" class="hl">        nxt = head.next</div>
+        <div data-n="5">        head.next = prev</div>
+        <div data-n="6">        prev, head = head, nxt</div>
+        <div data-n="7">    <span class="k">return</span> prev</div>
+      </div>
+      <div class="run"><div class="mb ghost">{{icon:play}}Run</div><div class="mb">{{icon:list-checks}}Test</div></div>
+      <div class="tests">
+        <div class="tst">{{icon:circle-check}}<span>empty list</span><em>passed</em></div>
+        <div class="tst">{{icon:circle-check}}<span>one node</span><em>passed</em></div>
+        <div class="tst">{{icon:circle-check}}<span>long list</span><em>passed</em></div>
+        <div class="tst">{{icon:lock}}<span>hidden cases</span><em>run on submit</em></div>
+      </div>
+    </div></div><h3>Write it, run it, test it</h3><p>Editor, runner and tests, inside the assignment.</p></div>
+
+    <div class="item reveal" style="--d:.18s"><div class="ph" aria-hidden="true"><div class="scr">
+      <div class="back">{{icon:chevron-left}}DB301 &middot; Quiz 3</div>
+      <div class="t"><b>Normalization</b><span class="chip">{{icon:clock}}08:14</span></div>
+      <div class="lbl">Question 2 of 5</div>
+      <div class="qbar"><i></i></div>
+      <p class="q">Which normal form removes transitive dependencies between non-key columns?</p>
+      <div class="opt"><i class="r"></i>First normal form</div>
+      <div class="opt"><i class="r"></i>Second normal form</div>
+      <div class="opt on"><i class="r"></i>Third normal form</div>
+      <div class="opt"><i class="r"></i>Boyce-Codd only</div>
+      <div class="mb" style="margin-top:auto">Next question</div>
+    </div></div><h3>Quizzes that mark themselves</h3><p>Single, multiple and short answer.</p></div>
+
+    <div class="item reveal" style="--d:.24s"><div class="ph" aria-hidden="true"><div class="scr">
+      <div class="back">{{icon:chevron-left}}Linked list lab</div>
+      <div class="t"><b>Doubt</b><span class="sp gr">{{icon:check}}Answered</span></div>
+      <div class="msg"><div class="who"><span class="av">AN</span>You<span class="chip" style="margin-left:auto">{{icon:eye-off}}Anonymous</span></div><p>My reverse() passes small lists but loops forever on long ones. Where should I look?</p></div>
+      <div class="msg ans2"><div class="who"><span class="av">PR</span>Prof. Rao<span class="mk">{{icon:circle-check}}Answer</span></div><p>Check that you advance <code>head</code> every iteration. Print it on the second pass.</p><div class="meta"><span>Helpful 6</span><span>2h ago</span></div></div>
+      <div class="inp"><div class="f">Reply to this doubt&hellip;</div><div class="s">{{icon:send}}</div></div>
+    </div></div><h3>Ask where the work is</h3><p>Private, public or anonymous. Answers get marked.</p></div>
+
+    <div class="item reveal" style="--d:.3s"><div class="ph" aria-hidden="true"><div class="scr">
+      <div class="back">{{icon:chevron-left}}Sorting report</div>
+      <div class="t"><b>Grade</b><span class="sp gr">Published</span></div>
+      <div class="score"><b>18</b><span>/ 20</span></div>
+      <div class="rub">
+        <div><span>Correctness</span><b>8 / 8</b><i style="--w:100%"></i></div>
+        <div><span>Complexity analysis</span><b>6 / 7</b><i style="--w:86%"></i></div>
+        <div><span>Clarity</span><b>4 / 5</b><i style="--w:80%"></i></div>
+      </div>
+      <div class="quote">Clean merge step. Say why quicksort degrades on sorted input.</div>
+      <div class="cd"><h5>Regrade window</h5><small>Open for 5 more days</small><div class="mb ghost" style="margin-top:7px">{{icon:scale}}Request a re-check</div></div>
+    </div></div><h3>Grades with reasons</h3><p>Rubric, written feedback and a fair regrade window.</p></div>
+
+    <div class="item reveal" style="--d:.36s"><div class="ph" aria-hidden="true"><div class="scr">
+      <div class="t"><b>Review</b><span class="chip">CS201</span></div>
+      <div class="kp"><div><b>42</b><span>Submitted</span></div><div><b>3</b><span>To review</span></div><div><b>2</b><span>Late</span></div></div>
+      <div class="chips"><span class="chip on">All</span><span class="chip">To review</span><span class="chip">Late</span></div>
+      <div class="row2"><span class="av">KS</span><div><b>Kiran S.</b><small>Similarity 0.82 &middot; 2 blocked pastes</small></div><span class="risk hi">{{icon:triangle-alert}}High</span></div>
+      <div class="row2"><span class="av">MD</span><div><b>Meera D.</b><small>Similarity 0.41 &middot; typed steadily</small></div><span class="risk md">Medium</span></div>
+      <div class="row2"><span class="av">JT</span><div><b>Jay T.</b><small>Similarity 0.08</small></div><span class="risk lo">Low</span></div>
+      <div class="hint">{{icon:scale}}Flags are prompts. You decide, and your note is the record.</div>
+      <div class="tb"><div class="on">{{icon:list-checks}}Review</div><div>{{icon:users}}Roster</div><div>{{icon:message-circle}}Doubts</div></div>
+    </div></div><h3>Review without guesswork</h3><p>Risk badge, similarity and the evidence behind it.</p></div>
+
+    <div class="item reveal" style="--d:.42s"><div class="ph" aria-hidden="true"><div class="scr">
+      <div class="t"><b>Import roster</b></div>
+      <div class="drop">{{icon:file-spreadsheet}}<div><b>cs201-roster.csv</b><br><span class="muted">40 rows read</span></div></div>
+      <div class="rt">
+        <div class="h"><span>Roll</span><span>Name</span><span></span></div>
+        <div><span>2101</span><span>Aarav Mehta</span><span class="m">{{icon:check}}</span></div>
+        <div><span>2102</span><span>Diya Nair</span><span class="m">{{icon:check}}</span></div>
+        <div><span>2103</span><span>Kiran Shah</span><span class="m">{{icon:check}}</span></div>
+        <div><span>2104</span><span>Meera Das</span><span class="u">no contact</span></div>
+      </div>
+      <div class="hint">{{icon:shield-check}}Students join when their verified email or phone matches this list.</div>
+      <div class="mb" style="margin-top:auto">{{icon:upload}}Import 40 students</div>
+    </div></div><h3>A roster you control</h3><p>Import it once. Students auto-join.</p></div>
+
+    <div class="item reveal" style="--d:.48s"><div class="ph" aria-hidden="true"><div class="scr">
+      <div class="t"><b>Community</b></div>
+      <div class="grp"><div class="gi">{{icon:users}}</div><div><b>Systems Study Circle</b><small>128 members &middot; 3 moderators</small></div></div>
+      <div class="msg"><div class="who"><span class="av">DN</span>Diya Nair<span class="muted" style="margin-left:auto;font-weight:400">1h</span></div><p>Notes on virtual memory from today's lecture are up. Corrections welcome.</p></div>
+      <div class="lbl">Moderation log</div>
+      <div class="log"><div class="h">{{icon:gavel}}Post removed<span class="pub">Public</span></div><p>Reason: shared a graded solution.</p><small>Prof. Rao &middot; 2h ago</small></div>
+      <div class="log"><div class="h">{{icon:gavel}}Warning issued</div><p>Reason: off-topic links, third time.</p><small>A. Iyer &middot; yesterday</small></div>
+    </div></div><h3>Nothing hidden</h3><p>Real names, listed moderators, a public log.</p></div>
+
   </div>
-</section>
+</div></section>
 
-<section class="sec" data-sec="Integrity">
-  <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow"><b>03</b> Integrity</p><h2>Plagiarism checks that <em>flag</em>, never <em>accuse</em>.</h2><p>Turnin compares every submission in a cohort against the others and highlights the blocks that match. A professor reviews the evidence, including how the work was typed, and decides. The student can always respond.</p></div>
-    <div class="rv">{{scene:integrity}}</div>
-    <div class="grid c3" style="margin-top:36px" data-stagger>
-      <div class="card tile"><div class="ico">{{icon:git-compare}}</div><h3>Cohort similarity</h3><p>Token fingerprints are compared across the whole class, so spacing, comments and formatting changes do not hide a match.</p></div>
-      <div class="card tile"><div class="ico">{{icon:history}}</div><h3>Edit replay</h3><p>See how the answer came to exist: bursts of typing, time away from the editor, and every blocked paste.</p></div>
-      <div class="card tile"><div class="ico">{{icon:scale}}</div><h3>A human decision</h3><p>Matches are dismissed or confirmed by a professor, with a note. Students get a chance to reply first.</p></div>
-    </div>
-    <p class="rv" style="margin-top:28px"><a class="link-arrow" href="integrity.html">What it can and cannot tell you {{icon:arrow-right}}</a></p>
+<section id="features"><div class="wrap">
+  <div class="eyebrow reveal">Features</div>
+  <h2 class="reveal">Built for real coursework</h2>
+  <p class="sub reveal">Everything between a professor's post and a published grade, and nothing that gets in the way.</p>
+  <div class="grid core">
+    <div class="card reveal"><div class="ico a">{{icon:users}}</div><h3>Roster-verified students</h3><p>Professors add a roster. Students join automatically when a verified email or phone matches. Nobody else gets in.</p></div>
+    <div class="card reveal" style="--d:.08s"><div class="ico b">{{icon:code}}</div><h3>Code Lab, any language</h3><p>An editor, a sandboxed runner and visible plus hidden tests, in {{macro:lang-count}} languages. No setup week.</p></div>
+    <div class="card reveal" style="--d:.16s"><div class="ico c">{{icon:clipboard-x}}</div><h3>Paste blocked and logged</h3><p>Pasting into the editor is refused and every attempt is counted for the professor. Honest about its limits.</p></div>
+    <div class="card reveal" style="--d:.24s"><div class="ico d">{{icon:git-compare}}</div><h3>Similarity review</h3><p>Cohort matches show up as highlighted ranges in a ranked queue. The professor decides. There is no AI-text detector.</p></div>
+    <div class="card reveal"><div class="ico e">{{icon:message-circle-question}}</div><h3>Doubts and regrade window</h3><p>Ask on the exact assignment, privately or anonymously. After grades publish, request a re-check inside the window.</p></div>
+    <div class="card reveal" style="--d:.08s"><div class="ico f">{{icon:landmark}}</div><h3>Transparent communities</h3><p>Real names, visible moderators and a public moderation log where every action carries a reason.</p></div>
+    <div class="card reveal" style="--d:.16s"><div class="ico c">{{icon:bell-ring}}</div><h3>Reminders and streaks</h3><p>Push reminders before deadlines, plus a private weekly ring and on-time streak. Never a ranking.</p></div>
+    <div class="card reveal" style="--d:.24s"><div class="ico a">{{icon:lock-keyhole}}</div><h3>Private by design</h3><p>Row-level security, private storage, a runner with no network, and hash receipts for every submission.</p></div>
   </div>
-</section>
+  <h3 class="more-h reveal">And a lot more</h3>
+  <ul class="more reveal">
+    <li>{{icon:save}}Drafts autosave</li>
+    <li>{{icon:receipt}}Hash receipts</li>
+    <li>{{icon:calendar-clock}}Late policy, server-enforced</li>
+    <li>{{icon:list-checks}}Rubrics and feedback</li>
+    <li>{{icon:eye-off}}Grades hidden until published</li>
+    <li>{{icon:megaphone}}Announcements and notes</li>
+    <li>{{icon:calendar-days}}Class schedule</li>
+    <li>{{icon:chart-no-axes-column}}Class health view</li>
+    <li>{{icon:paperclip}}File attachments</li>
+    <li>{{icon:bell}}Notification inbox</li>
+    <li>{{icon:palette}}Six accent themes</li>
+    <li>{{icon:moon}}Light and dark</li>
+  </ul>
+</div></section>
 
-<section class="sec alt" data-sec="Doubts">
-  <div class="wrap split rev">
-    <div class="copy">
-      <p class="eyebrow rv"><b>04</b> Doubts and re-evaluation</p>
-      <h2 class="rv">Stuck is fine. <em>Silent</em> is the problem.</h2>
-      <p class="rv">Every assignment has its own doubt thread. Ask privately or publicly, even anonymously to your classmates; the professor always knows who asked. Answers can be marked helpful, and open questions carry a due time so none are forgotten.</p>
-      <p class="rv">After grades are published, a re-evaluation window opens. Ask for a re-check with your reasons and receive a written decision, with the old and new mark side by side.</p>
-      <a class="link-arrow rv" href="for-students.html">For students {{icon:arrow-right}}</a>
-    </div>
-    <div class="rv">{{scene:doubts}}</div>
+<section id="how"><div class="wrap">
+  <div class="eyebrow reveal">How it works</div>
+  <h2 class="reveal">Four steps from post to grade</h2>
+  <p class="sub reveal">No portal maze, no email thread of attachments.</p>
+  <ol class="steps reveal">
+    <li><h3>Professor adds the roster</h3><p>Import roll numbers, names and emails or phones, or add students one by one.</p></li>
+    <li><h3>Students auto-join</h3><p>They sign in with the email or phone on the list and the course appears.</p></li>
+    <li><h3>Post an assignment</h3><p>Pick written, file, quiz or code. Set the deadline, late policy and tests, then publish or schedule.</p></li>
+    <li><h3>Submit, then get graded</h3><p>Students hand in and keep a receipt. Professors grade against a rubric and publish when ready.</p></li>
+  </ol>
+</div></section>
+
+<section id="roles"><div class="wrap">
+  <div class="split">
+    <div class="card reveal"><div class="eyebrow">For students</div><h3>Know what is due. Do it. Be done.</h3>
+      <ul class="ticks">
+        <li>{{icon:check}}<span>One calm list of everything due, with a clear status</span></li>
+        <li>{{icon:check}}<span>Drafts autosave and a receipt proves what you handed in</span></li>
+        <li>{{icon:check}}<span>If something is flagged you can see it and respond</span></li>
+      </ul><a class="link-arrow" href="for-students.html">Read more{{icon:arrow-right}}</a></div>
+    <div class="card reveal" style="--d:.08s"><div class="eyebrow">For professors</div><h3>Post once. Grade in one place.</h3>
+      <ul class="ticks">
+        <li>{{icon:check}}<span>A roster you control, deadlines the server enforces</span></li>
+        <li>{{icon:check}}<span>Real tests for code, quizzes that mark themselves</span></li>
+        <li>{{icon:check}}<span>A ranked review queue where you make the call</span></li>
+      </ul><a class="link-arrow" href="for-professors.html">Read more{{icon:arrow-right}}</a></div>
   </div>
-</section>
+</div></section>
 
-<section class="sec" data-sec="Progress">
-  <div class="wrap split">
-    <div class="copy">
-      <p class="eyebrow rv"><b>05</b> Progress that is yours</p>
-      <h2 class="rv">A streak for <em>finishing on time</em>, not for staying online.</h2>
-      <p class="rv">The ring fills as the week's work gets done. The flame counts consecutive on-time submissions. Your on-time rate sits quietly underneath. It is a personal nudge, not a leaderboard, and nobody is ranked against a classmate.</p>
-      <p class="rv">Reminders arrive before deadlines through push notifications, and the agenda view puts assignments and the class schedule on one timeline.</p>
+<section id="install"><div class="wrap">
+  <div class="install reveal">
+    <div>
+      <div class="eyebrow">Get the app</div>
+      <h2>Open it in a browser, or install on Android</h2>
+      <p class="sub" style="margin-bottom:22px">The web app works on any laptop or phone, Code Lab included. The Android app is a single file you install directly from GitHub Releases.</p>
+      <div class="cta" style="margin-bottom:0">
+        <a class="btn primary" href="{{WEB_APP_URL}}">{{icon:arrow-up-right}}Open web app</a>
+        <a class="btn secondary" href="{{RELEASES_URL}}">{{icon:download}}Android (APK)</a>
+      </div>
+      <p class="soon"><span><b>iPhone and iPad:</b> coming soon (use the web app in Safari today)</span><span><b>Google Play:</b> coming soon</span></p>
     </div>
-    <div class="rv">{{scene:streak}}</div>
-  </div>
-</section>
-
-<section class="sec alt" data-sec="Community">
-  <div class="wrap split rev">
-    <div class="copy">
-      <p class="eyebrow rv"><b>06</b> Communities, in the open</p>
-      <h2 class="rv">Tech groups where <em>everyone is who they say they are.</em></h2>
-      <p class="rv">Study circles and tech communities live alongside coursework. The rules are simple and visible: real names only, moderators are listed, and every moderation action is recorded in a public log with a mandatory reason.</p>
-      <a class="link-arrow rv" href="community.html">The community principles {{icon:arrow-right}}</a>
-    </div>
-    <div class="rv">{{scene:community}}</div>
-  </div>
-</section>
-
-<section class="sec" data-sec="Security">
-  <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow"><b>07</b> Secure by design</p><h2>Six layers between a request and your <em>data</em>.</h2><p>Student work is sensitive. Turnin is built so that the safe path is the only path, and the database itself says no, even if something above it is wrong.</p></div>
-    <div class="ly-wrap">
-      <div class="ly-sticky">{{scene:layers}}</div>
-      <ol class="ly-list">
-        <li class="ly-item"><h3>The editor on your device</h3><p>Paste is refused inside the code and answer editors, and each attempt is logged. Nothing here is trusted by the layers below.</p></li>
-        <li class="ly-item"><h3>Edge functions validate</h3><p>Uploads, code runs and similarity jobs go through functions that check type, size, content and rate limits before anything is stored.</p></li>
-        <li class="ly-item"><h3>Writes only through RPCs</h3><p>Apps never write tables directly. Narrow, audited database functions are the only way in, and triggers enforce deadlines and state changes.</p></li>
-        <li class="ly-item"><h3>Row-level security</h3><p>Every table has policies that check who is asking. A student cannot read another student's work, and grades stay hidden until published.</p></li>
-        <li class="ly-item"><h3>Private storage</h3><p>Files live in private buckets and are served through short-lived signed links, never public URLs.</p></li>
-        <li class="ly-item"><h3>A runner with no network</h3><p>Submitted code runs in a fresh container with no network, a read-only filesystem, dropped privileges and strict time and memory limits.</p></li>
+    <div>
+      <ol>
+        <li><span>On your Android phone, open the <b>Releases</b> page and download the latest <b>.apk</b> file. If Chrome warns that this type of file can harm your device, tap <b>Download anyway</b>.</span></li>
+        <li><span>Tap <b>Open</b> on the download notification, or open the file from your Downloads folder.</span></li>
+        <li><span>If Android says installs from this source are blocked, tap <b>Settings</b> and turn on <b>Allow from this source</b> for your browser or file manager, then go back and tap <b>Install</b>.</span></li>
+        <li><span>If Play Protect shows &ldquo;unrecognised app&rdquo;, tap <b>More details</b>, then <b>Install anyway</b>.</span></li>
+        <li><span>Open Turnin and sign in with the email or phone your professor used.</span></li>
       </ol>
+      <div class="note">{{icon:lock}}<span>Only install the file from this project's Releases page. You can turn the setting back off in Settings &rarr; Apps &rarr; Special app access &rarr; Install unknown apps. To update, install the newer release over the old one.</span></div>
     </div>
-    <p class="rv"><a class="link-arrow" href="security.html">Read the security details {{icon:arrow-right}}</a></p>
   </div>
-</section>
+</div></section>
 
-<section class="sec" style="padding-top:0">
-  <div class="wrap">
-    <div class="band rv">
-      <h2>Calm for students. Clear for professors.</h2>
-      <p>Open the web app today, or install it on your phone. Everything, from the first reminder to the final grade, is in one place.</p>
-      <div class="cta-row"><a class="btn btn-primary" href="download.html" data-magnetic>{{icon:download}} Get {{name}}</a><a class="btn" href="for-professors.html" data-magnetic>For professors</a></div>
-    </div>
+<section id="privacy"><div class="wrap">
+  <div class="eyebrow reveal">Privacy</div>
+  <h2 class="reveal">Short version</h2>
+  <p class="sub reveal">Turnin keeps what it needs to run assignments fairly, and nothing more.</p>
+  <div class="glance">
+    <div class="card reveal">{{icon:ban}}<div><b>No ads, nothing sold</b><span>Coursework is never sold or used to train models.</span></div></div>
+    <div class="card reveal" style="--d:.06s">{{icon:eye-off}}<div><b>No trackers here</b><span>This website has no analytics and no cookies.</span></div></div>
+    <div class="card reveal" style="--d:.12s">{{icon:lock}}<div><b>Private storage</b><span>Files sit in private buckets behind short-lived links.</span></div></div>
+    <div class="card reveal" style="--d:.18s">{{icon:trash-2}}<div><b>Delete any time</b><span>Delete your account from the app.</span></div></div>
   </div>
-</section>
+  <a class="link-arrow reveal" href="privacy.html">Read the full privacy policy{{icon:arrow-right}}</a>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="eyebrow reveal">FAQ</div>
+  <h2 class="reveal">Straight answers</h2>
+  <div class="faq reveal" style="margin-top:22px">
+    <details><summary>Can students really not copy and paste?</summary><div class="faq-a"><p>Inside the answer and code editors, paste is blocked and each attempt is logged. Someone can still read from another screen and retype, which is why similarity review and edit replay exist too.</p></div></details>
+    <details><summary>Does Turnin detect AI-written text?</summary><div class="faq-a"><p>No. Such detectors are unreliable and can wrongly accuse honest students. Turnin compares submissions with each other and shows how the work was typed. A professor decides what it means.</p></div></details>
+    <details><summary>Will a high similarity score penalise me automatically?</summary><div class="faq-a"><p>Never. A score only places work in a professor's review queue. If a case is opened you see the note and can respond.</p></div></details>
+    <details><summary>How do I join my course?</summary><div class="faq-a"><p>Your professor adds you to the roster. Sign in with the email or phone they used and the course appears.</p></div></details>
+    <details><summary>Is there an iPhone app?</summary><div class="faq-a"><p>Not yet. iPhone and iPad users can use the web app in Safari. App Store and Google Play listings are coming soon.</p></div></details>
+  </div>
+  <p style="margin-top:18px"><a class="link-arrow" href="faq.html">All questions{{icon:arrow-right}}</a></p>
+</div></section>

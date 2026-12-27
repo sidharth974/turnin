@@ -2,8 +2,7 @@
 // Builds the Turnin marketing site.
 //   docs/src/*.html            pages (first line: <!--meta {json}-->)
 //   docs/src/partials/*.html   shared head / nav / footer
-//   docs/src/scenes/*.html     reusable animated demo scenes, included with {{scene:name}}
-//   docs/src/css/*.css         bundled into docs/style.css (+ critical CSS inlined in <head>)
+//   docs/src/css/site.css      minified into docs/style.css
 //   docs/src/js/main.js        bundled by esbuild into docs/site.js
 // Outputs (docs/): *.html, style.css, site.js, assets/, sitemap.xml, robots.txt, site.webmanifest
 // Usage: node scripts/build-site.mjs   (env: SITE_BASE_URL, SITE_CONTACT_EMAIL, SITE_WEB_APP_URL, SITE_REPO, SITE_STRICT=1)
@@ -79,7 +78,7 @@ const macros = {
   'timeline-bars': timelineBars,
   'lang-ticker-a': () => LANGS.slice(0, 11).map((l) => `<li>${l}</li>`).join(''),
   'lang-ticker-b': () => LANGS.slice(11).map((l) => `<li>${l}</li>`).join(''),
-  'lang-grid': () => LANGS.map((l) => `<li><span class="lg-dot"></span>${l}</li>`).join(''),
+  'lang-grid': () => LANGS.map((l) => `<li>${l}</li>`).join(''),
   'lang-count': () => String(LANGS.length),
 };
 
@@ -87,7 +86,6 @@ function expand(html, ctx) {
   for (let pass = 0; pass < 6; pass++) {
     const before = html;
     html = html
-      .replace(/\{\{scene:([a-z0-9-]+)\}\}/g, (_, n) => read(join(src, 'scenes', `${n}.html`)))
       .replace(/\{\{include:([a-z0-9-]+)\}\}/g, (_, n) => read(join(src, 'partials', `${n}.html`)))
       .replace(/\{\{icon:([a-z0-9-]+)\}\}/g, (_, n) => icon(n))
       .replace(/\{\{logo\}\}/g, logoInline)
@@ -103,8 +101,7 @@ function expand(html, ctx) {
 mk(join(out, 'assets/fonts')); mk(join(out, 'assets/og'));
 const fonts = {
   'inter.woff2': '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
-  'fraunces.woff2': '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2',
-  'fraunces-italic.woff2': '@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2',
+  'source-serif-4.woff2': '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2',
   'jetbrains-mono.woff2': '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2',
 };
 for (const [to, from] of Object.entries(fonts)) copyFileSync(join(nm, from), join(out, 'assets/fonts', to));
@@ -152,12 +149,8 @@ function ogPng(title, desc) {
 }
 
 // ---------------------------------------------------------------- css + js
-const cssOrder = ['critical.css', 'components.css', 'scenes.css'];
-const criticalRaw = read(join(src, 'css/critical.css'));
-const fullRaw = cssOrder.map((f) => read(join(src, 'css', f))).join('\n');
 const minCss = async (s) => (await transform(s, { loader: 'css', minify: true })).code;
-const criticalCss = await minCss(criticalRaw);
-writeFileSync(join(out, 'style.css'), await minCss(fullRaw));
+writeFileSync(join(out, 'style.css'), await minCss(read(join(src, 'css/site.css'))));
 await build({
   entryPoints: [join(src, 'js/main.js')], bundle: true, minify: true, format: 'iife', target: ['es2019'],
   outfile: join(out, 'site.js'), legalComments: 'none', logLevel: 'warning',
@@ -176,14 +169,13 @@ for (const f of files) {
 const head = read(join(src, 'partials/head.html'));
 const nav = read(join(src, 'partials/nav.html'));
 const footer = read(join(src, 'partials/footer.html'));
-const navLinks = [['features', 'Features'], ['code-lab', 'Code Lab'], ['integrity', 'Integrity'], ['security', 'Security'], ['for-students', 'Students'], ['for-professors', 'Professors']];
 
 function jsonLd(p) {
   const blocks = [];
   if (p.slug === 'index') {
     blocks.push({
       '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: cfg.name, applicationCategory: 'EducationalApplication',
-      operatingSystem: 'Web, iOS, Android', description: p.meta.description, url: baseUrl + '/', image: `${baseUrl}/assets/og/index.png`,
+      operatingSystem: 'Web, Android', description: p.meta.description, url: baseUrl + '/', image: `${baseUrl}/assets/og/index.png`,
       featureList: ['Typed, file and quiz assignments', 'In-app code editor with automatic tests', 'Cohort similarity review for professors', 'Doubt threads and regrade requests', 'Transparent communities'],
     });
   }
@@ -199,9 +191,9 @@ function jsonLd(p) {
 for (const p of pages) {
   const url = p.slug === 'index' ? `${baseUrl}/` : `${baseUrl}/${p.file}`;
   const title = p.meta.home ? p.meta.title : `${p.meta.title} · ${cfg.name}`;
-  const ctx = { title: esc(title), description: esc(p.meta.description), canonical: url, slug: p.slug, ogImage: `${baseUrl}/assets/og/${p.slug}.png`, critical: criticalCss };
+  const ctx = { title: esc(title), description: esc(p.meta.description), canonical: url, slug: p.slug, ogImage: `${baseUrl}/assets/og/${p.slug}.png` };
   p.html = expand(p.body, ctx);
-  const navHtml = expand(nav, ctx).replace('{{nav-links}}', navLinks.map(([s, l]) => `<a href="${s}.html"${p.slug === s ? ' aria-current="page"' : ''}>${l}</a>`).join(''));
+  const navHtml = expand(nav, ctx);
   const baseTag = p.slug === '404' ? `<base href="${/example\.invalid/.test(baseUrl) ? '/' : baseUrl + '/'}">` : '';
   const robots = p.meta.noindex ? '<meta name="robots" content="noindex">' : '';
   const headHtml = expand(head, { ...ctx, extraHead: baseTag + robots + jsonLd(p) });
