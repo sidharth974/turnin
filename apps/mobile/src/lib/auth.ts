@@ -4,6 +4,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { Platform } from 'react-native';
 
 import { invokeFn, normalizeError } from '@/lib/api/core';
+import { webAuthRedirect } from '@/lib/auth-redirect';
 import { unregisterPush } from '@/lib/push';
 import { queryClient } from '@/lib/query';
 import { supabase } from '@/lib/supabase';
@@ -11,7 +12,10 @@ import { supabase } from '@/lib/supabase';
 WebBrowser.maybeCompleteAuthSession();
 
 /** Where OAuth / magic links return to (`turnin://auth-callback` natively, `<origin>/auth-callback` on web). */
-export const authRedirectUrl = () => Linking.createURL('auth-callback');
+export const authRedirectUrl = () =>
+  Platform.OS === 'web' && typeof window !== 'undefined'
+    ? webAuthRedirect(window.location.origin, process.env.EXPO_BASE_URL)
+    : Linking.createURL('auth-callback');
 
 /** OAuth via Supabase (PKCE): in-app browser session on native, full-page redirect on web. */
 async function signInWithOAuth(provider: 'google' | 'apple'): Promise<void> {
