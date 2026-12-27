@@ -1,0 +1,46 @@
+<!--meta {"title":"Integrity","description":"How Turnin handles plagiarism and paste-blocking, honestly: it flags, professors decide, students can respond. No AI-text detector.","ogTitle":"Integrity that flags, never accuses"}-->
+<section class="page-hero"><div class="wrap">
+  <p class="eyebrow rv">Integrity</p>
+  <h1 class="rv">Evidence for a professor. <em>Fairness</em> for a student.</h1>
+  <p class="lede rv">Academic integrity tools fail in two ways: they miss things, and they accuse people wrongly. Turnin is designed around the second failure as much as the first.</p>
+</div></section>
+
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="rv">{{scene:integrity}}</div></div></section>
+
+<section class="sec alt"><div class="wrap">
+  <div class="sec-head rv"><p class="eyebrow"><b>Signals</b> what is measured</p><h2>Four signals, each one explainable.</h2></div>
+  <div class="grid c2" data-stagger>
+    <article class="card tile"><div class="ico">{{icon:clipboard-paste}}</div><h3>Blocked paste attempts</h3><p>Pasting is refused in the editor, and every attempt is counted with its size. A single accidental shortcut is easy to tell apart from twenty large ones.</p></article>
+    <article class="card tile"><div class="ico">{{icon:keyboard}}</div><h3>Unexplained characters</h3><p>The server compares the text to the keystrokes recorded for it. Characters that appeared without typing, by some route around the editor, are counted separately.</p></article>
+    <article class="card tile"><div class="ico">{{icon:git-compare}}</div><h3>Cohort similarity</h3><p>Submissions to the same assignment are fingerprinted over their tokens (code) or word shingles (text) and compared. The overlap is shown as highlighted ranges in both submissions, with a score from 0 to 1.</p></article>
+    <article class="card tile"><div class="ico">{{icon:eye-off}}</div><h3>Time away from the editor</h3><p>The app records how long the editor was out of focus. It is shown on the replay as a neutral grey band. People look things up; it is context, not a verdict.</p></article>
+  </div>
+  <p class="rv" style="margin-top:22px;color:var(--muted)">These roll up into a plain <strong>low, medium or high</strong> review priority with the reasons written out. The priority orders a professor's queue. It never grades or penalises anyone.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head rv"><p class="eyebrow"><b>Process</b> what happens next</p><h2>A flag starts a conversation, not a penalty.</h2></div>
+  <ol class="steps" data-stagger>
+    <li><div><h3>The system flags</h3><p>After the deadline, similarity runs over the whole cohort. Matches above a threshold the professor sets appear in a review queue.</p></div></li>
+    <li><div><h3>A professor looks</h3><p>Side-by-side code, the matching ranges, the score, the typing replay and the other signals, all on one screen.</p></div></li>
+    <li><div><h3>The student can respond</h3><p>If a case is opened, the student sees a note from the professor and can reply with their side. They never see the identity of the other student.</p></div></li>
+    <li><div><h3>A person decides</h3><p>The professor dismisses or confirms the match with a written note, and the decision is recorded in the audit trail.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+  <div class="sec-head rv"><p class="eyebrow"><b>Limits</b> said plainly</p><h2>What this will not do.</h2></div>
+  <div class="compare">
+    <div class="card"><h3>It will not</h3><ul class="ticks no">
+      <li>{{icon:x}}<span><strong>Detect AI-written text.</strong> Detectors of that kind are unreliable and have wrongly accused real students. Turnin does not guess at authorship from writing style.</span></li>
+      <li>{{icon:x}}<span><strong>Catch everything.</strong> Work done together, or retyped from another screen, can look original. Similarity and replay raise the odds, they do not make them certain.</span></li>
+      <li>{{icon:x}}<span><strong>Decide anything.</strong> There is no automatic penalty, ever.</span></li></ul></div>
+    <div class="card"><h3>It will</h3><ul class="ticks">
+      <li>{{icon:check}}<span>Show evidence a professor can check in minutes instead of hours.</span></li>
+      <li>{{icon:check}}<span>Make honest, ordinary work look ordinary: a steady typing pattern is visible too.</span></li>
+      <li>{{icon:check}}<span>Give students a voice and keep a record of every decision.</span></li></ul></div>
+  </div>
+  <p class="callout rv" style="margin-top:24px"><strong>Institution policy comes first.</strong> Turnin supplies evidence; what counts as misconduct and what follows is for the college's own process.</p>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="band rv"><h2>Review in minutes, not weekends.</h2><p>Professors get a ranked queue and the evidence to go with it.</p><div class="cta-row"><a class="btn btn-primary" href="for-professors.html" data-magnetic>For professors</a><a class="btn" href="security.html" data-magnetic>Security details</a></div></div></div></section>

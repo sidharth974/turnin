@@ -1,0 +1,22 @@
+{
+  "name": "turnin-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Turnin marketing site build (see docs/DEPLOY.md, Marketing site)",
+  "scripts": {
+    "site:build": "node scripts/build-site.mjs",
+    "site:serve": "node scripts/build-site.mjs && node scripts/serve-site.mjs",
+    "site:check": "node scripts/build-site.mjs && node scripts/check-site.mjs"
+  },
+  "devDependencies": {
+    "@expo-google-fonts/fraunces": "^0.4.3",
+    "@expo-google-fonts/inter": "^0.4.3",
+    "@fontsource-variable/fraunces": "^5.2.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource/jetbrains-mono": "^5.2.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "esbuild": "^0.25.0",
+    "lucide-static": "^1.96.0"
+  }
+}

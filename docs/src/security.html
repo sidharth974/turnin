@@ -1,0 +1,51 @@
+<!--meta {"title":"Security","description":"How Turnin protects student work: row-level security, RPC-only writes, private storage, a sandboxed code runner with no network, immutable submissions, receipts and an audit trail.","ogTitle":"Secure by design, in six layers"}-->
+<section class="page-hero"><div class="wrap">
+  <p class="eyebrow rv">Security</p>
+  <h1 class="rv">Built so the safe path is <em>the only path.</em></h1>
+  <p class="lede rv">Assignments contain people's work, marks and sometimes their questions. Turnin keeps that safe with controls in the database and the runner, not just in the app.</p>
+</div></section>
+
+<section class="sec" style="padding-top:20px"><div class="wrap">
+  <div class="ly-wrap">
+    <div class="ly-sticky">{{scene:layers}}</div>
+    <ol class="ly-list">
+      <li class="ly-item"><h3>1. The editor on your device</h3><p>Paste is blocked in the answer and code editors and every attempt is logged. The app still assumes it could be modified: nothing it says is trusted below.</p></li>
+      <li class="ly-item"><h3>2. Edge functions validate</h3><p>File uploads are finalised by a function that checks magic bytes, size and dangerous content before a file can be attached. Code runs and similarity jobs are authenticated, input-validated and rate-limited.</p></li>
+      <li class="ly-item"><h3>3. Writes only through RPCs</h3><p>Apps have no permission to write tables. The only way to change data is a narrow database function that checks the caller, and triggers enforce the rules (deadlines, status changes, ownership, limits) even if a function is called in an unexpected order.</p></li>
+      <li class="ly-item"><h3>4. Row-level security</h3><p>Row-level security is on for every table. Apps read through views that filter by the signed-in user, so students see only their own submissions, hidden tests and answer keys never leave the server, and grades appear only after publication.</p></li>
+      <li class="ly-item"><h3>5. Private storage</h3><p>Uploads sit in private buckets. Access is by short-lived signed link, issued only after the database confirms the caller may see the file.</p></li>
+      <li class="ly-item"><h3>6. A runner with no network</h3><p>Code runs in a fresh container per run with the network disabled, a read-only root filesystem, a temporary working directory, all capabilities dropped, no privilege escalation, a non-root user, process, CPU and memory limits, a hard wall-clock timeout and capped output. Only the backend can call the runner, with a signed, time-limited request.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+  <div class="sec-head rv"><p class="eyebrow"><b>Records</b> what stays true</p><h2>Evidence that cannot quietly change.</h2></div>
+  <div class="grid c3" data-stagger>
+    <article class="card tile"><div class="ico">{{icon:lock}}</div><h3>Immutable submissions</h3><p>Each submission creates a new version that is never edited. After the deadline and late cut-off, a submission cannot be changed at all.</p></article>
+    <article class="card tile"><div class="ico">{{icon:receipt}}</div><h3>Hash receipts</h3><p>A receipt is a SHA-256 hash over the submission, its version, its content hash and the time. A student can keep it as proof of what was handed in and when.</p></article>
+    <article class="card tile"><div class="ico">{{icon:scroll-text}}</div><h3>Audit trail</h3><p>Sensitive actions are written to an audit log: grading, publishing, similarity decisions, moderation. Community moderation entries are public to the group.</p></article>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head rv"><p class="eyebrow"><b>Access</b> who can see what</p><h2>Least privilege, by role.</h2></div>
+  <div class="prose rv" style="max-width:none"><div class="scroll-x"><table>
+    <thead><tr><th>Data</th><th>Student</th><th>Professor of the course</th><th>Other users</th></tr></thead>
+    <tbody>
+      <tr><td>Own submissions and receipts</td><td>Yes</td><td>Yes, for their students</td><td>No</td></tr>
+      <tr><td>Grades and feedback</td><td>After the professor publishes</td><td>Yes</td><td>No</td></tr>
+      <tr><td>Hidden test cases, quiz answer keys</td><td>No</td><td>Yes</td><td>No</td></tr>
+      <tr><td>Similarity matches and edit replays</td><td>Own case note and response only; never the other student</td><td>Yes</td><td>No</td></tr>
+      <tr><td>Anonymous doubts: author</td><td>Hidden from classmates</td><td>Visible</td><td>No</td></tr>
+      <tr><td>Community moderation log</td><td>Public within the group</td><td>Public within the group</td><td>Group members only</td></tr>
+    </tbody></table></div></div>
+</div></section>
+
+<section class="sec alt"><div class="wrap split">
+  <div class="copy"><h2 class="rv">Accounts and data</h2>
+    <p class="rv">Sign-in is handled by the authentication service of our backend provider, so Turnin never stores passwords. Professors must sign up with an institution address and are approved before they can create courses. Students join courses only through a roster the professor controls.</p>
+    <p class="rv">You can delete your account from the app. See the <a href="privacy.html">privacy policy</a> for what is removed and what is kept.</p></div>
+  <div class="copy"><h2 class="rv">Found a problem?</h2>
+    <p class="rv">If you believe you have found a vulnerability, email <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> with details and we will respond. Please give us a reasonable chance to fix it before sharing it publicly, and do not access other people's data.</p></div>
+</div></section>

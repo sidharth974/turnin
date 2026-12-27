@@ -1,0 +1,36 @@
+<figure class="scene" data-scene="codelab" data-lang="py" data-bug="range(1, n)" data-fix="range(1, n + 1)" data-fail="2,3">
+<div class="ed" role="group" aria-label="Illustration of the Code Lab: a student types a Python solution, a paste is refused with a polite message, the tests run, two fail, the student fixes an off-by-one, and all tests pass.">
+  <div aria-hidden="true">
+    <div class="ed-win">
+      <div class="ed-bar">
+        <span class="ed-dots"><i></i><i></i><i></i></span>
+        <span class="ed-tab">{{icon:file-code}}<span class="ed-file">sum_multiples.py</span></span>
+        <span class="ed-lang">Python 3.12</span>
+        <span class="ed-run"><span class="ed-run-ico">{{icon:play}}</span><span class="ed-run-spin"></span> Run</span>
+      </div>
+      <div class="ed-main">
+        <pre class="ed-code"><code class="ed-src">def sum_multiples(n):
+    """Sum of the multiples of 3 or 5 up to n."""
+    total = 0
+    for i in range(1, n + 1):
+        if i % 3 == 0 or i % 5 == 0:
+            total += i
+    return total</code></pre>
+        <div class="ed-kbd"><kbd>Ctrl</kbd><kbd>V</kbd></div>
+        <div class="ed-toast">{{icon:shield-check}}<span>Pasting is off for this assignment. Type it in; your edit history stays with you.</span></div>
+      </div>
+      <div class="ed-tests">
+        <div class="ed-tests-h"><span>Tests</span><span class="ed-sum">4 of 4 passing</span></div>
+        <ul>
+          <li class="pass"><span class="ico">{{icon:check}}{{icon:x}}</span><code>sum_multiples(0)</code><em>0</em></li>
+          <li class="pass"><span class="ico">{{icon:check}}{{icon:x}}</span><code>sum_multiples(2)</code><em>0</em></li>
+          <li class="pass"><span class="ico">{{icon:check}}{{icon:x}}</span><code>sum_multiples(3)</code><em>3</em></li>
+          <li class="pass"><span class="ico">{{icon:check}}{{icon:x}}</span><code>sum_multiples(10)</code><em>33</em></li>
+          <li class="hid"><span class="ico">{{icon:lock}}</span><code>2 hidden tests</code><em>run on submit</em></li>
+        </ul>
+      </div>
+      <div class="ed-status"><span>{{icon:shield-check}} <span class="ed-pastes">1 paste attempt blocked and logged</span></span><span>Runs in an isolated container, no network</span></div>
+    </div>
+  </div>
+</div>
+</figure>

@@ -1,0 +1,41 @@
+<!--meta {"title":"FAQ","description":"Answers about Turnin: how paste-blocking works, whether it detects AI text, what professors see, how code runs, privacy, deleting your account and getting the app.","ogTitle":"Questions, answered straight"}-->
+<section class="page-hero"><div class="wrap">
+  <p class="eyebrow rv">FAQ</p>
+  <h1 class="rv">Questions, <em>answered straight.</em></h1>
+</div></section>
+<section class="sec" style="padding-top:10px"><div class="wrap">
+<h2 class="faq-h">Integrity</h2>
+<div class="faq">
+<details><summary>Can students really not copy and paste?</summary><div class="faq-a"><p>Inside Turnin's answer and code editors, paste is blocked and each attempt is logged for the professor. The app also compares the text with recorded keystrokes and notes characters that appeared without typing. A determined person can still read from another screen and retype, which is why cohort similarity review and edit replay exist too.</p></div></details>
+<details><summary>Does Turnin detect AI-written text?</summary><div class="faq-a"><p>No. We do not run an AI-text detector, because such tools are unreliable and can wrongly accuse honest students. Turnin compares submissions with each other and shows how the work was typed. Professors decide what it means.</p></div></details>
+<details><summary>Will a high similarity score get me penalised automatically?</summary><div class="faq-a"><p>Never. A score only places a submission in a professor's review queue. If a case is opened you can see the professor's note and respond. Any decision is made by a person and recorded.</p></div></details>
+<details><summary>Can I see who I matched with?</summary><div class="faq-a"><p>No. Students never see the identity of another student in a similarity case. Professors do.</p></div></details>
+<details><summary>What about code that is legitimately similar, like a standard algorithm?</summary><div class="faq-a"><p>Short, common solutions will match. That is why a professor sees the highlighted ranges, the context and the typing history rather than a bare number, and can dismiss a match with a note.</p></div></details>
+</div>
+<h2 class="faq-h">Code</h2>
+<div class="faq">
+<details><summary>Which languages are supported?</summary><div class="faq-a"><p>The runner supports Python, JavaScript, TypeScript, Java, C, C++, C#, Go, Rust, Kotlin, Swift, Ruby, PHP, R, Haskell, Scala, Lua, Perl, Dart, Bash, SQL and Julia. Each institution chooses which are enabled, and each assignment can narrow the list.</p></div></details>
+<details><summary>Is it safe to run other people's code?</summary><div class="faq-a"><p>Every run happens in a fresh container with no network, a read-only filesystem, no extra privileges, and strict time, memory and output limits. Clients never talk to the runner directly. <a href="security.html">More on security</a>.</p></div></details>
+<details><summary>Can I use my own libraries or install packages?</summary><div class="faq-a"><p>Runs have no network, so packages cannot be downloaded at run time. What is available is whatever the runner image for that language includes, and what your professor allows.</p></div></details>
+<details><summary>Do hidden tests exist?</summary><div class="faq-a"><p>Yes, if the professor adds them. They run when you submit. You will see whether they passed only if the professor chooses to show it, and their inputs and expected outputs are never sent to your device.</p></div></details>
+</div>
+<h2 class="faq-h">Doubts and grades</h2>
+<div class="faq">
+<details><summary>Can my classmates see my doubt?</summary><div class="faq-a"><p>You choose: private to your professor, or public to the course. A public doubt can be anonymous to classmates. Professors can always see who asked.</p></div></details>
+<details><summary>What is the re-evaluation window?</summary><div class="faq-a"><p>After grades are published, students have a number of days (set per course) to request a re-check with their reasons. The professor responds in writing and both the old and new marks are kept.</p></div></details>
+<details><summary>When do I see my grade?</summary><div class="faq-a"><p>When your professor publishes it. Before that, you see the status of your submission but not a mark.</p></div></details>
+<details><summary>What if I submit and the deadline passes?</summary><div class="faq-a"><p>Submissions become immutable once the deadline (plus any late cut-off) has passed. Your receipt shows exactly what was submitted and when.</p></div></details>
+</div>
+<h2 class="faq-h">Privacy and accounts</h2>
+<div class="faq">
+<details><summary>What data does Turnin keep about me?</summary><div class="faq-a"><p>Your account email and name, your course memberships, your submissions and files, editor activity used for integrity review, and similarity results. The <a href="privacy.html">privacy policy</a> lists everything, why, and for how long.</p></div></details>
+<details><summary>Does this website track me?</summary><div class="faq-a"><p>No analytics, no advertising trackers and no cookies. Your colour theme choice is stored only in your browser.</p></div></details>
+<details><summary>How do I delete my account?</summary><div class="faq-a"><p>From your profile in the app. Your Turnin data is removed, as described in the privacy policy. You can also write to <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>.</p></div></details>
+</div>
+<h2 class="faq-h">Getting the app</h2>
+<div class="faq">
+<details><summary>Is there an iPhone app?</summary><div class="faq-a"><p>An App Store listing is coming soon. Until then, the web app works in Safari on iPhone and iPad.</p></div></details>
+<details><summary>How do I install the Android app?</summary><div class="faq-a"><p>Download the <code>.apk</code> from the GitHub Releases link on the <a href="download.html">download page</a> and open it. Android will ask you to allow the install. The app updates itself after that.</p></div></details>
+<details><summary>Can my college use Turnin?</summary><div class="faq-a"><p>Turnin is configured per institution. Write to <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> to start a conversation.</p></div></details>
+</div>
+</div></section>

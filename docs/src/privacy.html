@@ -1,0 +1,90 @@
+<!--meta {"title":"Privacy policy","description":"What Turnin collects (account, submissions, editor activity, similarity scores, files), why, how long it is kept, who processes it, and your rights under GDPR and India's DPDP Act.","ogTitle":"Privacy policy"}-->
+<section class="page-hero"><div class="wrap">
+  <p class="eyebrow">Legal</p>
+  <h1>Privacy policy</h1>
+  <p class="lede">Last updated {{UPDATED}}. Written to be read, not skimmed past.</p>
+</div></section>
+<section class="sec" style="padding-top:10px"><div class="wrap"><div class="prose">
+
+<div class="callout"><p><strong>Short version.</strong> Turnin collects what it needs to run assignments and keep them fair: your account, your coursework, how your work was typed, and similarity results. Nothing is sold, there is no advertising, and this website has no trackers. You can ask for your data to be deleted.</p></div>
+
+<h2>1. Who we are</h2>
+<p>Turnin is operated by {{OPERATOR}} ("we", "us"). Contact for anything in this policy: <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>.</p>
+<p>Roles matter for privacy law. For <strong>academic records</strong> (courses, assignments, submissions, grades, integrity cases), your institution decides what is collected and why, and we process it on its behalf. For <strong>accounts, security and running the service</strong>, we decide, and we are the controller (under GDPR) or data fiduciary (under India's Digital Personal Data Protection Act, 2023, "DPDP Act").</p>
+
+<h2>2. What we collect</h2>
+<div class="scroll-x"><table>
+<thead><tr><th>Data</th><th>Examples</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Account</td><td>Email address, name, role (student or professor), institution, roll number, avatar and theme choices, phone number if your professor enrolled you by phone</td><td>To sign you in, match you to your roster and show the right screens</td></tr>
+<tr><td>Coursework</td><td>Typed answers, code, quiz answers, file attachments, submission versions and receipts, marks, rubric scores and feedback</td><td>To deliver the assignment service and keep an accurate record</td></tr>
+<tr><td>Editor activity</td><td>Draft revisions, counts of typed characters, counts and sizes of blocked paste attempts, characters that appeared without typing, time the editor was out of focus, active minutes</td><td>To support academic integrity review by your professor</td></tr>
+<tr><td>Similarity results</td><td>Fingerprints of your submission, similarity scores, matched ranges, a risk level, professor notes, your response to a case</td><td>Same: integrity review</td></tr>
+<tr><td>Code runs</td><td>The code you run or test, your input, the output, status and timing</td><td>To run and grade code, and to show you results</td></tr>
+<tr><td>Doubts and re-evaluation</td><td>Questions, replies, helpful marks, re-evaluation requests and decisions</td><td>To provide the doubt and appeal features</td></tr>
+<tr><td>Communities</td><td>Posts, comments, reactions, reports, membership, moderation log entries</td><td>To provide groups and keep them accountable</td></tr>
+<tr><td>Notifications</td><td>Push token for your device, notification text, read state</td><td>To send reminders and updates</td></tr>
+<tr><td>Security records</td><td>Audit log of sensitive actions, request metadata needed to prevent abuse such as IP address and rate-limit counters</td><td>To keep the service and its users safe</td></tr>
+</tbody></table></div>
+<p>We do not collect your location, contacts, photos or microphone. We do not buy data about you. We do not run an AI model over your writing to guess authorship.</p>
+
+<h2>3. Legal bases (GDPR) and consent (DPDP)</h2>
+<ul>
+<li><strong>Contract and the institution's educational purpose</strong> for accounts, coursework and grading.</li>
+<li><strong>Legitimate interests</strong> for security, abuse prevention and academic-integrity review, balanced against your rights. You can object (see section 9) and every flag can be answered by you.</li>
+<li><strong>Consent</strong> for push notifications, which you can switch off in your device settings. Where the DPDP Act applies, we rely on your consent or on the legitimate uses it recognises, such as the educational purpose your institution has for the records.</li>
+<li><strong>Legal obligation</strong> where the law requires us to keep or disclose something.</li>
+</ul>
+
+<h2>4. Who sees your data</h2>
+<ul>
+<li><strong>Your professors</strong> see your submissions, marks, integrity signals and doubts for their courses. <strong>Teaching assistants</strong> see what the course gives them.</li>
+<li><strong>Your classmates</strong> never see your submissions or marks. They see public doubts and community posts, under your real name (anonymous doubts hide your name from classmates, not from professors).</li>
+<li><strong>Your institution's administrators</strong> may see account and approval information.</li>
+<li><strong>In a similarity case</strong>, you never see the other student's identity, and they never see yours.</li>
+</ul>
+
+<h2>5. Processors and where data goes</h2>
+<div class="scroll-x"><table>
+<thead><tr><th>Processor</th><th>Purpose</th><th>Data involved</th></tr></thead>
+<tbody>
+<tr><td>Supabase</td><td>Database, authentication, file storage, server functions and scheduled jobs. The project region is chosen by the operator.</td><td>Everything listed in section 2</td></tr>
+<tr><td>Expo (Expo Push Service) and, through it, Apple and Google push services</td><td>Delivering push notifications</td><td>Device push token, notification title and text</td></tr>
+<tr><td>Apple, Google (sign-in)</td><td>If you sign in with them, they confirm your identity to the authentication service</td><td>Email and name from your account</td></tr>
+<tr><td>Code runner host (operated by us or the institution)</td><td>Executing submitted code in isolated containers with no network</td><td>Source code, input and output, only for the duration of a run</td></tr>
+<tr><td>GitHub (GitHub Pages and Releases)</td><td>Hosting this website and Android releases</td><td>Your IP address when you visit those pages</td></tr>
+</tbody></table></div>
+<p>Some of these providers are outside your country, including the United States. Where required we rely on appropriate safeguards such as standard contractual clauses. Under the DPDP Act, transfers outside India are permitted except to countries the Government restricts.</p>
+
+<h2>6. This website</h2>
+<p>This marketing website sets <strong>no cookies</strong>, loads no analytics, advertising or social trackers, and loads its fonts from its own server. Your light or dark theme choice is saved in your browser's local storage on your device only. GitHub, which hosts the site, may log visitor IP addresses under its own policy.</p>
+
+<h2>7. How long we keep it</h2>
+<ul>
+<li><strong>Account data</strong> while your account exists.</li>
+<li><strong>Coursework, marks and integrity records</strong> for as long as your institution's academic-records policy requires for the course, then deleted or anonymised. If you ask us to delete your account, see section 8 for what that removes.</li>
+<li><strong>Code run logs</strong> and <strong>draft revisions</strong> are kept with the submission they belong to.</li>
+<li><strong>Notification history</strong> and <strong>push tokens</strong>: tokens are removed when you sign out or delete your account; read notifications may be pruned periodically.</li>
+<li><strong>Audit and moderation logs</strong> are kept as long as the group or institution exists, because their purpose is accountability.</li>
+<li><strong>Backups</strong> held by our database provider roll off on the provider's schedule after deletion.</li>
+</ul>
+
+<h2>8. Deleting your data</h2>
+<p>You can delete your account in the app. This removes your Turnin profile, course memberships, submissions, files, doubts, posts and push tokens. Records the institution is required to keep, and moderation or audit entries that other people rely on, may be retained in a form that no longer identifies you where that is possible. We aim to complete deletion promptly and within 30 days of a verified request. If you use the same sign-in for another product from the same operator, that other product's data is not affected by deleting your Turnin data.</p>
+
+<h2>9. Your rights</h2>
+<p>Depending on where you live you can ask us to <strong>access</strong> your data, <strong>correct</strong> it, <strong>delete</strong> it, <strong>restrict</strong> or <strong>object to</strong> some processing, <strong>port</strong> it to you, and <strong>withdraw consent</strong> at any time. Under the DPDP Act you also have the right to grievance redressal and to nominate another person to exercise your rights if you die or become incapacitated. Write to <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>. We will respond within the time the law allows and, in any case, within 30 days. If you are unhappy, you can complain to your data protection authority (in the EU or UK, your national authority; in India, the Data Protection Board of India once it is operating).</p>
+<p><strong>Automated decisions.</strong> Similarity scores and risk levels are only inputs to a professor's review. No decision about you is made solely by automated means, and you can respond to any case opened about your work.</p>
+
+<h2>10. Security</h2>
+<p>Data is encrypted in transit. Access is controlled by row-level security in the database, files sit in private storage, and code runs in isolated containers. See the <a href="security.html">security page</a>. No system is perfectly secure. If a breach affects your personal data we will tell the people affected and the authorities as the law requires.</p>
+
+<h2>11. Children</h2>
+<p>Turnin is built for college students and staff. If you are under 18 (or under the age of digital consent where you live), your institution is responsible for obtaining any parental or guardian consent the law requires before enrolling you, and we do not use your data for tracking or targeted advertising.</p>
+
+<h2>12. Changes</h2>
+<p>If we change this policy in a way that matters, we will update the date above and notify users in the app. Earlier versions are available on request.</p>
+
+<h2>13. Contact and grievances</h2>
+<p>Questions, requests or complaints: <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>. This address also serves as the grievance contact for the purposes of the DPDP Act.</p>
+</div></div></section>

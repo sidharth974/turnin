@@ -1,0 +1,131 @@
+<!--meta {"title":"Turnin: assignments, handed in calmly","description":"Professors post assignments, schedules and notes. Students hand in typed answers, files, quizzes and real code in 20+ languages, with honest integrity checks. Web, iOS and Android.","home":true,"ogTitle":"Assignments, handed in calmly."}-->
+<section class="hero" data-sec="Overview">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow rv"><b>For colleges</b> Web, iOS and Android</p>
+      <h1 class="display rv">Assignments, <em>handed in</em> <span class="hl">calmly.</span></h1>
+      <p class="lede rv" style="--d:1">Turnin is where professors post work and students hand it in: typed answers, files, quizzes and real code in {{macro:lang-count}} languages, all inside one app. Integrity checks flag what deserves a look. People decide.</p>
+      <div class="cta-row rv" style="--d:2">
+        <a class="btn btn-primary" href="download.html" data-magnetic>{{icon:download}} Get {{name}}</a>
+        <a class="btn" href="#kinds" data-magnetic>See how it works {{icon:arrow-down}}</a>
+      </div>
+      <p class="fine rv" style="--d:3">No copy and paste in the editor. No AI-text detector guessing at authorship. Every flag can be answered by the student.</p>
+    </div>
+    <div class="rv" style="--d:2">{{scene:lifecycle}}</div>
+  </div>
+</section>
+
+<section class="sec tight" style="padding-top:0" aria-label="Supported languages">
+  <div class="wrap"><p class="eyebrow rv" style="margin-bottom:18px">Write it in whatever the course uses</p></div>
+  <div class="marquee" aria-hidden="true"><div class="mq-row"><ul>{{macro:lang-ticker-a}}</ul><ul>{{macro:lang-ticker-a}}</ul><ul>{{macro:lang-ticker-a}}</ul><ul>{{macro:lang-ticker-a}}</ul></div></div>
+  <div class="marquee" aria-hidden="true"><div class="mq-row rev"><ul>{{macro:lang-ticker-b}}</ul><ul>{{macro:lang-ticker-b}}</ul><ul>{{macro:lang-ticker-b}}</ul><ul>{{macro:lang-ticker-b}}</ul></div></div>
+  <p class="wrap cap" style="text-align:center">Python, JavaScript, TypeScript, Java, C, C++, C#, Go, Rust, Kotlin, Swift, Ruby, PHP, R, Haskell, Scala, Lua, Perl, Dart, Bash, SQL and Julia. Each institution decides which are switched on.</p>
+</section>
+
+<section class="sec" id="kinds" data-sec="Kinds of work">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="eyebrow"><b>01</b> One place for the work</p><h2>Four kinds of assignment. <em>One calm</em> screen to hand them in.</h2><p>A professor picks the kind; the student sees exactly what is asked, when it is due, and what happens next. No portal maze, no email thread of attachments.</p></div>
+    <div class="grid c4" data-stagger>
+      <article class="card tile" data-tilt><div class="ico">{{icon:pen-line}}</div><h3>Written</h3><p>Type the answer in the app. Drafts save as you go, and the final text is stored as an immutable version when you submit.</p><p class="meta">typed answers</p></article>
+      <article class="card tile" data-tilt><div class="ico">{{icon:paperclip}}</div><h3>File</h3><p>Attach your own solved work: PDFs, images, archives. Files are checked on upload and kept in private storage.</p><p class="meta">attachments</p></article>
+      <article class="card tile" data-tilt><div class="ico">{{icon:code}}</div><h3>Code</h3><p>Write, run and test in the built-in editor. Visible tests guide you; hidden tests grade you.</p><p class="meta">{{macro:lang-count}} languages</p></article>
+      <article class="card tile" data-tilt><div class="ico">{{icon:list-checks}}</div><h3>Quiz</h3><p>Single choice, multiple choice and short answers, marked on submit against a key only the professor can see.</p><p class="meta">auto-marked</p></article>
+    </div>
+    <p class="rv" style="margin-top:28px"><a class="link-arrow" href="features.html">Everything Turnin does {{icon:arrow-right}}</a></p>
+  </div>
+</section>
+
+<section class="sec alt" data-sec="Code Lab">
+  <div class="wrap split">
+    <div class="copy">
+      <p class="eyebrow rv"><b>02</b> Code Lab</p>
+      <h2 class="rv">Code in the app. <em>No setup,</em> no screenshots of terminals.</h2>
+      <p class="rv">Whatever language the course uses, students open the assignment and start typing. Run it as often as you like, watch the visible tests turn green, and submit when you are ready.</p>
+      <ul class="ticks rv">
+        <li>{{icon:check}}<span>Runs in a fresh, locked-down container with no network access.</span></li>
+        <li>{{icon:check}}<span>Paste is blocked inside the editor, and every attempt is logged for the professor.</span></li>
+        <li>{{icon:check}}<span>Hidden tests run at submission, so passing the examples is not enough.</span></li>
+      </ul>
+      <a class="link-arrow rv" href="code-lab.html">How the Code Lab works {{icon:arrow-right}}</a>
+    </div>
+    <div class="rv">{{scene:codelab}}</div>
+  </div>
+</section>
+
+<section class="sec" data-sec="Integrity">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="eyebrow"><b>03</b> Integrity</p><h2>Plagiarism checks that <em>flag</em>, never <em>accuse</em>.</h2><p>Turnin compares every submission in a cohort against the others and highlights the blocks that match. A professor reviews the evidence, including how the work was typed, and decides. The student can always respond.</p></div>
+    <div class="rv">{{scene:integrity}}</div>
+    <div class="grid c3" style="margin-top:36px" data-stagger>
+      <div class="card tile"><div class="ico">{{icon:git-compare}}</div><h3>Cohort similarity</h3><p>Token fingerprints are compared across the whole class, so spacing, comments and formatting changes do not hide a match.</p></div>
+      <div class="card tile"><div class="ico">{{icon:history}}</div><h3>Edit replay</h3><p>See how the answer came to exist: bursts of typing, time away from the editor, and every blocked paste.</p></div>
+      <div class="card tile"><div class="ico">{{icon:scale}}</div><h3>A human decision</h3><p>Matches are dismissed or confirmed by a professor, with a note. Students get a chance to reply first.</p></div>
+    </div>
+    <p class="rv" style="margin-top:28px"><a class="link-arrow" href="integrity.html">What it can and cannot tell you {{icon:arrow-right}}</a></p>
+  </div>
+</section>
+
+<section class="sec alt" data-sec="Doubts">
+  <div class="wrap split rev">
+    <div class="copy">
+      <p class="eyebrow rv"><b>04</b> Doubts and re-evaluation</p>
+      <h2 class="rv">Stuck is fine. <em>Silent</em> is the problem.</h2>
+      <p class="rv">Every assignment has its own doubt thread. Ask privately or publicly, even anonymously to your classmates; the professor always knows who asked. Answers can be marked helpful, and open questions carry a due time so none are forgotten.</p>
+      <p class="rv">After grades are published, a re-evaluation window opens. Ask for a re-check with your reasons and receive a written decision, with the old and new mark side by side.</p>
+      <a class="link-arrow rv" href="for-students.html">For students {{icon:arrow-right}}</a>
+    </div>
+    <div class="rv">{{scene:doubts}}</div>
+  </div>
+</section>
+
+<section class="sec" data-sec="Progress">
+  <div class="wrap split">
+    <div class="copy">
+      <p class="eyebrow rv"><b>05</b> Progress that is yours</p>
+      <h2 class="rv">A streak for <em>finishing on time</em>, not for staying online.</h2>
+      <p class="rv">The ring fills as the week's work gets done. The flame counts consecutive on-time submissions. Your on-time rate sits quietly underneath. It is a personal nudge, not a leaderboard, and nobody is ranked against a classmate.</p>
+      <p class="rv">Reminders arrive before deadlines through push notifications, and the agenda view puts assignments and the class schedule on one timeline.</p>
+    </div>
+    <div class="rv">{{scene:streak}}</div>
+  </div>
+</section>
+
+<section class="sec alt" data-sec="Community">
+  <div class="wrap split rev">
+    <div class="copy">
+      <p class="eyebrow rv"><b>06</b> Communities, in the open</p>
+      <h2 class="rv">Tech groups where <em>everyone is who they say they are.</em></h2>
+      <p class="rv">Study circles and tech communities live alongside coursework. The rules are simple and visible: real names only, moderators are listed, and every moderation action is recorded in a public log with a mandatory reason.</p>
+      <a class="link-arrow rv" href="community.html">The community principles {{icon:arrow-right}}</a>
+    </div>
+    <div class="rv">{{scene:community}}</div>
+  </div>
+</section>
+
+<section class="sec" data-sec="Security">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="eyebrow"><b>07</b> Secure by design</p><h2>Six layers between a request and your <em>data</em>.</h2><p>Student work is sensitive. Turnin is built so that the safe path is the only path, and the database itself says no, even if something above it is wrong.</p></div>
+    <div class="ly-wrap">
+      <div class="ly-sticky">{{scene:layers}}</div>
+      <ol class="ly-list">
+        <li class="ly-item"><h3>The editor on your device</h3><p>Paste is refused inside the code and answer editors, and each attempt is logged. Nothing here is trusted by the layers below.</p></li>
+        <li class="ly-item"><h3>Edge functions validate</h3><p>Uploads, code runs and similarity jobs go through functions that check type, size, content and rate limits before anything is stored.</p></li>
+        <li class="ly-item"><h3>Writes only through RPCs</h3><p>Apps never write tables directly. Narrow, audited database functions are the only way in, and triggers enforce deadlines and state changes.</p></li>
+        <li class="ly-item"><h3>Row-level security</h3><p>Every table has policies that check who is asking. A student cannot read another student's work, and grades stay hidden until published.</p></li>
+        <li class="ly-item"><h3>Private storage</h3><p>Files live in private buckets and are served through short-lived signed links, never public URLs.</p></li>
+        <li class="ly-item"><h3>A runner with no network</h3><p>Submitted code runs in a fresh container with no network, a read-only filesystem, dropped privileges and strict time and memory limits.</p></li>
+      </ol>
+    </div>
+    <p class="rv"><a class="link-arrow" href="security.html">Read the security details {{icon:arrow-right}}</a></p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="band rv">
+      <h2>Calm for students. Clear for professors.</h2>
+      <p>Open the web app today, or install it on your phone. Everything, from the first reminder to the final grade, is in one place.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="download.html" data-magnetic>{{icon:download}} Get {{name}}</a><a class="btn" href="for-professors.html" data-magnetic>For professors</a></div>
+    </div>
+  </div>
+</section>
