@@ -23,7 +23,7 @@ export function DoubtsScreen() {
   const list = courses.data ?? [];
 
   return (
-    <ScreenScaffold title={staff ? 'Doubt inbox' : 'Doubts'} subtitle={staff ? 'Questions from your students' : 'Ask your professor, learn from classmates'} back width="wide" onRefresh={() => void q.refetch()} refreshing={q.isRefetching && !q.isLoading}>
+    <ScreenScaffold title={staff ? 'Doubt inbox' : 'Doubts'} subtitle={staff ? 'Questions from your students' : 'Ask your professor, learn from classmates'} width="wide" onRefresh={() => void q.refetch()} refreshing={q.isRefetching && !q.isLoading}>
       {list.length > 1 ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} accessibilityLabel="Courses">
           <Chip label="All courses" selected={courseId === null} onPress={() => setCourseId(null)} />

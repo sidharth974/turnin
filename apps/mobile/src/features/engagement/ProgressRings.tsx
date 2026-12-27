@@ -31,7 +31,7 @@ export function ProgressRings({ onTimeRate, avgScorePct, progress }: { onTimeRat
       {specs.map((s) => (
         <View key={s.key} style={{ alignItems: 'center', gap: 8 }}>
           <ProgressRing progress={s.value} size={72} stroke={3} label={`${s.label} ${s.display}`}>
-            <Text size={15} weight="medium">
+            <Text size={14} weight="medium">
               {s.display}
             </Text>
           </ProgressRing>

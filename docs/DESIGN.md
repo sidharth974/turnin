@@ -1,4 +1,4 @@
-# Turnin design system v3 (ElevenLabs look; supersedes v2 colour, radius, motion, type and icons)
+# Turnin design system v3 (ElevenLabs look) + v3.1 compact shell (Google AI Studio sizing)
 
 Goal: the calm, minimal look of https://elevenlabs.io: eggshell paper, near-black ink, solid colours, hairline rings instead of shadows, lots of whitespace, small thin icons. v3 replaces the v2 Classroom colour system, bold type, big icons and spring motion; the **structural rules in section 1 and the layout patterns in section 5 are unchanged**. No UI kit: our own primitives on **lucide** icons and `Animated`, all values from `theme/tokens.ts`.
 
@@ -50,3 +50,9 @@ Same export names and props as v2 (screens depend on them), re-skinned:
 - `TextField`/`TextArea`/`SearchField` 44 px, 12 radius, hairline ring. `Tabs` = text + thin underline. `Sheet` 20 radius, hairline top ring; `SheetAction` has an optional `leading` node. `Toast` = dark pill with a 16 px icon. `Avatar` initials on a neutral disc (or a brand course colour when `color` is set).
 - `Card` flat container; `variant="feature"` = surface2 + hairline ring + 16 radius + 20 padding (one per screen).
 - `Row`/`ListGroup`/`Section`/`SectionHeader`/`ScreenHeader`/`ScreenScaffold`, `CourseBanner` (quiet header), `CourseDot`, `CourseTile` (28 px letter tile, pickers only), `EmptyState`/`ErrorState` (one small icon, no bubble), `Skeleton`/`SkeletonRows`, `ProgressRing` (3 px stroke, black progress).
+
+## 7. v3.1 compact shell (AI Studio sizing; supersedes the sizes, tab bar and sheet rules above)
+- **Sizes**: body 14/400, row titles 14/500, labels 12-13, section title 16/500, dialog/sheet/top-bar title 17-18/400, content heading 28/300 (hero 48 only on wide tab roots). Icons 16 px (18 in nav/top bar), strokeWidth 1.5. Rows 40 (nav rows 36), pill buttons 40 (compact 32), fields 40, radius 12 fields/menus, 16 cards, 20 dialogs. Tokens: `SIZE`, `DRAWER_MAX`, `typeScale` in `theme/tokens.ts`.
+- **Navigation**: no bottom tab bar. Narrow = 52 px top bar (hamburger or back, 17/400 title, contextual icons, ⋮ menu, panel trigger) and a LEFT drawer; wide = persistent 248 px sidebar with the same `NavContent` (logo 32 + wordmark, small-caps muted section labels LEARN/COMMUNITY/ACCOUNT, courses with colour dots, dismissible tip, bell/settings/theme icon row, account email). Active row = soft grey pill.
+- **Where actions go**: primary contextual action = one icon in the top bar (`right`); secondary/rare actions = the ⋮ `menu` of `ScreenScaffold`; filters/settings = the RIGHT panel (`panel` prop, or `SidePanel` for in-screen triggers). Wide screens dock the right panel beside the content. Bottom `Sheet`s remain only for pickers and short forms; confirmations use `Dialog`.
+- **Primitives** (`components/ui`): `Drawer` (left/right, 250 ms slide, scrim, swipe/Escape/scrim close, web focus trap, safe areas, `dock`), `DrawerSection`, `SidePanel`, `Popover`/`Menu`/`MenuButton`/`SelectField` (anchored, flips above, soft shadow only here), `Switch` (40x24, 150 ms), `Dialog` + `Stepper`, `OptionCard`, `SectionToggleHeader`/`CollapsibleSection`, `ToggleRow`. Placement maths: `lib/popover.ts` (tested).

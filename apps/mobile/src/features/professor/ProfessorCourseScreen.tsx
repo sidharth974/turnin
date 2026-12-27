@@ -5,7 +5,6 @@ import { View } from 'react-native';
 
 import { confirm } from '@/components/ui/dialog';
 import { EmptyState, ErrorState, Skeleton, SkeletonRows } from '@/components/ui/feedback';
-import { IconButton } from '@/components/ui/primitives';
 import { FadeRise } from '@/components/ui/motion';
 import { Tabs } from '@/components/ui/tabs';
 import { plural } from '@/lib/format';
@@ -67,12 +66,11 @@ export function ProfessorCourseScreen() {
       width="wide"
       onRefresh={() => void q.refetch()}
       refreshing={q.isRefetching}
-      right={
-        <>
-          <IconButton icon={Pencil} label="Edit course" onPress={() => setEdit(true)} />
-          <IconButton icon={c.archived ? ArchiveRestore : Archive} label={c.archived ? 'Restore course' : 'Archive course'} onPress={toggleArchive} />
-        </>
-      }>
+      menu={[
+        { label: 'Edit course', icon: Pencil, onPress: () => setEdit(true) },
+        { separator: true },
+        { label: c.archived ? 'Restore course' : 'Archive course', icon: c.archived ? ArchiveRestore : Archive, onPress: () => void toggleArchive() },
+      ]}>
       <View style={{ gap: 12 }}>
         <CourseMeta color={c.color ?? c.id} parts={[c.code, c.term, plural(c.student_count, 'student'), c.archived ? 'Archived' : null]} />
         <Tabs<Tab>

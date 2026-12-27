@@ -177,14 +177,14 @@ export function StudentAssignmentScreen() {
         {a.due_at ? (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <Clock size={16} color={colors.muted} strokeWidth={1.5} />
-            <Text size={15} weight="medium">
+            <Text size={14} weight="medium">
               {showCountdown ? '' : 'Due '}
               {dateTimeLabel(a.due_at)}
             </Text>
             {showCountdown ? <CountdownLabel iso={a.due_at} /> : null}
           </View>
         ) : (
-          <Text size={15} weight="medium">
+          <Text size={14} weight="medium">
             No deadline
           </Text>
         )}

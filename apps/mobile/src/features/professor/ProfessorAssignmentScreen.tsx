@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Copy, Lock, MoreHorizontal, Pencil, Rocket, Trash2, Upload } from 'lucide-react-native';
+import { Copy, Lock, Pencil, Rocket, Trash2, Upload } from 'lucide-react-native';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -8,8 +8,7 @@ import { EmptyState, ErrorState, Skeleton } from '@/components/ui/feedback';
 import { Row, ScreenScaffold, Section } from '@/components/ui/layout';
 import { Tabs } from '@/components/ui/tabs';
 import { Markdownish } from '@/components/ui/markdownish';
-import { Button, IconButton } from '@/components/ui/primitives';
-import { Sheet, SheetAction } from '@/components/ui/sheet';
+import { Button } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { AttachmentList } from '@/features/coursework/AttachmentList';
 import { StatusBadge } from '@/features/coursework/AssignmentRowItem';
@@ -40,7 +39,6 @@ export function ProfessorAssignmentScreen() {
   const dup = useDuplicateAssignment();
   const pubGrades = usePublishGrades();
   const [tab, setTab] = useState<Tab>('submissions');
-  const [menu, setMenu] = useState(false);
   const [editing, setEditing] = useState(false);
 
   if (isNew) {
@@ -66,7 +64,6 @@ export function ProfessorAssignmentScreen() {
   if (editing) return <AssignmentComposer courseId={a.course_id} assignment={a} onDone={() => setEditing(false)} onCancel={() => setEditing(false)} />;
 
   const run = async (fn: () => Promise<unknown>, ok: string) => {
-    setMenu(false);
     try {
       await fn();
       toast.success(ok);
@@ -84,7 +81,6 @@ export function ProfessorAssignmentScreen() {
     }, 'Done');
   };
   const doDelete = async () => {
-    setMenu(false);
     if (!(await confirm('Delete this assignment?', 'This cannot be undone. It only works when nobody has submitted.', { confirmLabel: 'Delete', destructive: true }))) return;
     try {
       await del.mutateAsync(a.id);
@@ -132,7 +128,14 @@ export function ProfessorAssignmentScreen() {
         void subs.refetch();
       }}
       refreshing={aq.isRefetching}
-      right={<IconButton icon={MoreHorizontal} label="Assignment actions" onPress={() => setMenu(true)} />}>
+      menu={[
+        { label: 'Edit', icon: Pencil, onPress: () => setEditing(true) },
+        { label: 'Duplicate', icon: Copy, onPress: () => void run(async () => { const nid = await dup.mutateAsync(a); router.replace({ pathname: '/assignment/[id]', params: { id: nid } }); }, 'Copy created as a draft') },
+        ...(a.status === 'draft' || a.status === 'scheduled' ? [{ label: 'Publish now', icon: Rocket, onPress: () => void run(() => publish.mutateAsync(a.id), 'Published') }] : []),
+        ...(a.status === 'published' ? [{ label: 'Close to submissions', icon: Lock, onPress: async () => { if (await confirm('Close this assignment?', 'Students can no longer submit or change work.', { confirmLabel: 'Close' })) void run(() => close.mutateAsync(a.id), 'Closed'); } }] : []),
+        { separator: true as const },
+        { label: 'Delete', icon: Trash2, danger: true, hint: (a.submitted_count ?? 0) > 0 ? 'Locked' : undefined, onPress: doDelete },
+      ]}>
       <View style={{ flexDirection: 'row', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
         <StatusBadge status={a.status} />
         <Text variant="meta" color="muted" style={{ flexShrink: 1 }}>
@@ -147,13 +150,6 @@ export function ProfessorAssignmentScreen() {
       {a.status === 'scheduled' ? <Text variant="meta" color="muted">Scheduled to publish {a.publish_at ? dateTimeLabel(a.publish_at) : 'soon'}.</Text> : null}
       <Tabs<Tab> tabs={[{ key: 'submissions', label: 'Submissions', count: a.submitted_count ?? undefined }, { key: 'overview', label: 'Overview' }]} value={tab} onChange={setTab} />
       {tab === 'submissions' ? submissionsPane : overview}
-      <Sheet visible={menu} onClose={() => setMenu(false)} title="Assignment">
-        <SheetAction label="Edit" icon={Pencil} onPress={() => { setMenu(false); setEditing(true); }} />
-        <SheetAction label="Duplicate" icon={Copy} onPress={() => void run(async () => { const nid = await dup.mutateAsync(a); router.replace({ pathname: '/assignment/[id]', params: { id: nid } }); }, 'Copy created as a draft')} />
-        {a.status === 'published' ? <SheetAction label="Close to submissions" icon={Lock} onPress={async () => { if (await confirm('Close this assignment?', 'Students can no longer submit or change work.', { confirmLabel: 'Close' })) void run(() => close.mutateAsync(a.id), 'Closed'); else setMenu(false); }} /> : null}
-        {a.status === 'draft' || a.status === 'scheduled' ? <SheetAction label="Publish now" icon={Rocket} onPress={() => void run(() => publish.mutateAsync(a.id), 'Published')} /> : null}
-        <SheetAction label="Delete" icon={Trash2} danger subtitle={(a.submitted_count ?? 0) > 0 ? 'Not possible after students submitted' : undefined} onPress={doDelete} />
-      </Sheet>
     </ScreenScaffold>
   );
 }

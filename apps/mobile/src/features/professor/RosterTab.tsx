@@ -80,7 +80,7 @@ export function RosterTab({ course }: { course: CourseFull }) {
   return (
     <View style={{ gap: 14 }}>
       <Card style={{ gap: 12 }}>
-        <Text size={15} weight="medium">
+        <Text size={14} weight="medium">
           Genuine students only
         </Text>
         <Text variant="meta" color="muted">
@@ -259,7 +259,7 @@ function ImportSheet({ visible, onClose, course }: { visible: boolean; onClose: 
         {result ? (
           <>
             <View style={{ backgroundColor: colors.surface2, borderRadius: radius.field, padding: 14, gap: 4 }}>
-              <Text size={15} weight="medium">
+              <Text size={14} weight="medium">
                 Import finished
               </Text>
               <Text variant="meta" color="text2">

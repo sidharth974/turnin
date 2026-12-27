@@ -147,7 +147,7 @@ export function AssignmentComposer({ courseId, assignment, onDone, onCancel }: {
 
       <Section title="Late and resubmission" card={false}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <Text size={15} style={{ flex: 1 }}>
+          <Text size={14} style={{ flex: 1 }}>
             Accept late submissions
           </Text>
           <Switch value={draft.allow_late} onValueChange={(v) => set({ allow_late: v })} accessibilityLabel="Accept late submissions" />
@@ -159,7 +159,7 @@ export function AssignmentComposer({ courseId, assignment, onDone, onCancel }: {
           </>
         ) : null}
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <Text size={15} style={{ flex: 1 }}>
+          <Text size={14} style={{ flex: 1 }}>
             Let students unsubmit and resubmit
           </Text>
           <Switch value={draft.allow_resubmit} onValueChange={(v) => set({ allow_resubmit: v })} accessibilityLabel="Allow resubmission" />
@@ -170,7 +170,7 @@ export function AssignmentComposer({ courseId, assignment, onDone, onCancel }: {
         <Section title={draft.kind === 'file' ? 'File rules' : 'Answer rules'} card={false}>
           {draft.kind === 'written' ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <Text size={15} style={{ flex: 1 }}>
+              <Text size={14} style={{ flex: 1 }}>
                 Typed answer required (attachments alone are not enough)
               </Text>
               <Switch value={draft.require_text} onValueChange={(v) => set({ require_text: v })} accessibilityLabel="Typed answer required" />
@@ -198,7 +198,7 @@ export function AssignmentComposer({ courseId, assignment, onDone, onCancel }: {
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
             <View style={{ flex: 1 }}>
-              <Text size={15}>Hold results for review</Text>
+              <Text size={14}>Hold results for review</Text>
               <Text variant="caption" color="muted">
                 Quizzes grade instantly by default. Turn on to publish scores yourself.
               </Text>

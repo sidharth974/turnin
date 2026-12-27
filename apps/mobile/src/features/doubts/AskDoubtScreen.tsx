@@ -132,7 +132,7 @@ export function AskDoubtScreen() {
       <Card>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56 }}>
           <View style={{ flex: 1, gap: 2 }}>
-            <Text size={15} weight="medium">
+            <Text size={14} weight="medium">
               Hide my name from classmates
             </Text>
             <Text variant="caption" color="muted">

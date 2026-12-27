@@ -50,7 +50,7 @@ export function UpdateBanner() {
             <Icon size={16} strokeWidth={1.5} color={isError ? colors.danger : colors.accentInk} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text size={15} weight="semibold">
+            <Text size={14} weight="semibold">
               {title}
             </Text>
             <Text size={12.5} color="muted">

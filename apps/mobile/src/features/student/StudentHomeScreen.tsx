@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Plus } from 'lucide-react-native';
+import { CalendarRange, CircleHelp, Plus, Scale } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
@@ -50,7 +50,7 @@ export function StudentHomeScreen() {
   };
 
   return (
-    <ScreenScaffold title={isWide ? undefined : title} subtitle={isWide ? undefined : subtitle} tabRoot width="reading" gap={56} onRefresh={refresh} refreshing={assignments.isRefetching}>
+    <ScreenScaffold title={isWide ? undefined : title} subtitle={isWide ? undefined : subtitle} width="reading" gap={56} onRefresh={refresh} refreshing={assignments.isRefetching} menu={[{ label: 'Join a course', icon: Plus, onPress: () => setJoin(true) }, { label: 'Weekly recap', icon: CalendarRange, onPress: () => router.push('/weekly-recap') }, { separator: true }, { label: 'Doubts', icon: CircleHelp, onPress: () => router.push('/doubts') }, { label: 'Regrade requests', icon: Scale, onPress: () => router.push('/regrades') }]}>
       {isWide ? <PageTitle title={title} subtitle={subtitle} /> : null}
       {assignments.isLoading ? (
         <SkeletonRows />
@@ -72,7 +72,7 @@ export function StudentHomeScreen() {
               <Text size={isWide ? 32 : 28} lineHeight={isWide ? 38 : 34} weight="light" accessibilityRole="header">
                 {next.title}
               </Text>
-              <Text size={15} color={new Date(next.due_at!).getTime() < now ? 'danger' : 'muted'}>
+              <Text size={14} color={new Date(next.due_at!).getTime() < now ? 'danger' : 'muted'}>
                 {next.course_code} · {dueLabel(next.due_at!)}
               </Text>
               <View style={{ paddingTop: 8 }}>

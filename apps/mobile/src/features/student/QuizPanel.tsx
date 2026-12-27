@@ -77,7 +77,7 @@ export function QuizPanel({ questions, loading, error, onRetry, draft, editable 
                       }}
                       style={{ minHeight: TOUCH, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, borderRadius: radius.field, backgroundColor: on ? colors.surface2 : 'transparent', borderWidth: HAIRLINE, borderColor: on ? colors.text : colors.border }}>
                       <Icon size={16} color={on ? colors.text : colors.muted} strokeWidth={1.5} />
-                      <Text size={15} style={{ flex: 1 }}>
+                      <Text size={14} style={{ flex: 1 }}>
                         {opt}
                       </Text>
                     </Pressable>

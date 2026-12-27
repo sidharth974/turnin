@@ -5,7 +5,8 @@ import { View } from 'react-native';
 
 import { EmptyState, QueryBoundary, SkeletonRows } from '@/components/ui/feedback';
 import { FadeRise } from '@/components/ui/motion';
-import { Tabs } from '@/components/ui/tabs';
+import { DrawerSection } from '@/components/ui/drawer';
+import { SelectField } from '@/components/ui/popover';
 import { Row, ScreenScaffold, Section } from '@/components/ui/layout';
 import { groupByDay } from '@/lib/agenda';
 import { useAgenda } from '@/lib/api/agenda';
@@ -20,8 +21,7 @@ export function StudentAgendaScreen() {
   const [when, setWhen] = useState<'upcoming' | 'earlier'>('upcoming');
   const colorOf = useMemo(() => new Map((courses.data ?? []).map((c) => [c.id, c.color ?? c.id])), [courses.data]);
   return (
-    <ScreenScaffold title="Agenda" tabRoot width="reading" gap={40} onRefresh={() => void q.refetch()} refreshing={q.isRefetching}>
-      <Tabs tabs={[{ key: 'upcoming', label: 'Upcoming' }, { key: 'earlier', label: 'Earlier' }]} value={when} onChange={setWhen} />
+    <ScreenScaffold title="Agenda" width="reading" panel={{ title: 'Filters', badge: when !== 'upcoming', children: <DrawerSection first><SelectField label="Show" value={when} onChange={setWhen} options={[{ value: 'upcoming', label: 'Upcoming' }, { value: 'earlier', label: 'Earlier' }]} /></DrawerSection> }} gap={40} onRefresh={() => void q.refetch()} refreshing={q.isRefetching}>
       <QueryBoundary
         q={q}
         skeleton={<SkeletonRows />}

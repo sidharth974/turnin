@@ -7,7 +7,8 @@ import { EmptyState, QueryBoundary, SkeletonRows } from '@/components/ui/feedbac
 import { SearchField } from '@/components/ui/forms';
 import { Row, Section } from '@/components/ui/layout';
 import { Button, IconButton } from '@/components/ui/primitives';
-import { Sheet, SheetAction } from '@/components/ui/sheet';
+import { SidePanel } from '@/components/ui/drawer';
+import { SheetAction } from '@/components/ui/sheet';
 import { QuietStatus } from '@/features/coursework/QuietStatus';
 import { Text } from '@/components/ui/text';
 import { useSubmissions, type SubmissionRow } from '@/lib/api/submissions';
@@ -65,7 +66,7 @@ export function SubmissionsList({ assignmentId, points }: { assignmentId: string
           )
         }
       </QueryBoundary>
-      <Sheet visible={open} onClose={() => setOpen(false)} title="Filter and sort">
+      <SidePanel visible={open} onClose={() => setOpen(false)} title="Filter and sort">
         <Text size={13} weight="medium" color="muted" style={{ paddingHorizontal: 14, paddingTop: 6 }}>
           Status
         </Text>
@@ -87,7 +88,7 @@ export function SubmissionsList({ assignmentId, points }: { assignmentId: string
           <Button label="Reset" variant="secondary" icon={Check} onPress={() => setF({ ...DEFAULT_FILTERS, search: f.search })} style={{ flex: 1 }} />
           <Button label="Done" onPress={() => setOpen(false)} style={{ flex: 1 }} />
         </View>
-      </Sheet>
+      </SidePanel>
     </View>
   );
 }

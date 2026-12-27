@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
 import { Button, Switch } from '@/components/ui/primitives';
-import { Sheet } from '@/components/ui/sheet';
+import { SidePanel } from '@/components/ui/drawer';
 import { Text } from '@/components/ui/text';
 import type { AssignmentOption } from '@/lib/api/doubts';
 import { DEFAULT_DOUBT_FILTERS, type DoubtFilters, type DoubtStatus } from '@/lib/doubts';
@@ -18,7 +18,7 @@ function ToggleRow({ label, hint, value, onChange }: { label: string; hint: stri
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52 }}>
       <View style={{ flex: 1 }}>
-        <Text size={15} weight="medium">
+        <Text size={14} weight="medium">
           {label}
         </Text>
         <Text variant="caption" color="muted">
@@ -33,8 +33,8 @@ function ToggleRow({ label, hint, value, onChange }: { label: string; hint: stri
 /** Secondary filters for the doubt list (status, assignment, mine, unanswered). Applied live; "Reset" clears them. */
 export function DoubtFiltersSheet({ visible, onClose, filters, onChange, assignments, staff }: { visible: boolean; onClose: () => void; filters: DoubtFilters; onChange: (f: DoubtFilters) => void; assignments: AssignmentOption[]; staff: boolean }) {
   return (
-    <Sheet visible={visible} onClose={onClose} title="Filter doubts">
-      <View style={{ gap: 16, padding: 10 }}>
+    <SidePanel visible={visible} onClose={onClose} title="Filter doubts">
+      <View style={{ gap: 16, padding: 4 }}>
         <View style={{ gap: 8 }}>
           <Text size={13} weight="medium" color="text2">
             Status
@@ -56,6 +56,6 @@ export function DoubtFiltersSheet({ visible, onClose, filters, onChange, assignm
           <Button label="Done" onPress={onClose} />
         </View>
       </View>
-    </Sheet>
+    </SidePanel>
   );
 }

@@ -3,7 +3,8 @@ import { BookOpen, Plus } from 'lucide-react-native';
 import { useState } from 'react';
 
 import { EmptyState, QueryBoundary, SkeletonRows } from '@/components/ui/feedback';
-import { Tabs } from '@/components/ui/tabs';
+import { DrawerSection } from '@/components/ui/drawer';
+import { ToggleRow } from '@/components/ui/panel';
 import { FadeRise } from '@/components/ui/motion';
 import { ListGroup, Row, ScreenScaffold } from '@/components/ui/layout';
 import { Button, IconButton } from '@/components/ui/primitives';
@@ -18,8 +19,7 @@ export function ProfessorCoursesScreen() {
   const q = useCourseList({ includeArchived: archived === 'all' });
   const [form, setForm] = useState(false);
   return (
-    <ScreenScaffold title="Courses" tabRoot width="reading" gap={40} onRefresh={() => void q.refetch()} refreshing={q.isRefetching} right={<IconButton icon={Plus} label="New course" onPress={() => setForm(true)} />}>
-      <Tabs tabs={[{ key: 'active', label: 'Active' }, { key: 'all', label: 'Include archived' }]} value={archived} onChange={setArchived} />
+    <ScreenScaffold title="Courses" width="reading" panel={{ title: 'Filters', badge: archived === 'all', children: <DrawerSection first><ToggleRow label="Show archived" subtitle="Include read-only past courses" value={archived === 'all'} onValueChange={(v) => setArchived(v ? 'all' : 'active')} /></DrawerSection> }} gap={40} onRefresh={() => void q.refetch()} refreshing={q.isRefetching} right={<IconButton icon={Plus} label="New course" onPress={() => setForm(true)} />}>
       <QueryBoundary
         q={q}
         skeleton={<SkeletonRows />}

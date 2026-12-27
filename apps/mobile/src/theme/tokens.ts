@@ -222,6 +222,10 @@ export const radius = { card: 16, feature: 16, field: 12, thumb: 10, media: 14, 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 /** Minimum touch target (px). */
 export const TOUCH = 44;
+/** Compact control heights (AI Studio sized): nav/menu rows, pill buttons, fields. Hit areas stay 44 via hitSlop. */
+export const SIZE = { row: 40, navRow: 36, menuRow: 40, button: 40, buttonCompact: 32, field: 40, topBar: 52, icon: 16, iconNav: 18 } as const;
+/** Side panel / drawer width: min(86% of the window, 360). */
+export const DRAWER_MAX = 360;
 /** Side padding of a screen body on narrow layouts. */
 export const GUTTER = 24;
 /** Side padding of a screen body on wide layouts. */
@@ -240,15 +244,15 @@ export const fonts = {
   displayBold: 'Inter_400Regular',
 } as const;
 
-/** Type scale: 12 caption, 13 meta, 15 body, 15/500 row title, 18 section, 20 sheet title, 32 screen title (light), 48 hero. */
+/** Type scale (compact, AI Studio sized): 12 caption, 13 meta, 14 body, 14/500 row title, 16/500 section, 18 sheet/dialog/top-bar title, 28/300 content heading, 48 hero. */
 export const typeScale = {
   caption: { size: 12, lineHeight: 16 },
   meta: { size: 13, lineHeight: 18 },
-  body: { size: 15, lineHeight: 22 },
-  rowTitle: { size: 15, lineHeight: 22 },
-  section: { size: 18, lineHeight: 26 },
-  sheetTitle: { size: 20, lineHeight: 26 },
-  screenTitle: { size: 32, lineHeight: 38 },
+  body: { size: 14, lineHeight: 20 },
+  rowTitle: { size: 14, lineHeight: 20 },
+  section: { size: 16, lineHeight: 24 },
+  sheetTitle: { size: 18, lineHeight: 24 },
+  screenTitle: { size: 28, lineHeight: 34 },
   hero: { size: 48, lineHeight: 54 },
 } as const;
 

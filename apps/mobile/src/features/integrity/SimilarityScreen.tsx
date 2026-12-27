@@ -9,6 +9,7 @@ import { EmptyState, ErrorState, SkeletonRows } from '@/components/ui/feedback';
 import { TextArea } from '@/components/ui/forms';
 import { ScreenScaffold, Section, Row, useBreakpoint } from '@/components/ui/layout';
 import { Badge, Button, Chip, IconButton, Note , HAIRLINE } from '@/components/ui/primitives';
+import { SidePanel } from '@/components/ui/drawer';
 import { Sheet, SheetAction } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { errorMessage } from '@/lib/errors';
@@ -114,14 +115,14 @@ export function SimilarityScreen() {
         listBody
       )}
 
-      <Sheet visible={sheet === 'filter'} onClose={() => setSheet(null)} title="Filter matches">
+      <SidePanel visible={sheet === 'filter'} onClose={() => setSheet(null)} title="Filter matches">
         <View style={{ gap: space.lg, paddingBottom: space.md }}>
           <FilterGroup label="Status" options={[['open', 'Open'], ['confirmed', 'Confirmed'], ['dismissed', 'Dismissed'], ['all', 'All']]} value={filter.status} onChange={(v) => setFilter({ ...filter, status: v as MatchFilter['status'] })} />
           <FilterGroup label="Kind" options={[['all', 'All'], ['code', 'Code'], ['text', 'Written']]} value={filter.kind} onChange={(v) => setFilter({ ...filter, kind: v as MatchFilter['kind'] })} />
           <FilterGroup label="Minimum score" options={[['0', 'Any'], ['0.3', '30%'], ['0.5', '50%'], ['0.7', '70%'], ['0.85', '85%']]} value={String(filter.min)} onChange={(v) => setFilter({ ...filter, min: Number(v) })} />
           <Button label="Reset" variant="ghost" onPress={() => setFilter(DEFAULT_FILTER)} />
         </View>
-      </Sheet>
+      </SidePanel>
       {current ? (
         <>
           <DecisionSheet visible={sheet === 'note'} onClose={() => setSheet(null)} match={current} />

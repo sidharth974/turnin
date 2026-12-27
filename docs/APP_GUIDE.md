@@ -208,3 +208,11 @@ Use `QueryBoundary` (above) or hand-roll: `isLoading` -> `SkeletonRows`/`Skeleto
 - Paste policy comes from `assignment.settings.paste_policy === 'block'`. Telemetry goes through `start_editor_session`, `log_editor_events` and `save_revision` (batched, retried, queued offline).
 - Integrity: `<IntegrityPanel submissionId />` (`@/features/integrity/IntegrityPanel`) shows the risk badge, plain-language reasons, stats, revision replay and matches. Matched ranges map to files with `integrity/ranges.ts` (same joining rule as `_shared/similarity.ts`).
 - `@/features/codelab/use-latest` gives an always-current ref (updated after commit) for timers and listeners; the React compiler lint forbids writing `ref.current` during render.
+
+
+## UI shell (v3.1)
+- Navigation: sidebar on wide screens, left drawer (hamburger) on narrow ones; no tab bar. Nav structure lives in `components/shell/nav.ts` (`navSections`), rendered by `NavContent`.
+- `ScreenScaffold` props: `right` (one contextual icon), `menu` (⋮ items: `{label, icon, onPress, disabled, danger, hint}` or `{ separator: true }`), `panel` (`{title, icon?, children, actions?, defaultOpen?, badge?, open?, onOpenChange?}`: right drawer, docked on wide).
+- Use `confirm()` for destructive confirmations (renders `Dialog`), `Dialog`/`Stepper` for multi-step flows, `SidePanel` instead of `Sheet` for filters and settings, `SelectField` for choices, `ToggleRow`/`Switch` for settings.
+- UI harness flags (preview builds only): `?drawer=left`, `?panel=open`, `?menu=open`, `?dialog=confirm|steps`.
+- Profile: appearance (theme select, accent option cards) and notification toggles live in its right panel; Android shows "Check for updates".

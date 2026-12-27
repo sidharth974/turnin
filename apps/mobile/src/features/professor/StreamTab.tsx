@@ -127,7 +127,7 @@ function PostComposer({ visible, onClose, courseId, post }: { visible: boolean; 
         <TextField label="Link (optional)" value={link} onChangeText={setLink} autoCapitalize="none" keyboardType="url" placeholder="https://" />
         <FilePickerRow label="Attachments" items={up.items} onPick={up.add} onRemove={up.remove} />
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Text size={15}>Pin to the top</Text>
+          <Text size={14}>Pin to the top</Text>
           <Switch value={pinned} onValueChange={setPinned} accessibilityLabel="Pin to the top" />
         </View>
         {err ? (

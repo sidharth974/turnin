@@ -48,7 +48,7 @@ export function CommunityScreen() {
   }
 
   return (
-    <ScreenScaffold title="Community" tabRoot width="wide" onRefresh={() => void q.refetch()} refreshing={q.isRefetching && !q.isLoading} right={<IconButton icon={Plus} label="Start a group" onPress={() => router.push('/group/new')} />}>
+    <ScreenScaffold title="Community" width="wide" onRefresh={() => void q.refetch()} refreshing={q.isRefetching && !q.isLoading} right={<IconButton icon={Plus} label="Start a group" onPress={() => router.push('/group/new')} />}>
       <TransparencyNote compact />
       <Segmented value={tab} onChange={setTab} accessibilityLabel="Groups" options={[{ value: 'discover', label: 'Discover' }, { value: 'mine', label: 'My groups' }]} />
       <SearchField value={query} onChangeText={setQuery} placeholder="Search groups" />

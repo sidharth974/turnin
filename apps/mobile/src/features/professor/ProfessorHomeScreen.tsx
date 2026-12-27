@@ -1,5 +1,5 @@
 import { useRouter, type Href } from 'expo-router';
-import { Plus } from 'lucide-react-native';
+import { CircleHelp, Plus, Scale } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
@@ -45,7 +45,7 @@ export function ProfessorHomeScreen() {
 
   if (noCourses) {
     return (
-      <ScreenScaffold title={isWide ? undefined : title} tabRoot width="reading" gap={56}>
+      <ScreenScaffold title={isWide ? undefined : title} width="reading" gap={56}>
         {head}
         <EmptyState icon={Plus} title="Start with a course" message="Create a course, add your students by roster (roll number plus email or phone), then publish your first assignment." action={<Button label="Create a course" icon={Plus} onPress={() => setForm(true)} />} />
         {sheet}
@@ -54,7 +54,7 @@ export function ProfessorHomeScreen() {
   }
   const extra = [reg.length ? plural(reg.length, 'regrade request') : null, dbt.length ? plural(dbt.length, 'unanswered doubt') : null].filter(Boolean).join('  ·  ');
   return (
-    <ScreenScaffold title={isWide ? undefined : title} tabRoot width="reading" gap={56} onRefresh={refresh} refreshing={review.isRefetching}>
+    <ScreenScaffold title={isWide ? undefined : title} width="reading" gap={56} onRefresh={refresh} refreshing={review.isRefetching} menu={[{ label: 'New course', icon: Plus, onPress: () => setForm(true) }, { separator: true }, { label: 'Doubt inbox', icon: CircleHelp, onPress: () => router.push('/doubts') }, { label: 'Regrade requests', icon: Scale, onPress: () => router.push('/regrades') }]}>
       {head}
       <FadeRise index={1}>
         <View style={{ gap: 8 }}>
@@ -64,7 +64,7 @@ export function ProfessorHomeScreen() {
           <Text size={isWide ? 48 : 40} lineHeight={isWide ? 54 : 46} weight="light">
             {review.totalWaiting}
           </Text>
-          <Text size={15} color="muted">
+          <Text size={14} color="muted">
             {review.totalWaiting === 1 ? 'submission to grade' : 'submissions to grade'}
             {extra ? `  ·  ${extra}` : ''}
           </Text>

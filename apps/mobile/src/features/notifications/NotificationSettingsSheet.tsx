@@ -1,7 +1,7 @@
 import { Platform, View } from 'react-native';
 
 import { Switch } from '@/components/ui/primitives';
-import { Sheet } from '@/components/ui/sheet';
+import { SidePanel } from '@/components/ui/drawer';
 import { Text } from '@/components/ui/text';
 import { usePushPrefs } from '@/lib/api/notifications';
 import { NOTIF_CATEGORIES } from '@/lib/notifications';
@@ -14,12 +14,12 @@ import { NOTIF_CATEGORIES } from '@/lib/notifications';
 export function NotificationSettingsSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   const { prefs, set, loaded } = usePushPrefs();
   return (
-    <Sheet visible={visible} onClose={onClose} title="Push notifications">
+    <SidePanel visible={visible} onClose={onClose} title="Push notifications">
       <View style={{ gap: 4, padding: 10 }}>
         {NOTIF_CATEGORIES.map((c) => (
           <View key={c.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56 }}>
             <View style={{ flex: 1 }}>
-              <Text size={15} weight="medium">
+              <Text size={14} weight="medium">
                 {c.label}
               </Text>
               <Text variant="caption" color="muted">
@@ -33,6 +33,6 @@ export function NotificationSettingsSheet({ visible, onClose }: { visible: boole
           {Platform.OS === 'web' ? 'Push notifications are sent to the mobile app. These choices are saved in this browser.' : 'These choices are saved on this device and hide banners while the app is open. Your inbox always lists everything.'}
         </Text>
       </View>
-    </Sheet>
+    </SidePanel>
   );
 }

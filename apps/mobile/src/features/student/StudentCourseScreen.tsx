@@ -8,7 +8,7 @@ import { EmptyState, ErrorState, QueryBoundary, Skeleton, SkeletonRows } from '@
 import { FadeRise } from '@/components/ui/motion';
 import { Row, ScreenScaffold, Section } from '@/components/ui/layout';
 import { Tabs } from '@/components/ui/tabs';
-import { IconButton } from '@/components/ui/primitives';
+
 import { Text } from '@/components/ui/text';
 import { CourseMeta } from '@/features/coursework/CourseMeta';
 import { StudentAssignmentRow } from '@/features/coursework/AssignmentRowItem';
@@ -66,7 +66,7 @@ export function StudentCourseScreen() {
     void members.refetch();
   };
   return (
-    <ScreenScaffold title={c.title} back width="reading" gap={40} onRefresh={refresh} refreshing={posts.isRefetching || assignments.isRefetching} right={<IconButton icon={LogOut} label="Leave course" onPress={doLeave} />}>
+    <ScreenScaffold title={c.title} back width="reading" gap={40} onRefresh={refresh} refreshing={posts.isRefetching || assignments.isRefetching} menu={[{ label: 'Leave course', icon: LogOut, danger: true, onPress: doLeave }]}>
       <View style={{ gap: 12 }}>
         <CourseMeta color={c.color ?? c.id} parts={[c.code, c.term, c.owner_name]} />
         <Tabs<Tab>

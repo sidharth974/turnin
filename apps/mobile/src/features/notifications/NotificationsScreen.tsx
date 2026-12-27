@@ -7,7 +7,7 @@ import { EmptyState, ErrorState, SkeletonRows } from '@/components/ui/feedback';
 import { Segmented } from '@/components/ui/forms';
 import { Row, ScreenScaffold, Section } from '@/components/ui/layout';
 import { FadeRise } from '@/components/ui/motion';
-import { IconButton } from '@/components/ui/primitives';
+
 import { Text } from '@/components/ui/text';
 import { NotificationSettingsSheet } from '@/features/notifications/NotificationSettingsSheet';
 import { useMarkNotificationsRead, useNotifications, type NotificationRow } from '@/lib/api/notifications';
@@ -112,12 +112,10 @@ export function NotificationsScreen() {
       width="narrow"
       onRefresh={() => void q.refetch()}
       refreshing={q.isRefetching && !q.isLoading}
-      right={
-        <>
-          <IconButton icon={CheckCheck} label="Mark all as read" disabled={unread === 0 || mark.isPending} onPress={markAll} />
-          <IconButton icon={Settings2} label="Notification settings" onPress={() => setSettings(true)} />
-        </>
-      }>
+      menu={[
+        { label: 'Mark all as read', icon: CheckCheck, disabled: unread === 0 || mark.isPending, onPress: markAll },
+        { label: 'Notification settings', icon: Settings2, onPress: () => setSettings(true) },
+      ]}>
       {(all?.length ?? 0) > 0 ? <Segmented value={filter} onChange={setFilter} accessibilityLabel="Show" options={[{ value: 'all', label: 'All' }, { value: 'unread', label: `Unread${unread ? ` (${unread})` : ''}` }]} /> : null}
       {body}
       <NotificationSettingsSheet visible={settings} onClose={() => setSettings(false)} />

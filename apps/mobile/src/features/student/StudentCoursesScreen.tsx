@@ -23,7 +23,7 @@ export function StudentCoursesScreen() {
   const st = useMyStats().data;
   const subtitle = st && st.submitted_total > 0 ? [`${st.streak_current}-day streak`, `${percent(st.on_time_rate)} on time`, st.avg_score_pct != null ? `${Math.round(st.avg_score_pct)}% average` : null].filter(Boolean).join('  ·  ') : undefined;
   return (
-    <ScreenScaffold title={isWide ? undefined : 'Courses'} subtitle={isWide ? undefined : subtitle} width="reading" gap={40} tabRoot onRefresh={() => void q.refetch()} refreshing={q.isRefetching} right={<IconButton icon={Plus} label="Join a course with a code" onPress={() => setJoin(true)} />}>
+    <ScreenScaffold title={isWide ? undefined : 'Courses'} subtitle={isWide ? undefined : subtitle} width="reading" gap={40} onRefresh={() => void q.refetch()} refreshing={q.isRefetching} right={<IconButton icon={Plus} label="Join a course with a code" onPress={() => setJoin(true)} />}>
       {isWide ? <PageTitle title="Courses" subtitle={subtitle} right={<IconButton icon={Plus} label="Join a course with a code" onPress={() => setJoin(true)} />} /> : null}
       <QueryBoundary
         q={q}

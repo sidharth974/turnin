@@ -83,7 +83,7 @@ function StudentForm({ ctx, requests, submissionId }: { ctx: RegradeContext; req
         </Section>
       ) : win.state === 'closed' || blocked ? (
         <Card style={{ gap: 6 }}>
-          <Text size={15} weight="medium" accessibilityRole="header">
+          <Text size={14} weight="medium" accessibilityRole="header">
             The regrade window has closed
           </Text>
           <Text variant="meta" color="muted">

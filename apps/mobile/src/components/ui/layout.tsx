@@ -1,13 +1,16 @@
 import { useRouter } from 'expo-router';
-import { ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react-native';
-import { Children, createContext, Fragment, isValidElement, useContext, type ReactNode } from 'react';
+import { ChevronLeft, ChevronRight, Menu as MenuIcon, SlidersHorizontal, type LucideIcon } from 'lucide-react-native';
+import { Children, createContext, Fragment, isValidElement, useContext, useEffect, useState, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, RefreshControl, ScrollView, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { NotificationBell } from '@/components/shell/notification-bell';
 import { Avatar } from '@/components/ui/avatar';
-import { isHovered, useHover } from '@/components/ui/motion';
-import { Divider, HAIRLINE, PadContext } from '@/components/ui/primitives';
+import { Drawer } from '@/components/ui/drawer';
+import { MenuButton, type MenuEntry } from '@/components/ui/popover';
+import { previewFlag } from '@/lib/preview-flags';
+import { useUnreadCount } from '@/lib/api/badge';
+import { useHover } from '@/components/ui/motion';
+import { Divider, HAIRLINE, IconButton, PadContext } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { breakpointFor, type Breakpoint } from '@/lib/layout';
 import { useTheme } from '@/theme/theme-provider';
@@ -21,32 +24,71 @@ export function useBreakpoint(): { width: number; height: number; name: Breakpoi
   return { width, height, name, isWide: name === 'wide', isNarrow: name === 'narrow' };
 }
 
-/** Shell layouts set this so ScreenScaffold knows whether a bottom tab bar already owns the bottom safe area. */
-export const ShellContext = createContext<{ tabBar: boolean; sidebar: boolean }>({ tabBar: false, sidebar: false });
+/** The AppShell sets this: `sidebar` = persistent sidebar (wide); `openNav` opens the left drawer (narrow only). */
+export const ShellContext = createContext<{ tabBar: boolean; sidebar: boolean; openNav?: () => void }>({ tabBar: false, sidebar: false });
+
+/** Hamburger that opens the left nav drawer; carries a dot when notifications are unread. */
+function NavButton() {
+  const shell = useContext(ShellContext);
+  const unread = useUnreadCount().data ?? 0;
+  if (!shell.openNav) return null;
+  return <IconButton icon={MenuIcon} size={18} label={unread > 0 ? `Open menu, ${unread} unread notifications` : 'Open menu'} badge={unread > 0} onPress={shell.openNav} />;
+}
+
+function BackButton({ onBack }: { onBack?: () => void }) {
+  const router = useRouter();
+  return <IconButton icon={ChevronLeft} size={18} label="Back" onPress={onBack ?? (() => (router.canGoBack() ? router.back() : router.replace('/')))} />;
+}
+
+export type ScreenPanel = {
+  title: string;
+  /** Trigger icon (default sliders). */
+  icon?: LucideIcon;
+  /** Accessible label of the trigger (default `Open <title>`). */
+  label?: string;
+  children: ReactNode;
+  /** Small icon actions in the panel header, before the X. */
+  actions?: ReactNode;
+  /** Wide screens: start docked open. */
+  defaultOpen?: boolean;
+  /** Show a dot on the trigger (e.g. filters active). */
+  badge?: boolean;
+  /** Controlled open state (optional): lets the screen open the panel from elsewhere (a row, a button). */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+};
 
 /**
- * Screen header: big light title (32/300, tight tracking, left aligned), optional subtitle, a small back chevron on
- * detail screens and ONE right-side action (icon button or pill). `serif` is a deprecated no-op (Inter only).
+ * Screen top bar. Narrow (AI Studio style): 52 px, hamburger (or back) on the left, 17/400 title, then the contextual
+ * actions: `right`, the ⋮ `menu` and the panel trigger. Wide: a big light title (28/300) with the same actions on the right.
  */
-export function ScreenHeader({ title, subtitle, right, back, onBack }: { title: string; subtitle?: string; right?: ReactNode; /** Show a back chevron (detail screens). */ back?: boolean; onBack?: () => void; /** @deprecated no-op */ serif?: boolean }) {
-  const router = useRouter();
+export function ScreenHeader({ title, subtitle, right, back, onBack, menu, panelTrigger }: { title: string; subtitle?: string; right?: ReactNode; /** Show a back chevron (detail screens). */ back?: boolean; onBack?: () => void; menu?: MenuEntry[]; panelTrigger?: ReactNode; /** @deprecated no-op */ serif?: boolean }) {
   const { colors } = useTheme();
   const { isWide } = useBreakpoint();
   const pad = useContext(PadContext);
-  const big = isWide || !back;
+  const actions = (
+    <>
+      {right}
+      {menu && menu.length > 0 ? <MenuButton items={menu} /> : null}
+      {panelTrigger}
+    </>
+  );
+  if (!isWide) {
+    return (
+      <View style={{ minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 2, paddingLeft: pad - 12, paddingRight: pad - 12 }}>
+        {back ? <BackButton onBack={onBack} /> : <NavButton />}
+        <Text size={17} lineHeight={24} weight="regular" style={{ flex: 1, marginLeft: 6, color: colors.text }} numberOfLines={1} accessibilityRole="header">
+          {title}
+        </Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', flexShrink: 0 }}>{actions}</View>
+      </View>
+    );
+  }
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingLeft: back ? pad - 10 : pad, paddingRight: pad, paddingTop: isWide ? 32 : 12, paddingBottom: isWide ? 20 : 12, minHeight: 56 }}>
-      {back ? (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Back"
-          onPress={onBack ?? (() => (router.canGoBack() ? router.back() : router.replace('/')))}
-          style={(st) => ({ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: isHovered(st) ? colors.surface2 : 'transparent' })}>
-          <ChevronLeft size={16} color={colors.text} strokeWidth={1.5} />
-        </Pressable>
-      ) : null}
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingLeft: back ? pad - 10 : pad, paddingRight: pad - 8, paddingTop: 28, paddingBottom: 16, minHeight: 56 }}>
+      {back ? <BackButton onBack={onBack} /> : null}
       <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
-        <Text size={big ? 32 : 24} lineHeight={big ? 38 : 30} weight="light" numberOfLines={back ? 2 : 1} accessibilityRole="header">
+        <Text variant="screenTitle" numberOfLines={back ? 2 : 1} accessibilityRole="header">
           {title}
         </Text>
         {subtitle ? (
@@ -55,7 +97,7 @@ export function ScreenHeader({ title, subtitle, right, back, onBack }: { title: 
           </Text>
         ) : null}
       </View>
-      {right ? <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, flexShrink: 0 }}>{right}</View> : null}
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2, flexShrink: 0 }}>{actions}</View>
     </View>
   );
 }
@@ -66,12 +108,16 @@ export const AppBar = ScreenHeader;
 export type ScreenScaffoldProps = {
   title?: string;
   subtitle?: string;
-  /** Detail screens: shows a back chevron. */
+  /** Detail screens: shows a back chevron instead of the hamburger. */
   back?: boolean;
   onBack?: () => void;
-  /** The ONE right-side action (an `IconButton` or a compact `Button`). */
+  /** Contextual header action(s): an `IconButton` or a compact `Button`. Secondary actions belong in `menu`. */
   right?: ReactNode;
-  /** Set on the 5 tab-root screens: adds the notifications bell to the header on narrow layouts. */
+  /** Items of the ⋮ menu in the header (secondary / rare actions). Empty or missing = no ⋮ button. */
+  menu?: MenuEntry[];
+  /** Right side panel (filters, settings): adds the sliders trigger to the header; a drawer on narrow, docked on wide. */
+  panel?: ScreenPanel;
+  /** @deprecated no-op: every screen with a title gets the hamburger now. */
   tabRoot?: boolean;
   children: ReactNode;
   /** Wrap children in a ScrollView (default true). Pass false when the child is a FlatList/own scroller. */
@@ -93,21 +139,32 @@ export type ScreenScaffoldProps = {
 };
 
 /**
- * Root container of every screen: page background, safe areas, header, content that fills the width beside the sidebar
+ * Root container of every screen: page background, safe areas, top bar, content that fills the width beside the sidebar
  * (up to 1100 px), pull-to-refresh, keyboard avoidance and an optional sticky footer. Provides `PadContext` so Rows,
- * `Section`, `Card bleed` and `CourseBanner` can run edge to edge.
+ * `Section`, `Card bleed` and `CourseBanner` can run edge to edge. `menu` adds the ⋮ menu, `panel` the right drawer.
  */
-export function ScreenScaffold({ title, subtitle, back, onBack, right, tabRoot, children, scroll = true, refreshing, onRefresh, footer, width = 'wide', gap = SECTION_GAP, contentStyle, bare }: ScreenScaffoldProps) {
+export function ScreenScaffold({ title, subtitle, back, onBack, right, menu, panel, children, scroll = true, refreshing, onRefresh, footer, width = 'wide', gap = SECTION_GAP, contentStyle, bare }: ScreenScaffoldProps) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { isWide } = useBreakpoint();
-  const shell = useContext(ShellContext);
   const maxWidth = width === 'full' ? undefined : CONTENT_MAX[width];
   const pad = isWide ? GUTTER_WIDE : GUTTER;
-  const bottom = shell.tabBar && !footer ? 0 : insets.bottom;
-  // Narrow tab screens carry the notifications bell top-right; wide screens have it in the sidebar.
-  const bar = tabRoot && shell.tabBar ? <>{right}<NotificationBell /></> : right;
+  const bottom = insets.bottom;
   const frame: StyleProp<ViewStyle> = { width: '100%', maxWidth, alignSelf: 'center' };
+  const [ownOpen, setOwnOpen] = useState(false);
+  const panelOpen = panel?.open ?? ownOpen;
+  const setPanelOpen = (v: boolean | ((p: boolean) => boolean)) => {
+    const next = typeof v === 'function' ? v(panelOpen) : v;
+    setOwnOpen(next);
+    panel?.onOpenChange?.(next);
+  };
+  useEffect(() => {
+    if (panel && (previewFlag('panel', 'open') || (panel.defaultOpen && isWide))) setPanelOpen(true); // eslint-disable-line react-hooks/set-state-in-effect
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [!!panel, isWide]);
+  const PanelIcon = panel?.icon ?? SlidersHorizontal;
+  const trigger = panel ? <IconButton icon={PanelIcon} label={panel.label ?? (panelOpen && isWide ? `Hide ${panel.title}` : `Open ${panel.title}`)} active={panelOpen && isWide} badge={panel.badge} onPress={() => setPanelOpen((v) => !v)} /> : null;
+  const hasMenu = !!menu && menu.length > 0;
 
   const body = scroll ? (
     <ScrollView
@@ -121,21 +178,42 @@ export function ScreenScaffold({ title, subtitle, back, onBack, right, tabRoot, 
     <View style={[{ flex: 1, paddingHorizontal: pad }, frame, contentStyle]}>{children}</View>
   );
 
+  const showHeader = !bare && !!title;
+  // Wide screens whose content draws its own big heading (title omitted): keep the actions in a slim row.
+  const slimActions = !bare && !title && isWide && (hasMenu || !!panel);
+
   return (
     <PadContext.Provider value={pad}>
-      <View style={{ flex: 1, backgroundColor: colors.bg, paddingTop: insets.top }}>
-        {bare || !title ? null : (
-          <View style={frame}>
-            <ScreenHeader title={title} subtitle={subtitle} back={back} onBack={onBack} right={bar} />
-          </View>
-        )}
-        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-          {body}
-        </KeyboardAvoidingView>
-        {footer ? (
-          <View style={{ backgroundColor: colors.bg, borderTopWidth: HAIRLINE, borderTopColor: colors.divider, paddingBottom: bottom + 12, paddingTop: 12 }}>
-            <View style={[frame, { paddingHorizontal: pad }]}>{footer}</View>
-          </View>
+      <View style={{ flex: 1, flexDirection: 'row', backgroundColor: colors.bg }}>
+        <View style={{ flex: 1, minWidth: 0, paddingTop: insets.top }}>
+          {showHeader ? (
+            <View style={frame}>
+              <ScreenHeader title={title} subtitle={subtitle} back={back} onBack={onBack} right={right} menu={menu} panelTrigger={trigger} />
+              {!isWide && subtitle ? (
+                <Text variant="meta" color="muted" style={{ paddingHorizontal: pad, paddingBottom: 4 }}>
+                  {subtitle}
+                </Text>
+              ) : null}
+            </View>
+          ) : slimActions ? (
+            <View style={[frame, { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', paddingHorizontal: pad - 8, paddingTop: 12 }]}>
+              {hasMenu ? <MenuButton items={menu!} /> : null}
+              {trigger}
+            </View>
+          ) : null}
+          <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+            {body}
+          </KeyboardAvoidingView>
+          {footer ? (
+            <View style={{ backgroundColor: colors.bg, borderTopWidth: HAIRLINE, borderTopColor: colors.divider, paddingBottom: bottom + 12, paddingTop: 12 }}>
+              <View style={[frame, { paddingHorizontal: pad }]}>{footer}</View>
+            </View>
+          ) : null}
+        </View>
+        {panel ? (
+          <Drawer side="right" visible={panelOpen} onClose={() => setPanelOpen(false)} title={panel.title} actions={panel.actions} dock={isWide} width={isWide ? 320 : undefined}>
+            {panel.children}
+          </Drawer>
         ) : null}
       </View>
     </PadContext.Provider>
@@ -257,7 +335,7 @@ export function Row({ title, secondary, icon: Icon, avatar, color, leading, trai
     <>
       {lead}
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-        <Text size={15} lineHeight={22} weight="medium" color={danger ? 'danger' : 'text'} numberOfLines={2}>
+        <Text size={14} lineHeight={22} weight="medium" color={danger ? 'danger' : 'text'} numberOfLines={2}>
           {title}
         </Text>
         {secondary ? (

@@ -28,7 +28,7 @@ export function CodeSetup({ draft, set, languages, errors }: { draft: Assignment
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <View style={{ flex: 1 }}>
-          <Text size={15}>Show hidden test results</Text>
+          <Text size={14}>Show hidden test results</Text>
           <Text variant="caption" color="muted">
             Students see pass or fail for hidden tests after submitting, never the inputs.
           </Text>

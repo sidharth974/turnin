@@ -10,11 +10,11 @@ export type TextVariant = keyof typeof typeScale;
 const VARIANTS: Record<TextVariant, { size: number; lineHeight: number; weight: Weight; tracking?: number }> = {
   caption: { size: 12, lineHeight: 16, weight: 'regular' },
   meta: { size: 13, lineHeight: 18, weight: 'regular' },
-  body: { size: 15, lineHeight: 22, weight: 'regular' },
-  rowTitle: { size: 15, lineHeight: 22, weight: 'medium' },
-  section: { size: 18, lineHeight: 26, weight: 'medium', tracking: -0.2 },
-  sheetTitle: { size: 20, lineHeight: 26, weight: 'regular', tracking: -0.3 },
-  screenTitle: { size: 32, lineHeight: 38, weight: 'light', tracking: -0.64 },
+  body: { size: 14, lineHeight: 20, weight: 'regular' },
+  rowTitle: { size: 14, lineHeight: 20, weight: 'medium' },
+  section: { size: 16, lineHeight: 24, weight: 'medium', tracking: -0.1 },
+  sheetTitle: { size: 18, lineHeight: 24, weight: 'regular', tracking: -0.2 },
+  screenTitle: { size: 28, lineHeight: 34, weight: 'light', tracking: -0.56 },
   hero: { size: 48, lineHeight: 54, weight: 'light', tracking: -0.96 },
 };
 
@@ -41,7 +41,7 @@ export function Text({ variant, size, weight, color = 'text', lineHeight, serif:
   const v = variant ? VARIANTS[variant] : null;
   const w = weight ?? v?.weight ?? 'regular';
   const family = fonts[w];
-  const s = size ?? v?.size ?? 15;
+  const s = size ?? v?.size ?? 14;
   // Display sizes get tight tracking (-0.02em) like the ElevenLabs headings.
   const tracking = v?.tracking ?? (s >= 24 && (w === 'light' || w === 'regular') ? Math.round(s * -0.02 * 100) / 100 : undefined);
   const base: TextStyle = {

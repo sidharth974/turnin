@@ -170,7 +170,7 @@ function InstitutionSheet({ target, onClose }: { target: InstitutionRow | 'new' 
         <TextField label="Name" value={name} onChangeText={setName} required maxLength={160} />
         <TextField label="Email domains" value={domains} onChangeText={setDomains} autoCapitalize="none" autoCorrect={false} placeholder="college.edu, mail.college.edu" hint="People with these domains are recognised as members." />
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <Text size={15} style={{ flex: 1 }}>
+          <Text size={14} style={{ flex: 1 }}>
             Approve professors automatically
           </Text>
           <Switch value={auto} onValueChange={setAuto} accessibilityLabel="Approve professors automatically" />

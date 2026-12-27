@@ -18,7 +18,7 @@ export function ProfessorReviewsScreen() {
   const colorOf = new Map((courses.data ?? []).map((c) => [c.id, c.color ?? c.id]));
   const regrades = queues.data?.regrades ?? [];
   return (
-    <ScreenScaffold title="Reviews" tabRoot width="reading" gap={56} onRefresh={() => { void review.refetch(); void queues.refetch(); }} refreshing={review.isRefetching}>
+    <ScreenScaffold title="Reviews" width="reading" gap={56} onRefresh={() => { void review.refetch(); void queues.refetch(); }} refreshing={review.isRefetching}>
       {review.isLoading ? (
         <SkeletonRows />
       ) : review.isError ? (

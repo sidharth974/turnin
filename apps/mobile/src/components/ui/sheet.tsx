@@ -110,7 +110,7 @@ export function SheetAction({ label, icon: Icon, leading, onPress, danger, selec
       style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48, paddingVertical: 8, paddingHorizontal: 14, borderRadius: radius.field, backgroundColor: pressed || hovered || selected ? colors.surface2 : 'transparent' })}>
       {leading ?? (Icon ? <Icon size={16} color={danger ? colors.danger : colors.text2} strokeWidth={1.5} /> : null)}
       <View style={{ flex: 1 }}>
-        <Text size={15} weight="regular" style={{ color: fg }}>
+        <Text size={14} weight="regular" style={{ color: fg }}>
           {label}
         </Text>
         {subtitle ? (
