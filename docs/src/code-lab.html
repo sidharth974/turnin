@@ -2,47 +2,16 @@
 <section class="page-hero"><div class="wrap">
   <span class="pill">{{icon:code}}Code Lab</span>
   <h1>Write it, run it, <em>test it.</em></h1>
-  <p class="lead">Code assignments usually mean a local setup, a screenshot, a zip file and a prayer. In Turnin the editor, the runner and the tests are part of the assignment, on web and mobile.</p>
-  <div class="cta"><a class="btn primary" href="{{WEB_APP_URL}}">{{icon:arrow-up-right}}Open web app</a><a class="btn secondary" href="integrity.html">How integrity works</a></div>
+  <p class="lead">Editor, runner and tests inside the assignment.</p>
+  <div class="cta"><a class="btn primary" href="{{WEB_APP_URL}}">Open web app</a><a class="btn secondary" href="integrity.html">How integrity works</a></div>
 </div></section>
-
 <section><div class="wrap">
-  <div class="eyebrow reveal">What a student sees</div>
-  <h2 class="reveal">Everything in the editor</h2>
-  <div class="grid core" style="margin-top:22px">
-    <div class="card reveal"><div class="ico a">{{icon:file-code}}</div><h3>Starter files</h3><p>A starting point from the professor, ready to edit.</p></div>
-    <div class="card reveal" style="--d:.08s"><div class="ico b">{{icon:play}}</div><h3>Run with your own input</h3><p>As often as you like. Free runs are rate-limited to keep the runners fair.</p></div>
-    <div class="card reveal" style="--d:.16s"><div class="ico d">{{icon:list-checks}}</div><h3>Visible tests</h3><p>See exactly which cases fail before you hand in.</p></div>
-    <div class="card reveal" style="--d:.24s"><div class="ico f">{{icon:lock}}</div><h3>Hidden tests</h3><p>They run when you submit. Their inputs and answers never reach your device.</p></div>
-  </div>
-  <h3 class="more-h reveal">Languages. Each institution switches on the ones it needs.</h3>
+<div class="eyebrow reveal">In the editor</div><div class="grid core"><div class="card reveal"><div class="ico">{{icon:file-code}}</div><h3>Starter files</h3><p>Ready to edit.</p></div><div class="card reveal" style="--d:0.08s"><div class="ico">{{icon:play}}</div><h3>Run</h3><p>Your own input, any time.</p></div><div class="card reveal" style="--d:0.16s"><div class="ico">{{icon:list-checks}}</div><h3>Visible tests</h3><p>See which cases fail.</p></div><div class="card reveal" style="--d:0.24s"><div class="ico">{{icon:lock}}</div><h3>Hidden tests</h3><p>Run on submit only.</p></div></div>
+  <h3 class="more-h reveal" style="font-size:16px;font-weight:400;margin-top:56px">Languages</h3>
   <ul class="more langs reveal">{{macro:lang-grid}}</ul>
 </div></section>
-
 <section><div class="wrap">
-  <div class="eyebrow reveal">How it works</div>
-  <h2 class="reveal">From keystroke to grade</h2>
-  <ol class="steps reveal" style="margin-top:22px">
-    <li><h3>Professor sets the problem</h3><p>Starter files, allowed languages, time and memory limits, and tests with points and comparison modes.</p></li>
-    <li><h3>Student writes in the editor</h3><p>Syntax highlighting, paste blocked. Each blocked attempt is counted and shown to the professor.</p></li>
-    <li><h3>Code runs in a sandbox</h3><p>A fresh container per run: no network, read-only filesystem, a hard time limit, a memory cap and capped output.</p></li>
-    <li><h3>Submit is a snapshot</h3><p>Files saved, full suite run, an immutable version stored with a receipt. The score shows when grades publish.</p></li>
-  </ol>
-</div></section>
-
-<section><div class="wrap">
-  <div class="eyebrow reveal">About "no copy and paste"</div>
-  <h2 class="reveal">Exact, not exaggerated</h2>
-  <div class="compare" style="margin-top:22px">
-    <div class="card reveal"><h3>What Turnin does</h3><ul class="ticks">
-      <li>{{icon:check}}<span>Blocks paste and drop inside the editor and logs each attempt</span></li>
-      <li>{{icon:check}}<span>Notices text that appeared without matching keystrokes</span></li>
-      <li>{{icon:check}}<span>Keeps a revision history so a professor can replay how the code grew</span></li>
-      <li>{{icon:check}}<span>Compares finished code with the rest of the cohort</span></li></ul></div>
-    <div class="card reveal no" style="--d:.08s"><h3>What nobody can promise</h3><ul class="ticks">
-      <li>{{icon:x}}<span>Someone can still read from another screen and retype. Similarity review and replay exist for that</span></li>
-      <li>{{icon:x}}<span>No tool can prove who wrote something. Turnin shows evidence and a professor weighs it</span></li>
-      <li>{{icon:x}}<span>Turnin does not claim to detect AI-written text</span></li></ul></div>
-  </div>
-  <p style="margin-top:20px"><a class="link-arrow" href="security.html">How the sandbox is secured{{icon:arrow-right}}</a></p>
+<div class="eyebrow reveal">Steps</div>
+  <ol class="steps reveal"><li><h3>Set the problem</h3><p>Starter files, limits and tests.</p></li><li><h3>Write</h3><p>Paste blocked and logged.</p></li><li><h3>Run in a sandbox</h3><p>No network, hard limits.</p></li><li><h3>Submit a snapshot</h3><p>Full suite and a receipt.</p></li></ol>
+  <p style="margin-top:24px"><a class="link-arrow" href="security.html">How the sandbox is secured{{icon:arrow-right}}</a></p>
 </div></section>

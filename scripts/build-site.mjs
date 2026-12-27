@@ -61,9 +61,9 @@ function icon(name) {
 // The mark lives in the app: white check dropped into a tray on a black tile (apps/mobile/assets/images/logo.svg).
 const markSrc = read(join(root, 'apps/mobile/assets/images/logo.svg'));
 const markInner = markSrc.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim();
-const logoInline = `<svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">${markInner}</svg>`;
+const logoInline = `<svg class="logo" viewBox="0 0 64 64" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${markInner}</svg>`;
 // logoSvg(rx): standalone mark; rx 0 gives a full-bleed square for OS icons that apply their own mask
-const logoSvg = (rx = 24) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${markInner.replace(/rx="\d+"/, `rx="${rx}"`)}</svg>`;
+const logoSvg = (rx = 14) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${markInner.replace(/<rect ([^>]*?)\/>/, (m, a) => `<rect ${a} rx="${rx}"/>`)}</svg>`;
 
 // ---------------------------------------------------------------- content helpers
 const LANGS = ['Python', 'JavaScript', 'TypeScript', 'Java', 'C', 'C++', 'C#', 'Go', 'Rust', 'Kotlin', 'Swift', 'Ruby', 'PHP', 'R', 'Haskell', 'Scala', 'Lua', 'Perl', 'Dart', 'Bash', 'SQL', 'Julia'];
@@ -92,6 +92,18 @@ const macros = {
   'lang-count': () => String(LANGS.length),
 };
 
+// App screen for the phone frames: both themes as <img class="scr lt|dk">; CSS shows the one matching the site theme
+// (swapped by .inv, both stacked for .tog). Files: assets/shots/<name>-light.webp and -dark.webp (390 px wide, any height).
+function scr(name, alt) {
+  const i = (t, c, a) => `<img class="scr ${c}" src="assets/shots/${name}-${t}.webp" alt="${esc(a)}" width="390" loading="lazy" decoding="async"${a ? '' : ' aria-hidden="true"'}>`;
+  return i('light', 'lt', alt) + i('dark', 'dk', '');
+}
+// Phone drawn in HTML/CSS (docs/src/screens/<name>.html, 390x844 app space, scaled by CSS): decorative, hidden from assistive tech.
+// {{phone:home}} or {{phone:home+drawer|extra-class}} (several fragments are layered in one app).
+const statusBar = '<div class="sb"><span>9:41</span><i><b></b><b></b><b></b></i></div>';
+function phone(names, cls) {
+  return `<div class="phone ${cls}" data-tilt aria-hidden="true"><div class="pscr"><div class="ap">${statusBar}${names.map((n) => `{{screen:${n}}}`).join('')}</div></div><i class="gl"></i></div>`;
+}
 function expand(html, ctx) {
   for (let pass = 0; pass < 6; pass++) {
     const before = html;
@@ -100,6 +112,9 @@ function expand(html, ctx) {
       .replace(/\{\{icon:([a-z0-9-]+)\}\}/g, (_, n) => icon(n))
       .replace(/\{\{logo\}\}/g, logoInline)
       .replace(/\{\{shot:([a-z0-9-]+)\|([^}]*)\}\}/g, (_, n, alt) => shot(n, alt))
+      .replace(/\{\{scr:([a-z0-9-]+)\|([^}]*)\}\}/g, (_, n, alt) => scr(n, alt))
+      .replace(/\{\{screen:([a-z0-9-]+)\}\}/g, (_, n) => read(join(src, 'screens', `${n}.html`)))
+      .replace(/\{\{phone:([a-z0-9+-]+)(?:\|([^}]*))?\}\}/g, (_, n, cls) => phone(n.split('+'), cls || ''))
       .replace(/\{\{macro:([a-z0-9-]+)\}\}/g, (_, n) => macros[n]())
       .replace(/\{\{page:([a-zA-Z]+)\}\}/g, (_, k) => ctx[k] ?? '')
       .replace(/\{\{([A-Za-z_]+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));

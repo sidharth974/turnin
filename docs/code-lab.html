@@ -35,16 +35,13 @@
 <body data-page="code-lab">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Turnin, home"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" fill="#0A0A0A"/>
-  <path fill="#FFFFFF" d="M22.0 20.0L55.0 20.0L55.0 35.0L22.0 35.0Z"/>
-  <path fill="#FFFFFF" d="M40.0 20.0L55.0 20.0L55.0 78.0L40.0 78.0Z"/>
-  <circle fill="#FFFFFF" cx="69.3" cy="28.1" r="8.9"/></svg><span>Turnin</span></a>
+  <a class="brand" href="index.html" aria-label="Turnin, home"><svg class="logo" viewBox="0 0 64 64" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect width="64" height="64" fill="#0A0A0A"/>
+  <path fill="#FFFFFF" d="M14 14L35 14L35 23L14 23Z"/>
+  <path fill="#FFFFFF" d="M26 14L35 14L35 51L26 51Z"/>
+  <circle fill="#FFFFFF" cx="44.5" cy="19.5" r="5.5"/></svg><span>Turnin</span></a>
   <nav aria-label="Primary">
     <a class="link" href="features.html">Features</a>
-    <a class="link" href="code-lab.html">Code Lab</a>
-    <a class="link" href="integrity.html">Integrity</a>
     <a class="link" href="download.html">Download</a>
-    <a class="link" href="faq.html">FAQ</a>
     <a class="btn primary small" href="https://sidharth974.github.io/turnin/app/">Open app</a>
   </nav>
 </div></header>
@@ -53,60 +50,29 @@
 <section class="page-hero"><div class="wrap">
   <span class="pill"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6" /> <path d="m8 6-6 6 6 6" /></svg>Code Lab</span>
   <h1>Write it, run it, <em>test it.</em></h1>
-  <p class="lead">Code assignments usually mean a local setup, a screenshot, a zip file and a prayer. In Turnin the editor, the runner and the tests are part of the assignment, on web and mobile.</p>
-  <div class="cta"><a class="btn primary" href="https://sidharth974.github.io/turnin/app/"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg>Open web app</a><a class="btn secondary" href="integrity.html">How integrity works</a></div>
+  <p class="lead">Editor, runner and tests inside the assignment.</p>
+  <div class="cta"><a class="btn primary" href="https://sidharth974.github.io/turnin/app/">Open web app</a><a class="btn secondary" href="integrity.html">How integrity works</a></div>
 </div></section>
-
 <section><div class="wrap">
-  <div class="eyebrow reveal">What a student sees</div>
-  <h2 class="reveal">Everything in the editor</h2>
-  <div class="grid core" style="margin-top:22px">
-    <div class="card reveal"><div class="ico a"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 12.5 8 15l2 2.5" /> <path d="m14 12.5 2 2.5-2 2.5" /></svg></div><h3>Starter files</h3><p>A starting point from the professor, ready to edit.</p></div>
-    <div class="card reveal" style="--d:.08s"><div class="ico b"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></div><h3>Run with your own input</h3><p>As often as you like. Free runs are rate-limited to keep the runners fair.</p></div>
-    <div class="card reveal" style="--d:.16s"><div class="ico d"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></svg></div><h3>Visible tests</h3><p>See exactly which cases fail before you hand in.</p></div>
-    <div class="card reveal" style="--d:.24s"><div class="ico f"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></div><h3>Hidden tests</h3><p>They run when you submit. Their inputs and answers never reach your device.</p></div>
-  </div>
-  <h3 class="more-h reveal">Languages. Each institution switches on the ones it needs.</h3>
+<div class="eyebrow reveal">In the editor</div><div class="grid core"><div class="card reveal"><div class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 12.5 8 15l2 2.5" /> <path d="m14 12.5 2 2.5-2 2.5" /></svg></div><h3>Starter files</h3><p>Ready to edit.</p></div><div class="card reveal" style="--d:0.08s"><div class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></div><h3>Run</h3><p>Your own input, any time.</p></div><div class="card reveal" style="--d:0.16s"><div class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></svg></div><h3>Visible tests</h3><p>See which cases fail.</p></div><div class="card reveal" style="--d:0.24s"><div class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></div><h3>Hidden tests</h3><p>Run on submit only.</p></div></div>
+  <h3 class="more-h reveal" style="font-size:16px;font-weight:400;margin-top:56px">Languages</h3>
   <ul class="more langs reveal"><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>Java</li><li>C</li><li>C++</li><li>C#</li><li>Go</li><li>Rust</li><li>Kotlin</li><li>Swift</li><li>Ruby</li><li>PHP</li><li>R</li><li>Haskell</li><li>Scala</li><li>Lua</li><li>Perl</li><li>Dart</li><li>Bash</li><li>SQL</li><li>Julia</li></ul>
 </div></section>
-
 <section><div class="wrap">
-  <div class="eyebrow reveal">How it works</div>
-  <h2 class="reveal">From keystroke to grade</h2>
-  <ol class="steps reveal" style="margin-top:22px">
-    <li><h3>Professor sets the problem</h3><p>Starter files, allowed languages, time and memory limits, and tests with points and comparison modes.</p></li>
-    <li><h3>Student writes in the editor</h3><p>Syntax highlighting, paste blocked. Each blocked attempt is counted and shown to the professor.</p></li>
-    <li><h3>Code runs in a sandbox</h3><p>A fresh container per run: no network, read-only filesystem, a hard time limit, a memory cap and capped output.</p></li>
-    <li><h3>Submit is a snapshot</h3><p>Files saved, full suite run, an immutable version stored with a receipt. The score shows when grades publish.</p></li>
-  </ol>
-</div></section>
-
-<section><div class="wrap">
-  <div class="eyebrow reveal">About "no copy and paste"</div>
-  <h2 class="reveal">Exact, not exaggerated</h2>
-  <div class="compare" style="margin-top:22px">
-    <div class="card reveal"><h3>What Turnin does</h3><ul class="ticks">
-      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Blocks paste and drop inside the editor and logs each attempt</span></li>
-      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Notices text that appeared without matching keystrokes</span></li>
-      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Keeps a revision history so a professor can replay how the code grew</span></li>
-      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Compares finished code with the rest of the cohort</span></li></ul></div>
-    <div class="card reveal no" style="--d:.08s"><h3>What nobody can promise</h3><ul class="ticks">
-      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg><span>Someone can still read from another screen and retype. Similarity review and replay exist for that</span></li>
-      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg><span>No tool can prove who wrote something. Turnin shows evidence and a professor weighs it</span></li>
-      <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg><span>Turnin does not claim to detect AI-written text</span></li></ul></div>
-  </div>
-  <p style="margin-top:20px"><a class="link-arrow" href="security.html">How the sandbox is secured<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></p>
+<div class="eyebrow reveal">Steps</div>
+  <ol class="steps reveal"><li><h3>Set the problem</h3><p>Starter files, limits and tests.</p></li><li><h3>Write</h3><p>Paste blocked and logged.</p></li><li><h3>Run in a sandbox</h3><p>No network, hard limits.</p></li><li><h3>Submit a snapshot</h3><p>Full suite and a receipt.</p></li></ol>
+  <p style="margin-top:24px"><a class="link-arrow" href="security.html">How the sandbox is secured<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></p>
 </div></section>
 
 </main>
 <footer><div class="wrap">
   <div class="foot-top">
     <div>
-      <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" fill="#0A0A0A"/>
-  <path fill="#FFFFFF" d="M22.0 20.0L55.0 20.0L55.0 35.0L22.0 35.0Z"/>
-  <path fill="#FFFFFF" d="M40.0 20.0L55.0 20.0L55.0 78.0L40.0 78.0Z"/>
-  <circle fill="#FFFFFF" cx="69.3" cy="28.1" r="8.9"/></svg><span>Turnin</span></a>
-      <p>Assignment submission for colleges. Calm for students, clear for professors, honest about what it can and cannot know.</p>
+      <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 64 64" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect width="64" height="64" fill="#0A0A0A"/>
+  <path fill="#FFFFFF" d="M14 14L35 14L35 23L14 23Z"/>
+  <path fill="#FFFFFF" d="M26 14L35 14L35 51L26 51Z"/>
+  <circle fill="#FFFFFF" cx="44.5" cy="19.5" r="5.5"/></svg><span>Turnin</span></a>
+      <p>Assignments, handed in calmly.</p>
     </div>
     <nav class="fcol" aria-label="Product"><b>Product</b>
       <a href="features.html">Features</a><a href="code-lab.html">Code Lab</a><a href="integrity.html">Integrity</a><a href="community.html">Community</a><a href="download.html">Download</a>
@@ -118,7 +84,7 @@
       <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="security.html">Security</a><a href="mailto:privacy@example.invalid">Contact</a>
     </nav>
   </div>
-  <p class="foot-bottom"><span>&copy; 2026 Turnin</span><span>Integrity tools flag. Professors decide. Students can respond.</span></p>
+  <p class="foot-bottom"><span>&copy; 2026 Turnin</span></p>
 </div></footer>
 
 <script src="site.js" defer></script>

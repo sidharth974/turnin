@@ -1,0 +1,21 @@
+<div class="v v-code"><div class="tb"><span class="ic">{{icon:chevron-left}}</span><h4>Lab 4: Linked List Reversal</h4><span class="ic tb-more">{{icon:ellipsis-vertical}}</span></div>
+<div class="pg"><h5 class="sh m6">Code lab</h5><div class="cr"><span class="chip">Python</span><span class="mu s13">Due in 2d</span><span class="ic">{{icon:sliders-horizontal}}</span></div>
+<div class="tabs t2"><span class="on tc-code">Code</span><span>Console</span><span class="tc-tests">Tests</span><span>History</span></div></div>
+<div class="ed"><div class="eh"><span class="chip f">{{icon:file-code}}main.py</span><span class="ic">{{icon:file-up}}</span><span class="ic">{{icon:pencil}}</span><span class="ic dim">{{icon:trash-2}}</span></div>
+<div class="eb"><div class="gut"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i></div><pre class="cd"><span class="hd"><span class="k">class</span> Node:
+    <span class="k">def</span> <span class="fn">__init__</span>(self, val, nxt=<span class="n">None</span>):
+        self.val = val
+        self.next = nxt
+
+
+<span class="k">def</span> <span class="fn">reverse</span>(head):
+    <span class="c">"""Reverse a singly linked list."""</span>
+</span><span class="tl" data-type>    prev = <span class="n">None</span>
+    <span class="k">while</span> head:
+        nxt = head.next
+        head.next = prev
+        prev, head = head, nxt
+    <span class="k">return</span> prev</span><span class="caret"></span></pre></div>
+<div class="tp"><div class="ts"><span>{{icon:circle-check}}</span>Reverses a list<small>12 ms</small></div><div class="ts"><span>{{icon:circle-check}}</span>Empty list<small>4 ms</small></div><div class="ts"><span>{{icon:circle-check}}</span>Single node<small>3 ms</small></div><div class="ts"><span>{{icon:circle-check}}</span>10^5 nodes<small>88 ms</small></div><div class="ts"><span>{{icon:circle-check}}</span>Hidden tests (3)<small>41 ms</small></div><div class="sum"><b>5/5</b> tests passed</div></div></div>
+<div class="bb"><span class="bt2 rb-run">{{icon:play}}Run</span><span class="bt2">{{icon:flask-conical}}Tests</span><span class="bt rb-sub">{{icon:send}}Submit</span></div>
+<div class="toast">{{icon:circle-check}}Handed in. Receipt saved.</div></div>
