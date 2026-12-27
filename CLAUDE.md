@@ -27,6 +27,15 @@ principles and architecture, different UI and design language (calm, academic, n
 - Marketing site on GitHub Pages built from `docs/src/*.html` by a script; privacy page included.
 - Keep `app.json` version in step with releases; native changes need a new build.
 
+## Shared Supabase project (beta)
+Turnin uses the SAME Supabase project as Opinion Threads (ref in `../opinion-threads`; never commit keys). Rules to avoid collisions:
+- Everything Turnin owns is namespaced: Postgres schema/prefix `turnin` (tables, views, RPCs, triggers), storage buckets `turnin-*`, cron jobs `turnin-*`, edge functions `turnin-*`, config keys in `app_config` prefixed `turnin_` (or its own table).
+- Never alter or drop Opinion Threads objects from this repo; never touch `profiles`, `threads`, `prompts`, `private.tick()` etc.
+- Auth users are shared (same Google/Apple login). The existing `auth.users` signup trigger creates an Opinion Threads profile for every new user: Turnin must not depend on it, and its own profile/role table is separate. Check that trigger before the first Turnin signup.
+- Migration history is shared: use timestamped `turnin_*` migration names, apply with `psql`/SQL (not a blind `supabase db push`, which would see the other repo's history as drift).
+- Env: `apps/mobile/.env.local` (gitignored) holds only the public URL + anon key. DB password / service-role key stay out of the repo and chat.
+- When the beta ends, move Turnin to its own project: keep the schema self-contained so a `pg_dump -n turnin` restores cleanly.
+
 ## Open items
 - Decide features (roles, courses, assignments, submissions, grading, reminders, plagiarism checks, etc.).
 - Create Supabase project, GitHub repo, EAS project.
