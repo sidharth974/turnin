@@ -1,0 +1,24 @@
+<figure class="scene" data-scene="lifecycle">
+<div class="lc card fold d sub gr" role="group" aria-label="Illustration of an assignment's life: posted by the professor, drafted by the student, submitted with a receipt, then graded 18 out of 20.">
+  <div aria-hidden="true">
+    <ol class="lc-steps">
+      <li class="on">Posted</li><li class="on">Drafting</li><li class="on">Submitted</li><li class="on">Graded</li>
+      <span class="lc-track"><i></i></span>
+    </ol>
+    <div class="lc-meta"><span class="chip">CS 201 · Data Structures</span><span class="lc-due">{{icon:calendar-clock}} Due Fri, 17:00</span></div>
+    <h3 class="lc-title">Assignment 3: Linked lists</h3>
+    <p class="lc-q">In two or three sentences: why is inserting at the head of a linked list constant time, while reading the 50th item is not?</p>
+    <div class="lc-answer"><span class="lc-typed">Inserting at the head only rewires one pointer, so the cost never depends on the list's length. Reading the 50th item means following 49 next-pointers from the head, one node at a time.</span><i class="caret"></i></div>
+    <div class="lc-foot">
+      <span class="lc-saved">{{icon:check}} Draft saved</span>
+      <span class="btn btn-primary btn-sm lc-submit">Submit</span>
+      <div class="lc-stamp"><b>Received</b><small>receipt 7c1e&middot;a09f</small></div>
+    </div>
+    <div class="lc-grade"><div class="lc-grade-in">
+      <div class="lc-score"><b data-count="18" data-count-trigger="none">18</b><span>/ 20</span></div>
+      <p><strong>Feedback</strong> Clear and correct. Next time, mention that keeping a tail pointer makes appending constant time as well.</p>
+    </div></div>
+  </div>
+  <figcaption class="cap">Illustrative walkthrough, not real student work.</figcaption>
+</div>
+</figure>
