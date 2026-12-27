@@ -75,7 +75,19 @@
     },
     "updates": {
       "checkAutomatically": "ON_LOAD",
-      "fallbackToCacheTimeout": 3000
+      "fallbackToCacheTimeout": 3000,
+      "url": "https://u.expo.dev/e508e9ec-9670-4dde-ad70-2aa508c8c07a"
+    },
+    "owner": "sidddddddddddddd",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "e508e9ec-9670-4dde-ad70-2aa508c8c07a"
+      }
     }
   }
 }

@@ -11,7 +11,8 @@
       "env": {
         "EXPO_PUBLIC_SUPABASE_URL": "https://hwkpcpuuousphqzsxjdg.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_juSRATurjLbP3VHwSo1CKA_g34D5bh1"
-      }
+      },
+      "node": "22.12.0"
     },
     "preview": {
       "distribution": "internal",
@@ -20,6 +21,11 @@
       "env": {
         "EXPO_PUBLIC_SUPABASE_URL": "https://hwkpcpuuousphqzsxjdg.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_juSRATurjLbP3VHwSo1CKA_g34D5bh1"
+      },
+      "node": "22.12.0",
+      "credentialsSource": "local",
+      "android": {
+        "buildType": "apk"
       }
     },
     "production": {
@@ -28,7 +34,8 @@
       "env": {
         "EXPO_PUBLIC_SUPABASE_URL": "https://hwkpcpuuousphqzsxjdg.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_juSRATurjLbP3VHwSo1CKA_g34D5bh1"
-      }
+      },
+      "node": "22.12.0"
     }
   },
   "submit": {
