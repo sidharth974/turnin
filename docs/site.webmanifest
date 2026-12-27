@@ -2,7 +2,7 @@
   "name": "Turnin",
   "short_name": "Turnin",
   "description": "Assignments, handed in calmly.",
-  "start_url": "/",
+  "start_url": "/turnin/",
   "display": "browser",
   "background_color": "#F7F3EA",
   "theme_color": "#3F4BD8",

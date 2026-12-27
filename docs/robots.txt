@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://example.invalid/sitemap.xml
+Sitemap: https://sidharth974.github.io/turnin/sitemap.xml

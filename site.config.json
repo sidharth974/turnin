@@ -2,10 +2,10 @@
   "_doc": "Marketing site config. Every value can be overridden by an environment variable (SITE_BASE_URL, SITE_CONTACT_EMAIL, SITE_WEB_APP_URL, SITE_REPO). The defaults below are PLACEHOLDERS: replace baseUrl, contactEmail, webAppUrl and repo before publishing (the build warns while any value still contains example.invalid or OWNER; set SITE_STRICT=1 to make that an error).",
   "name": "Turnin",
   "tagline": "Assignments, handed in calmly.",
-  "baseUrl": "https://example.invalid",
+  "baseUrl": "https://sidharth974.github.io/turnin",
   "contactEmail": "privacy@example.invalid",
-  "webAppUrl": "https://example.invalid/app",
-  "repo": "OWNER/turnin",
+  "webAppUrl": "https://sidharth974.github.io/turnin/app/",
+  "repo": "sidharth974/turnin",
   "operatorName": "the Turnin operator",
   "lastUpdated": "2026-12-27"
 }

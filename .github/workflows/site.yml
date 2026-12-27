@@ -1,14 +1,16 @@
-name: Marketing site
+name: Site and web app
 
-# Builds docs/src into the static site and publishes it to GitHub Pages.
-# One-time setup: repo Settings > Pages > Source = "GitHub Actions". See docs/DEPLOY.md, "Marketing site".
+# Builds the marketing site (docs/src) and the Expo web app (apps/mobile) and publishes both to GitHub Pages:
+# site at the root, app under /app/. One-time setup: repo Settings > Pages > Source = "GitHub Actions".
 on:
   push:
     branches: [main]
     paths:
       - 'docs/src/**'
+      - 'apps/mobile/**'
       - 'scripts/build-site.mjs'
       - 'scripts/check-site.mjs'
+      - 'scripts/assemble-pages.mjs'
       - 'site.config.json'
       - 'package.json'
       - 'package-lock.json'
@@ -27,16 +29,21 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            apps/mobile/package-lock.json
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
-      - name: Build site
+      - name: Build marketing site
         env:
           # Repository variables (Settings > Secrets and variables > Actions > Variables) override site.config.json.
           SITE_BASE_URL: ${{ vars.SITE_BASE_URL || steps.pages.outputs.base_url }}
@@ -47,12 +54,23 @@ jobs:
         run: npm run site:build
       - name: Check links, assets and HTML
         run: node scripts/check-site.mjs
-      - name: Assemble site folder
+      - name: Install app dependencies
+        working-directory: apps/mobile
+        run: npm ci
+      - name: Export web app under /app
+        working-directory: apps/mobile
+        env:
+          BASE_URL: ${{ vars.SITE_BASE_URL || steps.pages.outputs.base_url }}
         run: |
-          mkdir _site
-          cp docs/*.html docs/style.css docs/site.js docs/sitemap.xml docs/robots.txt docs/site.webmanifest _site/
-          cp -R docs/assets _site/assets
-          touch _site/.nojekyll
+          # public client values live in eas.json (same as the mobile builds)
+          eval "$(node -e "const e=require('./eas.json').build.preview.env;for(const k in e)console.log('export '+k+'='+JSON.stringify(e[k]))")"
+          export APP_BASE="$(node -e "console.log(new URL(process.env.BASE_URL).pathname.replace(/\/+$/,'') + '/app')")"
+          node -e "const f=require('fs'),j=JSON.parse(f.readFileSync('app.json'));j.expo.experiments={...j.expo.experiments,baseUrl:process.env.APP_BASE};f.writeFileSync('app.json',JSON.stringify(j,null,2))"
+          npx expo export -p web
+      - name: Assemble Pages folder
+        env:
+          BASE_URL: ${{ vars.SITE_BASE_URL || steps.pages.outputs.base_url }}
+        run: node scripts/assemble-pages.mjs docs apps/mobile/dist _site "$(node -e "console.log(new URL(process.env.BASE_URL).pathname.replace(/\/+$/,''))")"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
