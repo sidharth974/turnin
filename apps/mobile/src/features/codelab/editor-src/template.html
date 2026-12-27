@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--CSP-->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Turnin editor</title>
+<style>
+  :root { --bg:#fff; --surface:#fff; --surface2:#eee; --border:#ddd; --text:#111; --muted:#666; --accent:#33c; --accent-soft:rgba(51,51,204,.1); --selection:rgba(51,51,204,.2); --danger:#b00;
+    --syn-keyword:#33c; --syn-string:#171; --syn-number:#951; --syn-comment:#666; --syn-fn:#111; --syn-type:#111; --syn-op:#444; --font-size:14px; --font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  html, body { margin:0; padding:0; height:100%; background:var(--bg); overflow:hidden; -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent; }
+  #app { position:absolute; inset:0; }
+  .cm-editor { height:100%; background:var(--bg); color:var(--text); font-family:var(--font); font-size:var(--font-size); }
+  .cm-editor.cm-focused { outline:none; }
+  .cm-scroller { font-family:var(--font); line-height:1.55; overflow:auto; -webkit-overflow-scrolling:touch; }
+  .cm-content { caret-color:var(--accent); padding:8px 0; }
+  .cm-editor .cm-gutters { background:var(--surface) !important; color:var(--muted) !important; border:0 !important; border-right:1px solid var(--border) !important; }
+  .cm-editor .cm-activeLine { background:var(--accent-soft) !important; }
+  .cm-editor .cm-activeLineGutter { background:var(--accent-soft) !important; color:var(--text) !important; }
+  .cm-cursor, .cm-dropCursor { border-left:2px solid var(--accent); }
+  .cm-selectionBackground, .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-content ::selection { background:var(--selection) !important; }
+  .cm-matchingBracket { background:var(--selection); outline:1px solid var(--accent); }
+  .cm-nonmatchingBracket { background:transparent; outline:1px solid var(--danger); }
+  .cm-searchMatch { background:var(--accent-soft); outline:1px solid var(--accent); }
+  .cm-searchMatch-selected { background:var(--selection); }
+  .cm-editor .cm-panels { background:var(--surface2) !important; color:var(--text) !important; border-color:var(--border) !important; font-family:system-ui,sans-serif; }
+  .cm-panels input, .cm-panels button { font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:4px 8px; min-height:28px; }
+  .cm-panels button { cursor:pointer; background:var(--surface); }
+  .cm-panels label { font-size:12px; color:var(--muted); }
+  .cm-panels-top { border-bottom:1px solid var(--border); }
+  .cm-textfield { min-width:6em; }
+  .cm-search [name=close] { color:var(--text); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+import { BadgeCheck, Check, CircleAlert, Clock, MinusCircle, Pencil, Undo2, type LucideIcon } from 'lucide-react-native';
+import { View } from 'react-native';
+
+import { Text } from '@/components/ui/text';
+import { statusMeta, type StatusIcon } from '@/lib/status';
+import { useTheme } from '@/theme/theme-provider';
+import { radius, withAlpha } from '@/theme/tokens';
+
+const ICONS: Record<StatusIcon, LucideIcon> = {
+  'circle-alert': CircleAlert,
+  pencil: Pencil,
+  check: Check,
+  clock: Clock,
+  'badge-check': BadgeCheck,
+  undo: Undo2,
+  'minus-circle': MinusCircle,
+};
+
+/** Status of a submission/assignment for the viewer: colour + icon + label (meaning is never colour-only). */
+export function StatusPill({ status, label, compact }: { status: string | null | undefined; /** Override the default label, e.g. "Graded 18/20". */ label?: string; compact?: boolean }) {
+  const { colors } = useTheme();
+  const m = statusMeta(status);
+  const fg = colors.status[m.token];
+  const Icon = ICONS[m.icon];
+  const text = label ?? m.label;
+  return (
+    <View
+      accessible
+      accessibilityLabel={`Status: ${text}`}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start', paddingVertical: compact ? 2 : 4, paddingHorizontal: compact ? 8 : 10, borderRadius: radius.pill, backgroundColor: withAlpha(fg, 0.12) }}>
+      <Icon size={compact ? 12 : 14} color={fg} strokeWidth={2.2} />
+      <Text size={compact ? 11 : 12} weight="semibold" style={{ color: fg }} lineHeight={compact ? 14 : 16}>
+        {text}
+      </Text>
+    </View>
+  );
+}
