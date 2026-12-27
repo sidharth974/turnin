@@ -1,12 +1,12 @@
-import { Check } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Field, Segmented, TextArea, TextField } from '@/components/ui/forms';
-import { Button } from '@/components/ui/primitives';
+import { Button, HAIRLINE } from '@/components/ui/primitives';
 import { Sheet } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
-import { COURSE_COLORS } from '@/lib/agenda';
+import { useTheme } from '@/theme/theme-provider';
+import { COURSE_COLOR_IDS, courseColor, courseColors } from '@/theme/tokens';
 import { useSaveCourse, type CourseFull } from '@/lib/api/posts';
 import { errorMessage } from '@/lib/errors';
 import { useToast } from '@/providers/toast-provider';
@@ -14,12 +14,13 @@ import { useToast } from '@/providers/toast-provider';
 /** Create or edit a course: code, title, term, colour, enrollment mode, regrade window. */
 export function CourseFormSheet({ visible, onClose, course, onSaved }: { visible: boolean; onClose: () => void; course?: CourseFull | null; onSaved?: (id: string) => void }) {
   const toast = useToast();
+  const { colors } = useTheme();
   const save = useSaveCourse();
   const [code, setCode] = useState('');
   const [title, setTitle] = useState('');
   const [term, setTerm] = useState('');
   const [description, setDescription] = useState('');
-  const [color, setColor] = useState<string>(COURSE_COLORS[0]);
+  const [color, setColor] = useState<string>(COURSE_COLOR_IDS[0]);
   const [mode, setMode] = useState<'roster' | 'code'>('roster');
   const [window, setWindow] = useState('7');
   const [err, setErr] = useState<string | null>(null);
@@ -31,7 +32,7 @@ export function CourseFormSheet({ visible, onClose, course, onSaved }: { visible
     setTitle(course?.title ?? '');
     setTerm(course?.term ?? '');
     setDescription(course?.description ?? '');
-    setColor(course?.color && /^#[0-9a-fA-F]{6}$/.test(course.color) ? course.color : COURSE_COLORS[0]);
+    setColor(course?.color ? courseColor(course.color).id : COURSE_COLOR_IDS[0]);
     setMode(course?.enrollment_mode ?? 'roster');
     setWindow(String(course?.regrade_window_days ?? 7));
     setErr(null);
@@ -62,9 +63,9 @@ export function CourseFormSheet({ visible, onClose, course, onSaved }: { visible
         <TextArea label="Description" value={description} onChangeText={setDescription} minLines={2} placeholder="What this course covers" />
         <Field label="Colour">
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-            {COURSE_COLORS.map((c) => (
-              <Pressable key={c} accessibilityRole="radio" accessibilityState={{ selected: c === color }} accessibilityLabel={`Colour ${c}`} onPress={() => setColor(c)} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c, alignItems: 'center', justifyContent: 'center' }}>
-                {c === color ? <Check size={20} color="#FFFFFF" strokeWidth={3} /> : null}
+            {COURSE_COLOR_IDS.map((c) => (
+              <Pressable key={c} accessibilityRole="radio" accessibilityState={{ selected: c === color }} accessibilityLabel={`Colour ${c}`} onPress={() => setColor(c)} style={{ width: 44, height: 44, borderRadius: 22, borderWidth: HAIRLINE, borderColor: c === color ? colors.text : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+                <View style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: courseColors.light[c].solid }} />
               </Pressable>
             ))}
           </View>

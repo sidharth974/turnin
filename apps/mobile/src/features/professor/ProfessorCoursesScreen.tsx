@@ -1,12 +1,12 @@
 import { useRouter } from 'expo-router';
-import { Archive, BookOpen, Plus } from 'lucide-react-native';
+import { BookOpen, Plus } from 'lucide-react-native';
 import { useState } from 'react';
 
 import { EmptyState, QueryBoundary, SkeletonRows } from '@/components/ui/feedback';
 import { Tabs } from '@/components/ui/tabs';
 import { FadeRise } from '@/components/ui/motion';
 import { ListGroup, Row, ScreenScaffold } from '@/components/ui/layout';
-import { Badge, Button, IconButton } from '@/components/ui/primitives';
+import { Button, IconButton } from '@/components/ui/primitives';
 import { CourseFormSheet } from '@/features/professor/CourseFormSheet';
 import { useCourseList } from '@/lib/api/posts';
 import { plural } from '@/lib/format';
@@ -18,7 +18,7 @@ export function ProfessorCoursesScreen() {
   const q = useCourseList({ includeArchived: archived === 'all' });
   const [form, setForm] = useState(false);
   return (
-    <ScreenScaffold title="Courses" tabRoot onRefresh={() => void q.refetch()} refreshing={q.isRefetching} right={<IconButton icon={Plus} label="New course" onPress={() => setForm(true)} />}>
+    <ScreenScaffold title="Courses" tabRoot width="reading" gap={40} onRefresh={() => void q.refetch()} refreshing={q.isRefetching} right={<IconButton icon={Plus} label="New course" onPress={() => setForm(true)} />}>
       <Tabs tabs={[{ key: 'active', label: 'Active' }, { key: 'all', label: 'Include archived' }]} value={archived} onChange={setArchived} />
       <QueryBoundary
         q={q}
@@ -32,8 +32,7 @@ export function ProfessorCoursesScreen() {
                 <Row
                   color={c.color ?? c.id}
                   title={c.title}
-                  secondary={`${c.code}${c.term ? ` · ${c.term}` : ''} · ${plural(c.student_count, 'student')} · ${plural(c.open_assignments, 'open assignment')}`}
-                  trailing={c.archived ? <Badge label="Archived" icon={Archive} /> : undefined}
+                  secondary={`${c.code}${c.term ? ` · ${c.term}` : ''} · ${plural(c.student_count, 'student')} · ${plural(c.open_assignments, 'open assignment')}${c.archived ? ' · Archived' : ''}`}
                   onPress={() => router.push({ pathname: '/course/[id]', params: { id: c.id } })}
                 />
               </FadeRise>

@@ -68,7 +68,7 @@ export function FilePickerRow({
       </View>
       {items.map((it) => (
         <View key={it.key} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingHorizontal: 12, paddingVertical: 8, borderRadius: radius.field, backgroundColor: colors.surface2 }}>
-          {it.mime.startsWith('image/') ? <ImageIcon size={20} color={colors.text2} strokeWidth={1.7} /> : it.mime.startsWith('text/') || it.mime === 'application/pdf' ? <FileText size={20} color={colors.text2} strokeWidth={1.7} /> : <FileIcon size={20} color={colors.text2} strokeWidth={1.7} />}
+          {it.mime.startsWith('image/') ? <ImageIcon size={16} color={colors.text2} strokeWidth={1.5} /> : it.mime.startsWith('text/') || it.mime === 'application/pdf' ? <FileText size={16} color={colors.text2} strokeWidth={1.5} /> : <FileIcon size={16} color={colors.text2} strokeWidth={1.5} />}
           <View style={{ flex: 1, gap: 4 }}>
             <Text size={14} weight="medium" numberOfLines={1}>
               {it.name}
@@ -88,7 +88,7 @@ export function FilePickerRow({
             )}
           </View>
           <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${it.name}`} onPress={() => onRemove(it.key)} style={{ width: TOUCH, height: TOUCH, alignItems: 'center', justifyContent: 'center' }}>
-            <X size={18} color={colors.muted} strokeWidth={1.9} />
+            <X size={16} color={colors.muted} strokeWidth={1.5} />
           </Pressable>
         </View>
       ))}

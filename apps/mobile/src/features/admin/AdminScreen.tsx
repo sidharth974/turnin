@@ -5,8 +5,9 @@ import { View } from 'react-native';
 import { confirm } from '@/components/ui/dialog';
 import { EmptyState, ErrorState, Skeleton, SkeletonRows } from '@/components/ui/feedback';
 import { TextField } from '@/components/ui/forms';
-import { Row, ScreenScaffold, Section, useBreakpoint } from '@/components/ui/layout';
-import { Badge, Button, Card, IconButton, Switch } from '@/components/ui/primitives';
+import { Row, ScreenScaffold, Section } from '@/components/ui/layout';
+import { Button, IconButton, Switch } from '@/components/ui/primitives';
+import { FadeRise } from '@/components/ui/motion';
 import { Sheet } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { configToText, parseConfigInput, SAFE_CONFIG_KEYS, useAddFacultyEmail, useAdminOverview, useAppConfig, useDecideFaculty, useInstitutions, usePendingFaculty, useSetConfig, useUpsertInstitution, type InstitutionRow } from '@/lib/api/admin';
@@ -17,7 +18,7 @@ import { useToast } from '@/providers/toast-provider';
 function Count({ label, value }: { label: string; value: number | undefined }) {
   return (
     <View style={{ flexGrow: 1, flexBasis: 110, gap: 2 }} accessible accessibilityLabel={`${label}: ${value ?? 0}`}>
-      <Text size={26} weight="bold">
+      <Text size={32} lineHeight={38} weight="light">
         {compactNumber(value ?? 0)}
       </Text>
       <Text variant="caption" color="muted">
@@ -30,7 +31,6 @@ function Count({ label, value }: { label: string; value: number | undefined }) {
 /** Owner console: faculty approvals, institutions, overview and safe app settings. */
 export function AdminScreen() {
   const toast = useToast();
-  const { isWide } = useBreakpoint();
   const ov = useAdminOverview();
   const pending = usePendingFaculty();
   const inst = useInstitutions();
@@ -56,24 +56,26 @@ export function AdminScreen() {
   };
   const safe = (cfg.data ?? []).filter((c) => (SAFE_CONFIG_KEYS as readonly string[]).includes(c.key));
   return (
-    <ScreenScaffold title="Admin" subtitle="Owner console" back width="wide" onRefresh={refresh} refreshing={ov.isRefetching}>
+    <ScreenScaffold title="Admin" subtitle="Owner console" back width="reading" gap={56} onRefresh={refresh} refreshing={ov.isRefetching}>
       {ov.isLoading ? (
         <Skeleton height={80} />
       ) : ov.isError ? (
         <ErrorState error={ov.error} onRetry={() => void ov.refetch()} />
       ) : (
-        <Card variant="feature" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
+        <FadeRise>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 24 }}>
           <Count label="Users" value={ov.data?.users} />
           <Count label="Students" value={ov.data?.students} />
           <Count label="Professors" value={ov.data?.professors} />
           <Count label="Courses" value={ov.data?.courses} />
           <Count label="Submissions" value={ov.data?.submissions} />
           <Count label="Open reports" value={ov.data?.open_reports} />
-        </Card>
+        </View>
+        </FadeRise>
       )}
-      <View style={{ flexDirection: isWide ? 'row' : 'column', gap: isWide ? 40 : 24, alignItems: 'flex-start' }}>
-        <View style={{ flex: isWide ? 1 : undefined, width: '100%', gap: 24 }}>
-          <Section title={`Faculty awaiting approval${pending.data ? ` · ${pending.data.length}` : ''}`}>
+      <View style={{ gap: 56 }}>
+          <FadeRise index={1}>
+          <Section title="Faculty awaiting approval" count={pending.data?.length}>
             {pending.isLoading ? <SkeletonRows count={2} /> : pending.isError ? <ErrorState error={pending.error} onRetry={() => void pending.refetch()} /> : (pending.data ?? []).length === 0 ? (
               <EmptyState compact icon={UserCheck} title="No pending requests" message="New professors appear here until you approve them." />
             ) : (
@@ -93,15 +95,17 @@ export function AdminScreen() {
               ))
             )}
           </Section>
+          </FadeRise>
+          <FadeRise index={2}>
           <Section title="Institutions" action={{ label: 'Add', onPress: () => setInstEdit('new') }}>
             {inst.isLoading ? <SkeletonRows count={2} /> : inst.isError ? <ErrorState error={inst.error} message="Institutions could not be loaded. The admin institutions view must be installed on the database." onRetry={() => void inst.refetch()} /> : (inst.data ?? []).length === 0 ? (
               <EmptyState compact icon={Building2} title="No institutions" message="Add your college and its email domains so students and professors can sign up." action={<Button label="Add institution" icon={Plus} variant="secondary" onPress={() => setInstEdit('new')} />} />
             ) : (
-              (inst.data ?? []).map((i) => <Row key={i.id} icon={Building2} title={i.name} secondary={i.domains.join(', ') || 'no domains'} trailing={i.auto_approve_faculty ? <Badge label="Auto-approve" tone="ok" /> : undefined} onPress={() => setInstEdit(i)} />)
+              (inst.data ?? []).map((i) => <Row key={i.id} title={i.name} secondary={i.domains.join(', ') || 'no domains'} value={i.auto_approve_faculty ? 'Auto-approve' : undefined} onPress={() => setInstEdit(i)} />)
             )}
           </Section>
-        </View>
-        <View style={{ flex: isWide ? 1 : undefined, width: '100%' }}>
+          </FadeRise>
+          <FadeRise index={3}>
           <Section title="App settings" footer="Only safe keys can be edited here. Secrets and rate limits are managed in the database.">
             {cfg.isLoading ? <SkeletonRows count={3} /> : cfg.isError ? <ErrorState error={cfg.error} message="Settings could not be loaded. The admin config view must be installed on the database." onRetry={() => void cfg.refetch()} /> : safe.length === 0 ? (
               <EmptyState compact icon={Settings2} title="No editable settings" />
@@ -109,7 +113,7 @@ export function AdminScreen() {
               safe.map((c) => <Row key={c.key} title={c.key} value={configToText(c.value)} onPress={() => setCfgEdit({ key: c.key, value: c.value })} />)
             )}
           </Section>
-        </View>
+          </FadeRise>
       </View>
       <InstitutionSheet target={instEdit} onClose={() => setInstEdit(null)} />
       <ConfigSheet target={cfgEdit} onClose={() => setCfgEdit(null)} />

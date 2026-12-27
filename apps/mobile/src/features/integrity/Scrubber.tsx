@@ -61,15 +61,15 @@ export function Scrubber({
       onLayout={(e: LayoutChangeEvent) => setW(e.nativeEvent.layout.width)}
       style={{ height: TOUCH, justifyContent: 'center' }}
       {...pan.panHandlers}>
-      <View pointerEvents="none" style={{ height: 6, borderRadius: radius.pill, backgroundColor: colors.surface2 }}>
-        <View style={{ width: `${frac * 100}%`, height: 6, borderRadius: radius.pill, backgroundColor: colors.accentInk }} />
+      <View pointerEvents="none" style={{ height: 4, borderRadius: radius.pill, backgroundColor: colors.surface2 }}>
+        <View style={{ width: `${frac * 100}%`, height: 4, borderRadius: radius.pill, backgroundColor: colors.text }} />
       </View>
       {markers.map((m, i) =>
         max > 0 ? <View key={i} pointerEvents="none" style={{ position: 'absolute', left: `${(m.index / max) * 100}%`, top: 8, width: 3, height: 10, marginLeft: -1, backgroundColor: tone(m.kind), borderRadius: 1 }} /> : null,
       )}
       <View
         pointerEvents="none"
-        style={{ position: 'absolute', left: w > 0 ? Math.max(0, Math.min(w - 20, frac * w - 10)) : 0, top: TOUCH / 2 - 10, width: 20, height: 20, borderRadius: 10, backgroundColor: colors.accentInk, borderWidth: 3, borderColor: colors.surface }}
+        style={{ position: 'absolute', left: w > 0 ? Math.max(0, Math.min(w - 14, frac * w - 7)) : 0, top: TOUCH / 2 - 7, width: 14, height: 14, borderRadius: 7, backgroundColor: colors.text, borderWidth: 2, borderColor: colors.bg }}
       />
     </View>
   );

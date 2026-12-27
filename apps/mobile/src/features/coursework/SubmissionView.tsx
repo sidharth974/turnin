@@ -63,10 +63,10 @@ export function SubmissionView({ kind, content, questions, keys }: { kind: strin
                 <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
                   {ok != null ? (
                     <View accessible accessibilityLabel={ok ? 'Correct' : 'Incorrect'} style={{ marginTop: 2 }}>
-                      {ok ? <Check size={18} color={colors.ok} strokeWidth={2.4} /> : <X size={18} color={colors.danger} strokeWidth={2.4} />}
+                      {ok ? <Check size={16} color={colors.ok} strokeWidth={1.5} /> : <X size={16} color={colors.danger} strokeWidth={1.5} />}
                     </View>
                   ) : null}
-                  <Text size={14.5} weight="semibold" style={{ flex: 1 }}>
+                  <Text variant="rowTitle" style={{ flex: 1 }}>
                     {i + 1}. {q.prompt}
                   </Text>
                   <Text variant="caption" color="muted">

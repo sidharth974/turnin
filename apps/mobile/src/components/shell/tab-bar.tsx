@@ -4,12 +4,13 @@ import { Animated, Platform, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { NAV, type NavRole } from '@/components/shell/nav';
-import { USE_NATIVE_DRIVER, useReducedMotion } from '@/components/ui/motion';
+import { EASE, USE_NATIVE_DRIVER, useReducedMotion } from '@/components/ui/motion';
 import { HAIRLINE } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { useBreakpoint } from '@/components/ui/layout';
 import { useTourTarget } from '@/providers/tour-provider';
 import { useTheme } from '@/theme/theme-provider';
+import { radius } from '@/theme/tokens';
 
 function TabItem({ id, focused, label, Icon, onPress }: { id: string; focused: boolean; label: string; Icon: (typeof NAV)['student'][number]['icon']; onPress: () => void }) {
   const { colors } = useTheme();
@@ -17,18 +18,18 @@ function TabItem({ id, focused, label, Icon, onPress }: { id: string; focused: b
   const [t] = useState(() => new Animated.Value(focused ? 1 : 0));
   useEffect(() => {
     if (reduce) t.setValue(focused ? 1 : 0);
-    else Animated.spring(t, { toValue: focused ? 1 : 0, useNativeDriver: USE_NATIVE_DRIVER, friction: 7, tension: 140 }).start();
+    else Animated.timing(t, { toValue: focused ? 1 : 0, duration: 200, easing: EASE, useNativeDriver: USE_NATIVE_DRIVER }).start();
   }, [focused, t, reduce]);
   const ref = useTourTarget(id);
   return (
-    <Pressable ref={ref} collapsable={false} accessibilityRole="tab" accessibilityLabel={label} accessibilityState={{ selected: focused }} onPress={onPress} style={{ flex: 1, alignItems: 'center', gap: 3, paddingTop: 4, minHeight: 48 }}>
-      <Animated.View style={{ width: 60, height: 32, borderRadius: 16, backgroundColor: colors.accentSoft, opacity: t, position: 'absolute', top: 4 }} />
-      <View style={{ height: 32, alignItems: 'center', justifyContent: 'center' }}>
-        <Icon size={22} strokeWidth={focused ? 2.2 : 1.8} color={focused ? colors.accentInk : colors.muted} />
+    <Pressable ref={ref} collapsable={false} accessibilityRole="tab" accessibilityLabel={label} accessibilityState={{ selected: focused }} onPress={onPress} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 48 }}>
+      <Animated.View style={{ position: 'absolute', top: 2, bottom: 2, left: 6, right: 6, borderRadius: radius.pill, backgroundColor: colors.surface2, opacity: t }} />
+      <View style={{ alignItems: 'center', gap: 3 }}>
+        <Icon size={16} strokeWidth={1.5} color={focused ? colors.text : colors.muted} />
+        <Text size={11} weight="medium" style={{ color: focused ? colors.text : colors.muted }} lineHeight={14}>
+          {label}
+        </Text>
       </View>
-      <Text size={11} weight={focused ? 'semibold' : 'medium'} style={{ color: focused ? colors.accentInk : colors.muted }} lineHeight={14}>
-        {label}
-      </Text>
     </Pressable>
   );
 }
@@ -45,7 +46,7 @@ export function makeTabBar(role: NavRole) {
     return (
       <View
         accessibilityRole="tablist"
-        style={{ flexDirection: 'row', backgroundColor: colors.bg, borderTopWidth: HAIRLINE, borderTopColor: colors.border, paddingTop: 6, paddingHorizontal: 4, paddingBottom: Math.max(insets.bottom, Platform.OS === 'web' ? 6 : 8) }}>
+        style={{ flexDirection: 'row', backgroundColor: colors.bg, borderTopWidth: HAIRLINE, borderTopColor: colors.divider, paddingTop: 6, paddingHorizontal: 8, paddingBottom: Math.max(insets.bottom, Platform.OS === 'web' ? 6 : 8) }}>
         {items.map((it) => {
           const route = state.routes.find((r) => r.name === it.key);
           if (!route) return null;

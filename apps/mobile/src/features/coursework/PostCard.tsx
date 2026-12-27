@@ -1,4 +1,4 @@
-import { CalendarClock, ExternalLink, FileText, Megaphone, MapPin, Pin } from 'lucide-react-native';
+import { CalendarClock, ExternalLink, FileText, Megaphone, MapPin } from 'lucide-react-native';
 import { Fragment } from 'react';
 import { Linking, Platform, Pressable, View } from 'react-native';
 
@@ -20,17 +20,14 @@ export function PostCard({ post, actions }: { post: PostRow; actions?: React.Rea
   const Icon = ICON[post.kind];
   const href = post.link ? safeHref(post.link) : null;
   return (
-    <View style={{ paddingVertical: 16, gap: 10 }}>
+    <View style={{ paddingVertical: 20, gap: 12 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-        <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: colors.surface2, alignItems: 'center', justifyContent: 'center' }}>
-          <Icon size={19} color={colors.text2} strokeWidth={1.9} />
-        </View>
-        <View style={{ flex: 1 }}>
-          <Text size={16} weight="semibold" accessibilityRole="header">
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text variant="section" accessibilityRole="header">
             {post.title}
           </Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-            {post.pinned ? <Pin size={12} color={colors.muted} strokeWidth={2.2} /> : null}
+            <Icon size={14} color={colors.muted} strokeWidth={1.5} />
             <Text variant="caption" color="muted" numberOfLines={1} style={{ flexShrink: 1 }}>
               {post.pinned ? 'Pinned · ' : ''}
               {LABEL[post.kind]} · {post.author_name} · {relativeTime(post.created_at)}
@@ -47,7 +44,7 @@ export function PostCard({ post, actions }: { post: PostRow; actions?: React.Rea
           </Text>
           {post.location ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              <MapPin size={14} color={colors.muted} strokeWidth={1.8} />
+              <MapPin size={14} color={colors.muted} strokeWidth={1.5} />
               <Text variant="meta" color="muted">
                 {post.location}
               </Text>
@@ -62,8 +59,8 @@ export function PostCard({ post, actions }: { post: PostRow; actions?: React.Rea
           accessibilityLabel={`Open link ${post.link}`}
           onPress={() => (Platform.OS === 'web' ? window.open(href, '_blank', 'noopener,noreferrer') : void Linking.openURL(href))}
           style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 36 }}>
-          <ExternalLink size={15} color={colors.accentInk} strokeWidth={1.9} />
-          <Text size={14} weight="medium" color="accentInk" numberOfLines={1} style={{ flex: 1 }}>
+          <ExternalLink size={14} color={colors.link} strokeWidth={1.5} />
+          <Text size={14} weight="medium" numberOfLines={1} style={{ flex: 1, color: colors.link }}>
             {post.link}
           </Text>
         </Pressable>

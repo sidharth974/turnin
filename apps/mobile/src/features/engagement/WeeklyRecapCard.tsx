@@ -23,16 +23,16 @@ export function WeeklyRecapCard() {
   return (
     <Card onPress={() => router.push('/weekly-recap')} accessibilityLabel={`Your week. ${top.map((s) => `${s.label} ${s.value}`).join(', ')}. Open the weekly recap`} style={{ gap: 12 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <CalendarRange size={18} color={colors.accentInk} strokeWidth={1.9} />
-        <Text size={14} weight="semibold" style={{ flex: 1 }}>
+        <CalendarRange size={16} color={colors.muted} strokeWidth={1.5} />
+        <Text size={14} weight="medium" style={{ flex: 1 }}>
           Your week
         </Text>
-        <ChevronRight size={18} color={colors.muted} strokeWidth={1.8} />
+        <ChevronRight size={16} color={colors.muted} strokeWidth={1.5} />
       </View>
       <View style={{ flexDirection: 'row', gap: 12 }}>
         {top.map((s) => (
           <View key={s.key} style={{ flex: 1, gap: 2 }}>
-            <Text size={20} weight="bold">
+            <Text size={24} weight="light">
               {s.value}
             </Text>
             <Text variant="caption" color="muted">

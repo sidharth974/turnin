@@ -4,23 +4,24 @@ import { Platform, Pressable, TextInput, View, type StyleProp, type TextInputPro
 
 import { Text } from '@/components/ui/text';
 import { useTheme } from '@/theme/theme-provider';
-import { fonts, radius, TOUCH } from '@/theme/tokens';
+import { fonts, radius } from '@/theme/tokens';
+import { HAIRLINE } from '@/components/ui/primitives';
 
 /** Label + control + hint/error wrapper. Use directly around custom controls; TextField/TextArea already include it. */
 export function Field({ label, hint, error, required, children, style }: { label?: string; hint?: string; error?: string | null; required?: boolean; children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const { colors } = useTheme();
   return (
-    <View style={[{ gap: 6 }, style]}>
+    <View style={[{ gap: 8 }, style]}>
       {label ? (
-        <Text size={12} weight="semibold" color="muted">
+        <Text size={13} weight="medium" color="text2">
           {label}
-          {required ? <Text size={12} color="danger"> *</Text> : null}
+          {required ? <Text size={13} color="muted"> *</Text> : null}
         </Text>
       ) : null}
       {children}
       {error ? (
         <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
-          <CircleAlert size={14} color={colors.danger} strokeWidth={2} />
+          <CircleAlert size={14} color={colors.danger} strokeWidth={1.5} />
           <Text size={12.5} color="danger" style={{ flex: 1 }}>
             {error}
           </Text>
@@ -53,7 +54,7 @@ export type TextFieldProps = Pick<
   style?: StyleProp<ViewStyle>;
 };
 
-/** Single-line input: flat surface, accent ring on focus, error text below. Min height 44 (48 default). */
+/** Single-line input: transparent with a hairline ring (12 radius), darker ring on focus, error text below. Height 44. */
 export function TextField({ label, hint, error, required, secure, leadingIcon: Icon, trailing, accessibilityLabel, inputRef, code, style, editable = true, ...input }: TextFieldProps) {
   const { colors } = useTheme();
   const [focus, setFocus] = useState(false);
@@ -64,15 +65,15 @@ export function TextField({ label, hint, error, required, secure, leadingIcon: I
           flexDirection: 'row',
           alignItems: 'center',
           gap: 10,
-          minHeight: 48,
+          minHeight: 44,
           paddingHorizontal: 14,
           borderRadius: radius.field,
-          backgroundColor: colors.surface2,
-          borderWidth: 2,
-          borderColor: error ? colors.danger : focus ? colors.accentInk : 'transparent',
+          backgroundColor: focus ? colors.bg : colors.surface2,
+          borderWidth: HAIRLINE,
+          borderColor: error ? colors.danger : focus ? colors.text : colors.border,
           opacity: editable ? 1 : 0.6,
         }}>
-        {Icon ? <Icon size={18} color={colors.muted} strokeWidth={1.8} /> : null}
+        {Icon ? <Icon size={16} color={colors.muted} strokeWidth={1.5} /> : null}
         <TextInput
           ref={inputRef}
           {...input}
@@ -90,7 +91,7 @@ export function TextField({ label, hint, error, required, secure, leadingIcon: I
             input.onBlur?.(e);
           }}
           style={[
-            { flex: 1, color: colors.text, fontFamily: code ? fonts.semibold : fonts.regular, fontSize: code ? 22 : 16, paddingVertical: 10, ...(code ? { letterSpacing: 6 } : null) },
+            { flex: 1, color: colors.text, fontFamily: code ? fonts.medium : fonts.regular, fontSize: code ? 22 : 15, paddingVertical: 9, ...(code ? { letterSpacing: 6 } : null) },
             Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null,
           ]}
         />
@@ -127,13 +128,13 @@ export function TextArea({ label, hint, error, required, minLines = 4, accessibi
             paddingHorizontal: 14,
             paddingVertical: 12,
             borderRadius: radius.field,
-            backgroundColor: colors.surface2,
+            backgroundColor: focus ? colors.bg : colors.surface2,
             color: colors.text,
             fontFamily: fonts.regular,
-            fontSize: 16,
+            fontSize: 15,
             lineHeight: 22,
-            borderWidth: 2,
-            borderColor: error ? colors.danger : focus ? colors.accentInk : 'transparent',
+            borderWidth: HAIRLINE,
+            borderColor: error ? colors.danger : focus ? colors.text : colors.border,
             opacity: editable ? 1 : 0.6,
           },
           Platform.OS === 'web' ? ({ outlineStyle: 'none', resize: 'vertical' } as object) : null,
@@ -147,8 +148,8 @@ export function TextArea({ label, hint, error, required, minLines = 4, accessibi
 export function SearchField({ value, onChangeText, placeholder = 'Search', style }: { value: string; onChangeText: (v: string) => void; placeholder?: string; style?: StyleProp<ViewStyle> }) {
   const { colors } = useTheme();
   return (
-    <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: TOUCH, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: colors.surface2 }, style]}>
-      <Search size={18} color={colors.muted} strokeWidth={1.8} />
+    <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: colors.surface2, borderWidth: HAIRLINE, borderColor: colors.border }, style]}>
+      <Search size={16} color={colors.muted} strokeWidth={1.5} />
       <TextInput
         value={value}
         onChangeText={onChangeText}
@@ -162,18 +163,18 @@ export function SearchField({ value, onChangeText, placeholder = 'Search', style
       />
       {value ? (
         <Pressable accessibilityRole="button" accessibilityLabel="Clear search" hitSlop={10} onPress={() => onChangeText('')}>
-          <X size={18} color={colors.muted} strokeWidth={1.8} />
+          <X size={16} color={colors.muted} strokeWidth={1.5} />
         </Pressable>
       ) : null}
     </View>
   );
 }
 
-/** Segmented control (2-4 short options). Selected segment is a raised surface, not accent: it is a filter, not an action. */
+/** Segmented control (2-4 short options). Selected segment is a raised pill with a hairline ring, not accent: it is a filter, not an action. */
 export function Segmented<T extends string>({ options, value, onChange, accessibilityLabel }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void; accessibilityLabel?: string }) {
   const { colors } = useTheme();
   return (
-    <View accessibilityRole="tablist" accessibilityLabel={accessibilityLabel} style={{ flexDirection: 'row', backgroundColor: colors.surface2, borderRadius: radius.pill, padding: 3 }}>
+    <View accessibilityRole="tablist" accessibilityLabel={accessibilityLabel} style={{ flexDirection: 'row', backgroundColor: colors.surface2, borderRadius: radius.pill, padding: 3, borderWidth: HAIRLINE, borderColor: colors.border }}>
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -183,8 +184,8 @@ export function Segmented<T extends string>({ options, value, onChange, accessib
             accessibilityLabel={o.label}
             accessibilityState={{ selected: on }}
             onPress={() => onChange(o.value)}
-            style={{ flex: 1, minHeight: 38, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: on ? colors.bg : 'transparent' }}>
-            <Text size={13} weight={on ? 'semibold' : 'medium'} color={on ? 'text' : 'muted'}>
+            style={{ flex: 1, minHeight: 34, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: on ? colors.bg : 'transparent', borderWidth: HAIRLINE, borderColor: on ? colors.border : 'transparent' }}>
+            <Text size={13} weight="medium" color={on ? 'text' : 'muted'}>
               {o.label}
             </Text>
           </Pressable>

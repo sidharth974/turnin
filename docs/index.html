@@ -7,8 +7,8 @@
 <meta name="description" content="Professors post assignments, students hand in typed answers, files, quizzes and real code in 20+ languages, with honest integrity checks. Web and Android, free.">
 <link rel="canonical" href="https://sidharth974.github.io/turnin/">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14151A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FDFCFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Turnin">
 <meta property="og:title" content="Turnin: hand it in, then get it back graded">
@@ -23,213 +23,88 @@
 <meta name="twitter:image" content="https://sidharth974.github.io/turnin/assets/og/index.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Turnin","applicationCategory":"EducationalApplication","operatingSystem":"Web, Android","description":"Professors post assignments, students hand in typed answers, files, quizzes and real code in 20+ languages, with honest integrity checks. Web and Android, free.","url":"https://sidharth974.github.io/turnin/","image":"https://sidharth974.github.io/turnin/assets/og/index.png","featureList":["Typed, file and quiz assignments","In-app code editor with automatic tests","Cohort similarity review for professors","Doubt threads and regrade requests","Transparent communities"]}</script>
-<script>(function(){var d=document.documentElement,t,a;try{t=localStorage.getItem('turnin-theme');a=localStorage.getItem('turnin-accent')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;if(a&&a!=='indigo')d.dataset.acc=a;d.classList.add('js')})()</script>
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="style.css">
 
 </head>
 <body data-page="index">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Turnin, home"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="l-sheet" d="M12 6h30l14 14v34a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/><path class="l-fold" d="M42 6v10a4 4 0 0 0 4 4h10z"/><path class="l-check" d="M20 36l8 8 16-17"/></svg><span>Turnin</span></a>
+  <a class="brand" href="index.html" aria-label="Turnin, home"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" fill="#0A0A0A"/>
+  <path fill="#FFFFFF" d="M22.0 20.0L55.0 20.0L55.0 35.0L22.0 35.0Z"/>
+  <path fill="#FFFFFF" d="M40.0 20.0L55.0 20.0L55.0 78.0L40.0 78.0Z"/>
+  <circle fill="#FFFFFF" cx="69.3" cy="28.1" r="8.9"/></svg><span>Turnin</span></a>
   <nav aria-label="Primary">
-    <a class="link" href="index.html#features">Features</a>
-    <a class="link" href="index.html#how">How it works</a>
-    <a class="link" href="index.html#install">Install</a>
-    <a class="link" href="privacy.html">Privacy</a>
-    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark theme" title="Switch light or dark theme"><span class="t-sun"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></span><span class="t-moon"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span></button>
-    <a class="btn primary small" href="https://sidharth974.github.io/turnin/app/"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg>Open web app</a>
+    <a class="link" href="features.html">Features</a>
+    <a class="link" href="code-lab.html">Code Lab</a>
+    <a class="link" href="integrity.html">Integrity</a>
+    <a class="link" href="download.html">Download</a>
+    <a class="link" href="faq.html">FAQ</a>
+    <a class="btn primary small" href="https://sidharth974.github.io/turnin/app/">Open app</a>
   </nav>
 </div></header>
 
 <main id="main" tabindex="-1">
-<section class="hero"><span class="blob a"></span><span class="blob b"></span><div class="wrap">
-  <div>
-    <span class="pill"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="m9 15 2 2 4-4" /></svg>Assignments &middot; quizzes &middot; code</span>
-    <h1><span>Hand it in.</span> <span>Then <em>get graded.</em></span></h1>
-    <p class="lead">Professors post the work. Students write it, code it or attach it, and see one clear status from draft to graded. Integrity checks flag what deserves a look, and a person always decides.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://sidharth974.github.io/turnin/app/"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg>Open web app</a>
-      <a class="btn secondary" href="https://github.com/sidharth974/turnin/releases/latest/download/turnin.apk" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>Download for Android</a>
-    </div>
-    <div class="facts">
-      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></svg>Web + Android</span>
-      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg>Roster-verified students</span>
-      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6" /> <path d="m8 6-6 6 6 6" /></svg>Code in 22 languages</span>
-    </div>
+<section class="hero"><div class="wrap">
+  <h1 class="reveal">Hand it in. Then get it back graded.</h1>
+  <p class="lead reveal">Professors post the work. Students write it, code it or attach it, and see one clear status from draft to graded. Integrity checks flag what deserves a look, and a person always decides.</p>
+  <div class="cta reveal">
+    <a class="btn primary" href="https://sidharth974.github.io/turnin/app/">Open web app</a>
+    <a class="btn secondary" href="https://github.com/sidharth974/turnin/releases/latest/download/turnin.apk" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>Download for Android</a>
   </div>
-
-  <div class="stagehero" aria-hidden="true">
-    <div class="phone">
-    <span class="fc one"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg>Submitted, receipt saved</span>
-    <span class="fc two"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></svg>Graded 18 / 20</span>
-    <div class="ph"><div class="scr">
-      <div class="t"><b>Today</b><span class="streak"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></svg>6</span></div>
-      <div class="cd">
-        <div class="lbl">Due next</div>
-        <div class="lst"><div><h5>Linked list lab</h5><small>CS201 &middot; Python &middot; code</small></div><span class="sp draft">Draft</span></div>
-        <div class="time" style="margin-top:9px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg>Due in <b class="cdn">3h 42m</b></div>
-        <div class="mb" style="margin-top:9px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></svg>Submit</div>
-      </div>
-      <div class="ring"><div class="rg" style="--p:75%" data-n="3/4"></div><div><b>This week</b><small>3 of 4 handed in on time</small></div></div>
-      <div class="cd"><div class="lst"><div><h5>Essay: the industrial revolution</h5><small>HIS110 &middot; Fri 5:00 pm</small></div><span class="sp sub">Submitted</span></div></div>
-      <div class="cd"><div class="lst"><div><h5>Sorting report</h5><small>CS201 &middot; graded 18 / 20</small></div><span class="sp gr">Graded</span></div></div>
-      <div class="tb"><div class="on"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Today</div><div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>Courses</div><div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>Doubts</div><div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg>Profile</div></div>
-    </div></div></div>
-  </div>
-</div></section>
-
-<section id="screens"><div class="wrap showcase">
-  <div class="eyebrow reveal">Inside the app</div>
-  <h2 class="reveal">A closer look</h2>
-  <p class="sub reveal">The app's main screens, redrawn for the web. Pick an accent colour, or switch to dark, and watch every screen change. Swipe sideways for more, from the Code Lab to the professor's review queue.</p>
-  <div class="themebar reveal" role="group" aria-label="Try an accent colour">
-    <span>Try a theme</span>
-    <button type="button" style="--c:#3F4BD8" data-acc="indigo" aria-pressed="true" aria-label="Indigo"></button>
-    <button type="button" style="--c:#0F766E" data-acc="teal" aria-pressed="false" aria-label="Teal"></button>
-    <button type="button" style="--c:#2F6B3F" data-acc="forest" aria-pressed="false" aria-label="Forest"></button>
-    <button type="button" style="--c:#B45309" data-acc="amber" aria-pressed="false" aria-label="Amber"></button>
-    <button type="button" style="--c:#BE1E4D" data-acc="rose" aria-pressed="false" aria-label="Rose"></button>
-    <button type="button" style="--c:#334155" data-acc="slate" aria-pressed="false" aria-label="Slate"></button>
-    <i class="sep" aria-hidden="true"></i>
-    <button type="button" class="mode-btn" data-mode aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>Dark mode</button>
-  </div>
-  <div class="track">
-
-    <div class="item reveal"><div class="ph" aria-hidden="true"><div class="scr">
-      <div class="t"><b>Today</b><div class="ic"><span class="streak"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></svg>6</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg></div></div>
-      <div class="ring"><div class="rg" style="--p:75%" data-n="3/4"></div><div><b>This week</b><small>3 of 4 handed in on time</small></div></div>
-      <div class="lbl">Due soon</div>
-      <div class="cd"><div class="lst"><div><h5>Linked list lab</h5><small>CS201 &middot; today, 6:00 pm</small></div><span class="sp draft">Draft</span></div></div>
-      <div class="cd"><div class="lst"><div><h5>Quiz 3: normalization</h5><small>DB301 &middot; Sat 10:00 am</small></div><span class="sp mi">Not started</span></div></div>
-      <div class="cd"><div class="lst"><div><h5>Essay: industrial revolution</h5><small>HIS110 &middot; Fri 5:00 pm</small></div><span class="sp sub">Submitted</span></div></div>
-      <div class="cd"><div class="lst"><div><h5>Sorting report</h5><small>CS201 &middot; 18 / 20</small></div><span class="sp gr">Graded</span></div></div>
-      <div class="tb"><div class="on"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Today</div><div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>Courses</div><div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>Doubts</div><div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg>Profile</div></div>
-    </div></div><h3>Know what is due</h3><p>One list, one clear status per assignment.</p></div>
-
-    <div class="item reveal" style="--d:.06s"><div class="ph" aria-hidden="true"><div class="scr">
-      <div class="back"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6" /></svg>CS201 &middot; Data Structures</div>
-      <div class="t"><b>Linked list lab</b></div>
-      <div style="display:flex;gap:6px;align-items:center"><span class="sp draft">Draft</span><span class="chip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6" /> <path d="m8 6-6 6 6 6" /></svg>Code</span><span class="chip">20 pts</span></div>
-      <div class="time"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg>Due in<b>03:42:10</b></div>
-      <div class="lbl">Instructions</div>
-      <div class="txt">Implement a singly linked list with insert, delete and reverse. Keep every operation O(1) where possible. Late work loses 10% a day until Sunday.</div>
-      <span class="file"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></svg>spec.pdf &middot; 84 KB</span>
-      <div class="saved"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg>Draft saved a moment ago</div>
-      <div class="mb" style="margin-top:auto"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></svg>Submit</div>
-    </div></div><h3>Everything on one screen</h3><p>Instructions, countdown, late policy, submit.</p></div>
-
-    <div class="item reveal" style="--d:.12s"><div class="ph" aria-hidden="true"><div class="scr">
-      <div class="t"><b>Code Lab</b><span class="chip">Python</span></div>
-      <div class="warn"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>Paste is blocked in this editor. Attempts are logged for your professor.</div>
-      <div class="code">
-        <div data-n="1"><span class="k">def</span> <span class="f">reverse</span>(head):</div>
-        <div data-n="2">    prev = <span class="k">None</span></div>
-        <div data-n="3">    <span class="k">while</span> head:</div>
-        <div data-n="4" class="hl">        nxt = head.next</div>
-        <div data-n="5">        head.next = prev</div>
-        <div data-n="6">        prev, head = head, nxt</div>
-        <div data-n="7">    <span class="k">return</span> prev</div>
-      </div>
-      <div class="run"><div class="mb ghost"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Run</div><div class="mb"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></svg>Test</div></div>
-      <div class="tests">
-        <div class="tst"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span>empty list</span><em>passed</em></div>
-        <div class="tst"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span>one node</span><em>passed</em></div>
-        <div class="tst"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span>long list</span><em>passed</em></div>
-        <div class="tst"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg><span>hidden cases</span><em>run on submit</em></div>
-      </div>
-    </div></div><h3>Write it, run it, test it</h3><p>Editor, runner and tests, inside the assignment.</p></div>
-
-    <div class="item reveal" style="--d:.18s"><div class="ph" aria-hidden="true"><div class="scr">
-      <div class="back"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6" /></svg>DB301 &middot; Quiz 3</div>
-      <div class="t"><b>Normalization</b><span class="chip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg>08:14</span></div>
-      <div class="lbl">Question 2 of 5</div>
-      <div class="qbar"><i></i></div>
-      <p class="q">Which normal form removes transitive dependencies between non-key columns?</p>
-      <div class="opt"><i class="r"></i>First normal form</div>
-      <div class="opt"><i class="r"></i>Second normal form</div>
-      <div class="opt on"><i class="r"></i>Third normal form</div>
-      <div class="opt"><i class="r"></i>Boyce-Codd only</div>
-      <div class="mb" style="margin-top:auto">Next question</div>
-    </div></div><h3>Quizzes that mark themselves</h3><p>Single, multiple and short answer.</p></div>
-
-    <div class="item reveal" style="--d:.24s"><div class="ph" aria-hidden="true"><div class="scr">
-      <div class="back"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6" /></svg>Linked list lab</div>
-      <div class="t"><b>Doubt</b><span class="sp gr"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg>Answered</span></div>
-      <div class="msg"><div class="who"><span class="av">AN</span>You<span class="chip" style="margin-left:auto"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></svg>Anonymous</span></div><p>My reverse() passes small lists but loops forever on long ones. Where should I look?</p></div>
-      <div class="msg ans2"><div class="who"><span class="av">PR</span>Prof. Rao<span class="mk"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg>Answer</span></div><p>Check that you advance <code>head</code> every iteration. Print it on the second pass.</p><div class="meta"><span>Helpful 6</span><span>2h ago</span></div></div>
-      <div class="inp"><div class="f">Reply to this doubt&hellip;</div><div class="s"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></svg></div></div>
-    </div></div><h3>Ask where the work is</h3><p>Private, public or anonymous. Answers get marked.</p></div>
-
-    <div class="item reveal" style="--d:.3s"><div class="ph" aria-hidden="true"><div class="scr">
-      <div class="back"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6" /></svg>Sorting report</div>
-      <div class="t"><b>Grade</b><span class="sp gr">Published</span></div>
-      <div class="score"><b>18</b><span>/ 20</span></div>
-      <div class="rub">
-        <div><span>Correctness</span><b>8 / 8</b><i style="--w:100%"></i></div>
-        <div><span>Complexity analysis</span><b>6 / 7</b><i style="--w:86%"></i></div>
-        <div><span>Clarity</span><b>4 / 5</b><i style="--w:80%"></i></div>
-      </div>
-      <div class="quote">Clean merge step. Say why quicksort degrades on sorted input.</div>
-      <div class="cd"><h5>Regrade window</h5><small>Open for 5 more days</small><div class="mb ghost" style="margin-top:7px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></svg>Request a re-check</div></div>
-    </div></div><h3>Grades with reasons</h3><p>Rubric, written feedback and a fair regrade window.</p></div>
-
-    <div class="item reveal" style="--d:.36s"><div class="ph" aria-hidden="true"><div class="scr">
-      <div class="t"><b>Review</b><span class="chip">CS201</span></div>
-      <div class="kp"><div><b>42</b><span>Submitted</span></div><div><b>3</b><span>To review</span></div><div><b>2</b><span>Late</span></div></div>
-      <div class="chips"><span class="chip on">All</span><span class="chip">To review</span><span class="chip">Late</span></div>
-      <div class="row2"><span class="av">KS</span><div><b>Kiran S.</b><small>Similarity 0.82 &middot; 2 blocked pastes</small></div><span class="risk hi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></svg>High</span></div>
-      <div class="row2"><span class="av">MD</span><div><b>Meera D.</b><small>Similarity 0.41 &middot; typed steadily</small></div><span class="risk md">Medium</span></div>
-      <div class="row2"><span class="av">JT</span><div><b>Jay T.</b><small>Similarity 0.08</small></div><span class="risk lo">Low</span></div>
-      <div class="hint"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></svg>Flags are prompts. You decide, and your note is the record.</div>
-      <div class="tb"><div class="on"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></svg>Review</div><div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg>Roster</div><div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>Doubts</div></div>
-    </div></div><h3>Review without guesswork</h3><p>Risk badge, similarity and the evidence behind it.</p></div>
-
-    <div class="item reveal" style="--d:.42s"><div class="ph" aria-hidden="true"><div class="scr">
-      <div class="t"><b>Import roster</b></div>
-      <div class="drop"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M8 13h2" /> <path d="M14 13h2" /> <path d="M8 17h2" /> <path d="M14 17h2" /></svg><div><b>cs201-roster.csv</b><br><span class="muted">40 rows read</span></div></div>
-      <div class="rt">
-        <div class="h"><span>Roll</span><span>Name</span><span></span></div>
-        <div><span>2101</span><span>Aarav Mehta</span><span class="m"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg></span></div>
-        <div><span>2102</span><span>Diya Nair</span><span class="m"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg></span></div>
-        <div><span>2103</span><span>Kiran Shah</span><span class="m"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg></span></div>
-        <div><span>2104</span><span>Meera Das</span><span class="u">no contact</span></div>
-      </div>
-      <div class="hint"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg>Students join when their verified email or phone matches this list.</div>
-      <div class="mb" style="margin-top:auto"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg>Import 40 students</div>
-    </div></div><h3>A roster you control</h3><p>Import it once. Students auto-join.</p></div>
-
-    <div class="item reveal" style="--d:.48s"><div class="ph" aria-hidden="true"><div class="scr">
-      <div class="t"><b>Community</b></div>
-      <div class="grp"><div class="gi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg></div><div><b>Systems Study Circle</b><small>128 members &middot; 3 moderators</small></div></div>
-      <div class="msg"><div class="who"><span class="av">DN</span>Diya Nair<span class="muted" style="margin-left:auto;font-weight:400">1h</span></div><p>Notes on virtual memory from today's lecture are up. Corrections welcome.</p></div>
-      <div class="lbl">Moderation log</div>
-      <div class="log"><div class="h"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381" /> <path d="m16 16 6-6" /> <path d="m21.5 10.5-8-8" /> <path d="m8 8 6-6" /> <path d="m8.5 7.5 8 8" /></svg>Post removed<span class="pub">Public</span></div><p>Reason: shared a graded solution.</p><small>Prof. Rao &middot; 2h ago</small></div>
-      <div class="log"><div class="h"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381" /> <path d="m16 16 6-6" /> <path d="m21.5 10.5-8-8" /> <path d="m8 8 6-6" /> <path d="m8.5 7.5 8 8" /></svg>Warning issued</div><p>Reason: off-topic links, third time.</p><small>A. Iyer &middot; yesterday</small></div>
-    </div></div><h3>Nothing hidden</h3><p>Real names, listed moderators, a public log.</p></div>
-
-  </div>
+  <p class="fine reveal">Web and Android. Roster-verified students, code in 22 languages.</p>
+  <div class="shot reveal"><div class="frame"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/home-d-dark.webp"><img src="assets/shots/home-d-light.webp" alt="The Turnin student home screen: what is due, with one status per assignment" width="1440" height="900" loading="lazy" decoding="async"></picture></div></div>
 </div></section>
 
 <section id="features"><div class="wrap">
-  <div class="eyebrow reveal">Features</div>
+  <div class="rows">
+    <div class="row">
+      <div class="copy reveal">
+        <span class="eyebrow">Coursework</span>
+        <h2>Know what is due. Do it. Be done.</h2>
+        <p>One list of everything due, with a single clear status from draft to graded. Drafts autosave, and every submission leaves a receipt.</p>
+        <a class="link-arrow" href="for-students.html">For students<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+      </div>
+      <div class="reveal"><div class="frame"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/course-c-dark.webp"><img src="assets/shots/course-c-light.webp" alt="A course page with its assignments, deadlines and statuses" width="1200" height="900" loading="lazy" decoding="async"></picture></div></div>
+    </div>
+    <div class="row flip">
+      <div class="reveal"><div class="frame"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/code-c-dark.webp"><img src="assets/shots/code-c-light.webp" alt="The Code Lab: editor, run and test results inside an assignment" width="1200" height="900" loading="lazy" decoding="async"></picture></div></div>
+      <div class="copy reveal">
+        <span class="eyebrow dot-green">Code Lab</span>
+        <h2>Write it, run it, test it.</h2>
+        <p>An editor, a sandboxed runner and visible plus hidden tests, in 22 languages, inside the assignment itself. Pasting is blocked and every attempt is logged.</p>
+        <a class="link-arrow" href="code-lab.html">About the Code Lab<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="copy reveal">
+        <span class="eyebrow dot-amber">For professors</span>
+        <h2>Review with evidence, not guesswork.</h2>
+        <p>A ranked review queue with cohort similarity and the typing replay behind it. Flags are prompts. You decide, and your note is the record.</p>
+        <a class="link-arrow" href="integrity.html">How integrity works<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+      </div>
+      <div class="reveal"><div class="frame"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/review-c-dark.webp"><img src="assets/shots/review-c-light.webp" alt="The professor review queue, ranked by risk with similarity scores" width="1200" height="900" loading="lazy" decoding="async"></picture></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="tight"><div class="wrap">
+  <span class="eyebrow dot-violet reveal">Everything in one place</span>
   <h2 class="reveal">Built for real coursework</h2>
   <p class="sub reveal">Everything between a professor's post and a published grade, and nothing that gets in the way.</p>
-  <div class="grid core">
-    <div class="card reveal"><div class="ico a"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg></div><h3>Roster-verified students</h3><p>Professors add a roster. Students join automatically when a verified email or phone matches. Nobody else gets in.</p></div>
-    <div class="card reveal" style="--d:.08s"><div class="ico b"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6" /> <path d="m8 6-6 6 6 6" /></svg></div><h3>Code Lab, any language</h3><p>An editor, a sandboxed runner and visible plus hidden tests, in 22 languages. No setup week.</p></div>
-    <div class="card reveal" style="--d:.16s"><div class="ico c"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m14.5 11.5-5 5" /> <path d="m9.5 11.5 5 5" /></svg></div><h3>Paste blocked and logged</h3><p>Pasting into the editor is refused and every attempt is counted for the professor. Honest about its limits.</p></div>
-    <div class="card reveal" style="--d:.24s"><div class="ico d"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <path d="M13 6h3a2 2 0 0 1 2 2v7" /> <path d="M11 18H8a2 2 0 0 1-2-2V9" /></svg></div><h3>Similarity review</h3><p>Cohort matches show up as highlighted ranges in a ranked queue. The professor decides. There is no AI-text detector.</p></div>
-    <div class="card reveal"><div class="ico e"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></svg></div><h3>Doubts and regrade window</h3><p>Ask on the exact assignment, privately or anonymously. After grades publish, request a re-check inside the window.</p></div>
-    <div class="card reveal" style="--d:.08s"><div class="ico f"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></svg></div><h3>Transparent communities</h3><p>Real names, visible moderators and a public moderation log where every action carries a reason.</p></div>
-    <div class="card reveal" style="--d:.16s"><div class="ico c"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M22 8c0-2.3-.8-4.3-2-6" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /> <path d="M4 2C2.8 3.7 2 5.7 2 8" /></svg></div><h3>Reminders and streaks</h3><p>Push reminders before deadlines, plus a private weekly ring and on-time streak. Never a ranking.</p></div>
-    <div class="card reveal" style="--d:.24s"><div class="ico a"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /></svg></div><h3>Private by design</h3><p>Row-level security, private storage, a runner with no network, and hash receipts for every submission.</p></div>
+  <div class="cols">
+    <div class="col reveal"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg><h3>Roster-verified students</h3><p>Professors add a roster. Students join automatically when a verified email or phone matches. Nobody else gets in.</p></div>
+    <div class="col reveal"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m14.5 11.5-5 5" /> <path d="m9.5 11.5 5 5" /></svg><h3>Paste blocked and logged</h3><p>Pasting into the editor is refused and every attempt is counted for the professor. Honest about its limits.</p></div>
+    <div class="col reveal"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <path d="M13 6h3a2 2 0 0 1 2 2v7" /> <path d="M11 18H8a2 2 0 0 1-2-2V9" /></svg><h3>Similarity review</h3><p>Cohort matches show up as highlighted ranges in a ranked queue. There is no AI-text detector.</p></div>
+    <div class="col reveal"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></svg><h3>Doubts and regrade window</h3><p>Ask on the exact assignment, privately or anonymously. After grades publish, request a re-check inside the window.</p></div>
+    <div class="col reveal"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></svg><h3>Transparent communities</h3><p>Real names, visible moderators and a public moderation log where every action carries a reason.</p></div>
+    <div class="col reveal"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M22 8c0-2.3-.8-4.3-2-6" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /> <path d="M4 2C2.8 3.7 2 5.7 2 8" /></svg><h3>Reminders and streaks</h3><p>Push reminders before deadlines, plus a private weekly ring and on-time streak. Never a ranking.</p></div>
   </div>
-  <h3 class="more-h reveal">And a lot more</h3>
   <ul class="more reveal">
     <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg>Drafts autosave</li>
     <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 17V7" /> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></svg>Hash receipts</li>
@@ -241,13 +116,12 @@
     <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21v-6" /> <path d="M12 21V3" /> <path d="M19 21V9" /></svg>Class health view</li>
     <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></svg>File attachments</li>
     <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg>Notification inbox</li>
-    <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></svg>Six accent themes</li>
     <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>Light and dark</li>
   </ul>
 </div></section>
 
 <section id="how"><div class="wrap">
-  <div class="eyebrow reveal">How it works</div>
+  <span class="eyebrow dot-green reveal">How it works</span>
   <h2 class="reveal">Four steps from post to grade</h2>
   <p class="sub reveal">No portal maze, no email thread of attachments.</p>
   <ol class="steps reveal">
@@ -258,15 +132,15 @@
   </ol>
 </div></section>
 
-<section id="roles"><div class="wrap">
+<section id="roles" class="tight"><div class="wrap">
   <div class="split">
-    <div class="card reveal"><div class="eyebrow">For students</div><h3>Know what is due. Do it. Be done.</h3>
+    <div class="reveal"><span class="eyebrow">For students</span><h3>Know what is due. Do it. Be done.</h3>
       <ul class="ticks">
         <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>One calm list of everything due, with a clear status</span></li>
         <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Drafts autosave and a receipt proves what you handed in</span></li>
         <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>If something is flagged you can see it and respond</span></li>
       </ul><a class="link-arrow" href="for-students.html">Read more<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div>
-    <div class="card reveal" style="--d:.08s"><div class="eyebrow">For professors</div><h3>Post once. Grade in one place.</h3>
+    <div class="reveal"><span class="eyebrow dot-amber">For professors</span><h3>Post once. Grade in one place.</h3>
       <ul class="ticks">
         <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>A roster you control, deadlines the server enforces</span></li>
         <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Real tests for code, quizzes that mark themselves</span></li>
@@ -276,18 +150,18 @@
 </div></section>
 
 <section id="install"><div class="wrap">
-  <div class="install reveal">
-    <div>
-      <div class="eyebrow">Get the app</div>
-      <h2>Open it in a browser, or install on Android</h2>
-      <p class="sub" style="margin-bottom:22px">The web app works on any laptop or phone, Code Lab included. The Android app is a single file you install directly from GitHub Releases.</p>
-      <div class="cta" style="margin-bottom:0">
-        <a class="btn primary" href="https://sidharth974.github.io/turnin/app/"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg>Open web app</a>
+  <div class="install">
+    <div class="reveal">
+      <span class="eyebrow dot-rose">Get the app</span>
+      <h2>Open it in a browser, or install on Android.</h2>
+      <p class="sub" style="margin-bottom:28px">The web app works on any laptop or phone, Code Lab included. The Android app is a single file you install directly from GitHub Releases.</p>
+      <div class="cta" style="margin-top:0">
+        <a class="btn primary" href="https://sidharth974.github.io/turnin/app/">Open web app</a>
         <a class="btn secondary" href="https://github.com/sidharth974/turnin/releases/latest/download/turnin.apk" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>Android (APK)</a>
       </div>
       <p class="soon"><span><b>iPhone and iPad:</b> coming soon (use the web app in Safari today)</span><span><b>Google Play:</b> coming soon</span></p>
     </div>
-    <div>
+    <div class="reveal">
       <ol>
         <li><span>On your Android phone, open the <b>Releases</b> page and download the latest <b>.apk</b> file. If Chrome warns that this type of file can harm your device, tap <b>Download anyway</b>.</span></li>
         <li><span>Tap <b>Open</b> on the download notification, or open the file from your Downloads folder.</span></li>
@@ -300,43 +174,58 @@
   </div>
 </div></section>
 
-<section id="privacy"><div class="wrap">
-  <div class="eyebrow reveal">Privacy</div>
+<section id="privacy" class="tight"><div class="wrap">
+  <span class="eyebrow dot-violet reveal">Privacy</span>
   <h2 class="reveal">Short version</h2>
   <p class="sub reveal">Turnin keeps what it needs to run assignments fairly, and nothing more.</p>
   <div class="glance">
-    <div class="card reveal"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="M4.929 4.929 19.07 19.071" /></svg><div><b>No ads, nothing sold</b><span>Coursework is never sold or used to train models.</span></div></div>
-    <div class="card reveal" style="--d:.06s"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></svg><div><b>No trackers here</b><span>This website has no analytics and no cookies.</span></div></div>
-    <div class="card reveal" style="--d:.12s"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg><div><b>Private storage</b><span>Files sit in private buckets behind short-lived links.</span></div></div>
-    <div class="card reveal" style="--d:.18s"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><div><b>Delete any time</b><span>Delete your account from the app.</span></div></div>
+    <div class="reveal"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="M4.929 4.929 19.07 19.071" /></svg><b>No ads, nothing sold</b><span>Coursework is never sold or used to train models.</span></div>
+    <div class="reveal"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></svg><b>No trackers here</b><span>This website has no analytics and no cookies.</span></div>
+    <div class="reveal"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg><b>Private storage</b><span>Files sit in private buckets behind short-lived links.</span></div>
+    <div class="reveal"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><b>Delete any time</b><span>Delete your account from the app.</span></div>
   </div>
   <a class="link-arrow reveal" href="privacy.html">Read the full privacy policy<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
 </div></section>
 
-<section id="faq"><div class="wrap">
-  <div class="eyebrow reveal">FAQ</div>
+<section id="faq" class="tight"><div class="wrap">
+  <span class="eyebrow dot-amber reveal">FAQ</span>
   <h2 class="reveal">Straight answers</h2>
-  <div class="faq reveal" style="margin-top:22px">
+  <div class="faq reveal" style="margin-top:32px">
     <details><summary>Can students really not copy and paste?</summary><div class="faq-a"><p>Inside the answer and code editors, paste is blocked and each attempt is logged. Someone can still read from another screen and retype, which is why similarity review and edit replay exist too.</p></div></details>
     <details><summary>Does Turnin detect AI-written text?</summary><div class="faq-a"><p>No. Such detectors are unreliable and can wrongly accuse honest students. Turnin compares submissions with each other and shows how the work was typed. A professor decides what it means.</p></div></details>
     <details><summary>Will a high similarity score penalise me automatically?</summary><div class="faq-a"><p>Never. A score only places work in a professor's review queue. If a case is opened you see the note and can respond.</p></div></details>
     <details><summary>How do I join my course?</summary><div class="faq-a"><p>Your professor adds you to the roster. Sign in with the email or phone they used and the course appears.</p></div></details>
     <details><summary>Is there an iPhone app?</summary><div class="faq-a"><p>Not yet. iPhone and iPad users can use the web app in Safari. App Store and Google Play listings are coming soon.</p></div></details>
   </div>
-  <p style="margin-top:18px"><a class="link-arrow" href="faq.html">All questions<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></p>
+  <p style="margin-top:28px"><a class="link-arrow" href="faq.html">All questions<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></p>
+</div></section>
+
+<section class="closing"><div class="wrap">
+  <h2 class="reveal">Hand in the next one calmly.</h2>
+  <div class="cta reveal">
+    <a class="btn primary" href="https://sidharth974.github.io/turnin/app/">Open web app</a>
+    <a class="btn secondary" href="https://github.com/sidharth974/turnin/releases/latest/download/turnin.apk" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>Download for Android</a>
+  </div>
 </div></section>
 
 </main>
 <footer><div class="wrap">
   <div class="foot-top">
     <div>
-      <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="l-sheet" d="M12 6h30l14 14v34a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/><path class="l-fold" d="M42 6v10a4 4 0 0 0 4 4h10z"/><path class="l-check" d="M20 36l8 8 16-17"/></svg><span>Turnin</span></a>
+      <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" fill="#0A0A0A"/>
+  <path fill="#FFFFFF" d="M22.0 20.0L55.0 20.0L55.0 35.0L22.0 35.0Z"/>
+  <path fill="#FFFFFF" d="M40.0 20.0L55.0 20.0L55.0 78.0L40.0 78.0Z"/>
+  <circle fill="#FFFFFF" cx="69.3" cy="28.1" r="8.9"/></svg><span>Turnin</span></a>
       <p>Assignment submission for colleges. Calm for students, clear for professors, honest about what it can and cannot know.</p>
     </div>
-    <nav class="foot-links" aria-label="Site">
-      <a href="features.html">Features</a><a href="code-lab.html">Code Lab</a><a href="integrity.html">Integrity</a><a href="security.html">Security</a>
-      <a href="for-students.html">Students</a><a href="for-professors.html">Professors</a><a href="community.html">Community</a><a href="download.html">Download</a>
-      <a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:privacy@example.invalid">Contact</a>
+    <nav class="fcol" aria-label="Product"><b>Product</b>
+      <a href="features.html">Features</a><a href="code-lab.html">Code Lab</a><a href="integrity.html">Integrity</a><a href="community.html">Community</a><a href="download.html">Download</a>
+    </nav>
+    <nav class="fcol" aria-label="For"><b>For</b>
+      <a href="for-students.html">Students</a><a href="for-professors.html">Professors</a><a href="faq.html">FAQ</a><a href="https://github.com/sidharth974/turnin">GitHub</a>
+    </nav>
+    <nav class="fcol" aria-label="Legal"><b>Company</b>
+      <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="security.html">Security</a><a href="mailto:privacy@example.invalid">Contact</a>
     </nav>
   </div>
   <p class="foot-bottom"><span>&copy; 2026 Turnin</span><span>Integrity tools flag. Professors decide. Students can respond.</span></p>

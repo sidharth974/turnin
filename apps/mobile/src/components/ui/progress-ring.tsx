@@ -9,7 +9,7 @@ import { useTheme } from '@/theme/theme-provider';
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 /** Circular progress (0..1) with an animated sweep. Children render in the centre; default is the percentage. */
-export function ProgressRing({ progress, size = 56, stroke = 6, color, label, children }: { progress: number; size?: number; stroke?: number; color?: string; label?: string; children?: ReactNode }) {
+export function ProgressRing({ progress, size = 56, stroke = 3, color, label, children }: { progress: number; size?: number; stroke?: number; color?: string; label?: string; children?: ReactNode }) {
   const { colors } = useTheme();
   const reduce = useReducedMotion();
   const p = Math.max(0, Math.min(1, Number.isFinite(progress) ? progress : 0));
@@ -20,7 +20,7 @@ export function ProgressRing({ progress, size = 56, stroke = 6, color, label, ch
       return;
     }
     // strokeDashoffset is not native-driver capable.
-    Animated.timing(t, { toValue: p, duration: 700, easing: Easing.bezier(0.2, 0.8, 0.2, 1), useNativeDriver: false }).start();
+    Animated.timing(t, { toValue: p, duration: 700, easing: Easing.bezier(0.22, 1, 0.36, 1), useNativeDriver: false }).start();
   }, [t, p, reduce]);
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
@@ -31,12 +31,12 @@ export function ProgressRing({ progress, size = 56, stroke = 6, color, label, ch
       accessibilityValue={{ min: 0, max: 100, now: Math.round(p * 100) }}
       style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
       <Svg width={size} height={size} style={{ position: 'absolute', transform: [{ rotate: '-90deg' }] }}>
-        <Circle cx={size / 2} cy={size / 2} r={r} stroke={colors.surface2} strokeWidth={stroke} fill="none" />
+        <Circle cx={size / 2} cy={size / 2} r={r} stroke={colors.border} strokeWidth={stroke} fill="none" />
         <AnimatedCircle
           cx={size / 2}
           cy={size / 2}
           r={r}
-          stroke={color ?? colors.accent}
+          stroke={color ?? colors.text}
           strokeWidth={stroke}
           strokeLinecap="round"
           fill="none"
@@ -45,7 +45,7 @@ export function ProgressRing({ progress, size = 56, stroke = 6, color, label, ch
         />
       </Svg>
       {children ?? (
-        <Text size={Math.max(10, size * 0.24)} weight="bold">
+        <Text size={Math.max(10, size * 0.24)} weight="medium">
           {Math.round(p * 100)}%
         </Text>
       )}

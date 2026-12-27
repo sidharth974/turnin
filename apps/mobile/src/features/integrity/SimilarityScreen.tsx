@@ -8,7 +8,7 @@ import { confirm } from '@/components/ui/dialog';
 import { EmptyState, ErrorState, SkeletonRows } from '@/components/ui/feedback';
 import { TextArea } from '@/components/ui/forms';
 import { ScreenScaffold, Section, Row, useBreakpoint } from '@/components/ui/layout';
-import { Badge, Button, Chip, IconButton, Note } from '@/components/ui/primitives';
+import { Badge, Button, Chip, IconButton, Note , HAIRLINE } from '@/components/ui/primitives';
 import { Sheet, SheetAction } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { errorMessage } from '@/lib/errors';
@@ -144,7 +144,7 @@ function Segment({ value, onChange }: { value: 'matches' | 'cohort'; onChange: (
 function FilterGroup({ label, options, value, onChange }: { label: string; options: [string, string][]; value: string; onChange: (v: string) => void }) {
   return (
     <View style={{ gap: space.sm }}>
-      <Text variant="caption" weight="semibold" color="muted">{label}</Text>
+      <Text variant="caption" weight="medium" color="muted">{label}</Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
         {options.map(([v, l]) => (
           <Chip key={v} label={l} selected={value === v} onPress={() => onChange(v)} />
@@ -174,12 +174,12 @@ function MatchViewer({ match, subs, onClose, showClose, onOpenCase, onDecide }: 
     <View style={{ gap: space.md }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm, flexWrap: 'wrap' }}>
         {showClose ? <Button label="All matches" icon={ArrowLeft} variant="ghost" compact onPress={onClose} /> : null}
-        <Text weight="semibold" style={{ flex: 1 }} numberOfLines={2}>{match.name_a} and {match.name_b}</Text>
+        <Text weight="medium" style={{ flex: 1 }} numberOfLines={2}>{match.name_a} and {match.name_b}</Text>
         <Badge label={STATUS_LABEL[match.status]} tone={match.status === 'confirmed' ? 'danger' : match.status === 'dismissed' ? 'neutral' : 'accent'} icon={match.status === 'confirmed' ? ShieldCheck : match.status === 'dismissed' ? X : Flag} />
       </View>
       {match.note ? (
-        <View style={{ borderLeftWidth: 3, borderLeftColor: colors.border, paddingLeft: space.md }}>
-          <Text variant="caption" weight="semibold" color="muted">Your note</Text>
+        <View style={{ borderLeftWidth: HAIRLINE, borderLeftColor: colors.border, paddingLeft: space.md }}>
+          <Text variant="caption" weight="medium" color="muted">Your note</Text>
           <Text variant="meta">{match.note}</Text>
         </View>
       ) : null}

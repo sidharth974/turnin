@@ -1,11 +1,11 @@
-import { Bell, CalendarRange, Check, CircleHelp, Flame, GraduationCap, LogOut, Moon, Palette, Pencil, Play, Scale, Shield, Sun, SunMoon, Trash2 } from 'lucide-react-native';
+import { Bell, CalendarRange, CircleHelp, Flame, GraduationCap, LogOut, Moon, Palette, Pencil, Play, Scale, Shield, Sun, SunMoon, Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Avatar } from '@/components/ui/avatar';
 import { confirm } from '@/components/ui/dialog';
 import { ScreenScaffold, Row, Section } from '@/components/ui/layout';
-import { Button } from '@/components/ui/primitives';
+import { Button , HAIRLINE } from '@/components/ui/primitives';
 import { Sheet, SheetAction } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { EditProfileSheet } from '@/features/profile/EditProfileSheet';
@@ -66,9 +66,9 @@ export function ProfileScreen() {
   return (
     <ScreenScaffold title="Profile" tabRoot width="narrow">
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
-        <Avatar name={me.full_name} code={me.avatar_code} size={72} />
+        <Avatar name={me.full_name} code={me.avatar_code} size={56} />
         <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
-          <Text size={20} lineHeight={26} weight="bold" numberOfLines={2} accessibilityRole="header">
+          <Text size={20} lineHeight={26} weight="regular" numberOfLines={2} accessibilityRole="header">
             {me.full_name}
           </Text>
           <Text variant="meta" color="muted" numberOfLines={2}>
@@ -85,20 +85,20 @@ export function ProfileScreen() {
 
       {me.role === 'student' ? (
         <Section title="Your streak">
-          <Row icon={Flame} color="orange" title={`${me.streak_current}-day on-time streak`} secondary={`Best: ${me.streak_best} days. Submit before the deadline to keep it going.`} />
+          <Row icon={Flame} title={`${me.streak_current}-day on-time streak`} secondary={`Best: ${me.streak_best} days. Submit before the deadline to keep it going.`} />
         </Section>
       ) : null}
 
       <Section title="Help and updates">
-        <Row icon={Bell} color="blue" title="Notifications" secondary="Reminders, grades and replies" onPress={() => router.push('/notifications')} />
-        <Row icon={CircleHelp} color="amber" title="Doubts" secondary={me.role === 'student' ? 'Ask your professor, see your questions' : 'Your inbox of student questions'} onPress={() => router.push('/doubts')} />
-        <Row icon={Scale} color="purple" title="Regrade requests" secondary={me.role === 'student' ? 'Ask for a review of a grade' : 'Review and decide on requests'} onPress={() => router.push('/regrades')} />
-        {me.role === 'student' ? <Row icon={CalendarRange} color="teal" title="Weekly recap" secondary="How your week went" onPress={() => router.push('/weekly-recap')} /> : null}
+        <Row icon={Bell} title="Notifications" secondary="Reminders, grades and replies" onPress={() => router.push('/notifications')} />
+        <Row icon={CircleHelp} title="Doubts" secondary={me.role === 'student' ? 'Ask your professor, see your questions' : 'Your inbox of student questions'} onPress={() => router.push('/doubts')} />
+        <Row icon={Scale} title="Regrade requests" secondary={me.role === 'student' ? 'Ask for a review of a grade' : 'Review and decide on requests'} onPress={() => router.push('/regrades')} />
+        {me.role === 'student' ? <Row icon={CalendarRange} title="Weekly recap" secondary="How your week went" onPress={() => router.push('/weekly-recap')} /> : null}
       </Section>
 
       <Section title="Appearance">
-        <Row icon={SunMoon} color="green" title="Theme" value={MODES.find((m) => m.value === pref)?.label} onPress={() => setSheet('mode')} />
-        <Row icon={Palette} color="pink" title="Accent colour" value={accentThemes[accent].label} onPress={() => setSheet('accent')} />
+        <Row icon={SunMoon} title="Theme" value={MODES.find((m) => m.value === pref)?.label} onPress={() => setSheet('mode')} />
+        <Row icon={Palette} title="Accent colour" value={accentThemes[accent].label} onPress={() => setSheet('accent')} />
       </Section>
 
       <Section title="Account">
@@ -109,7 +109,7 @@ export function ProfileScreen() {
       </Section>
 
       <Section title="About">
-        <Row icon={GraduationCap} color="blue" title="Turnin" secondary="Assignments, deadlines and grades in one place." value={`v${APP_VERSION}`} />
+        <Row icon={GraduationCap} title="Turnin" secondary="Assignments, deadlines and grades in one place." value={`v${APP_VERSION}`} />
       </Section>
 
       <Sheet visible={sheet === 'mode'} onClose={() => setSheet(null)} title="Theme">
@@ -119,22 +119,20 @@ export function ProfileScreen() {
       </Sheet>
 
       <Sheet visible={sheet === 'accent'} onClose={() => setSheet(null)} title="Accent colour">
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14, padding: 12, justifyContent: 'center' }}>
-          {ACCENT_IDS.map((id) => {
-            const swatch = buildPalette(mode, id).accent;
-            const on = id === accent;
-            return (
-              <Pressable key={id} accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={accentThemes[id].label} onPress={() => chooseAccent(id)} style={{ alignItems: 'center', gap: 6, width: 84, minHeight: 44 }}>
-                <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: swatch, alignItems: 'center', justifyContent: 'center', borderWidth: on ? 3 : 0, borderColor: colors.text }}>
-                  {on ? <Check size={22} color={buildPalette(mode, id).onAccent} strokeWidth={2.6} /> : null}
-                </View>
-                <Text size={13} weight={on ? 'semibold' : 'regular'}>
-                  {accentThemes[id].label}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
+        {ACCENT_IDS.map((id) => {
+          const swatch = buildPalette(mode, id).accent;
+          return (
+            <SheetAction
+              key={id}
+              label={accentThemes[id].label}
+              subtitle={id === 'black' ? 'Black in light mode, white in dark (default)' : 'ElevenLabs blue for buttons and selection'}
+              selected={id === accent}
+              icon={undefined}
+              onPress={() => chooseAccent(id)}
+              leading={<View style={{ width: 16, height: 16, borderRadius: 8, backgroundColor: swatch, borderWidth: HAIRLINE, borderColor: colors.border }} />}
+            />
+          );
+        })}
       </Sheet>
 
       <EditProfileSheet visible={sheet === 'edit'} onClose={() => setSheet(null)} me={me} />

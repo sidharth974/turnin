@@ -7,6 +7,7 @@ import { dismissUpdate, installUpdate, openDownloadPage, startUpdate, useUpdateS
 import { formatBytes } from '@/lib/format';
 import { useTheme } from '@/theme/theme-provider';
 import { withAlpha } from '@/theme/tokens';
+import { HAIRLINE } from '@/components/ui/primitives';
 
 /** In-app update prompt (Android): Update → progress → Android's installer opens (one confirm tap). */
 export function UpdateBanner() {
@@ -43,10 +44,10 @@ export function UpdateBanner() {
     <View pointerEvents="box-none" style={{ position: 'absolute', left: 12, right: 12, top: insets.top + 8, zIndex: 900, elevation: 900, alignItems: 'center' }}>
       <View
         accessibilityLiveRegion="polite"
-        style={{ width: '100%', maxWidth: 520, backgroundColor: colors.bg, borderRadius: 16, borderWidth: 1, borderColor: colors.border, padding: 14, gap: 10, shadowColor: '#000', shadowOpacity: 0.16, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 12 }}>
+        style={{ width: '100%', maxWidth: 520, backgroundColor: colors.bg, borderRadius: 16, borderWidth: HAIRLINE, borderColor: colors.border, padding: 14, gap: 10, shadowColor: '#000', shadowOpacity: 0.16, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 12 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: withAlpha(isError ? colors.danger : colors.accent, 0.14), alignItems: 'center', justifyContent: 'center' }}>
-            <Icon size={19} strokeWidth={1.9} color={isError ? colors.danger : colors.accentInk} />
+            <Icon size={16} strokeWidth={1.5} color={isError ? colors.danger : colors.accentInk} />
           </View>
           <View style={{ flex: 1 }}>
             <Text size={15} weight="semibold">

@@ -1,8 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Check, CircleAlert, Info } from 'lucide-react-native';
 import { AccessibilityInfo, Animated, Platform, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { USE_NATIVE_DRIVER } from '@/components/ui/motion';
+import { EASE, USE_NATIVE_DRIVER } from '@/components/ui/motion';
 import { Text } from '@/components/ui/text';
 import { useTheme } from '@/theme/theme-provider';
 import { radius } from '@/theme/tokens';
@@ -30,9 +31,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       if (timer.current) clearTimeout(timer.current);
       setToast({ id: Date.now(), message, tone });
       if (Platform.OS !== 'web') AccessibilityInfo.announceForAccessibility(message);
-      Animated.timing(opacity, { toValue: 1, duration: 160, useNativeDriver: USE_NATIVE_DRIVER }).start();
+      Animated.timing(opacity, { toValue: 1, duration: 200, easing: EASE, useNativeDriver: USE_NATIVE_DRIVER }).start();
       timer.current = setTimeout(() => {
-        Animated.timing(opacity, { toValue: 0, duration: 220, useNativeDriver: USE_NATIVE_DRIVER }).start(() => setToast(null));
+        Animated.timing(opacity, { toValue: 0, duration: 240, easing: EASE, useNativeDriver: USE_NATIVE_DRIVER }).start(() => setToast(null));
       }, tone === 'error' ? 4800 : 3200);
     },
     [opacity],
@@ -41,7 +42,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   const value = useMemo<ToastApi>(() => ({ show, success: (m) => show(m, 'success'), error: (m) => show(m, 'error') }), [show]);
 
-  const edge = toast?.tone === 'error' ? colors.danger : toast?.tone === 'success' ? colors.ok : colors.accentInk;
+  const Icon = toast?.tone === 'error' ? CircleAlert : toast?.tone === 'success' ? Check : Info;
+  const iconColor = colors.bg;
   return (
     <Ctx.Provider value={value}>
       {children}
@@ -50,19 +52,20 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           pointerEvents="none"
           accessibilityLiveRegion="polite"
           accessibilityRole="alert"
-          style={{ position: 'absolute', left: 16, right: 16, top: insets.top + 10, opacity, alignItems: 'center', zIndex: 1000 }}>
+          style={{ position: 'absolute', left: 16, right: 16, top: insets.top + 12, opacity, transform: [{ translateY: opacity.interpolate({ inputRange: [0, 1], outputRange: [-8, 0] }) }], alignItems: 'center', zIndex: 1000 }}>
           <View
             style={{
               maxWidth: 480,
-              width: '100%',
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 10,
               backgroundColor: colors.text,
-              borderRadius: radius.field + 4,
-              paddingVertical: 12,
-              paddingHorizontal: 16,
-              borderLeftWidth: 4,
-              borderLeftColor: edge,
+              borderRadius: radius.pill,
+              paddingVertical: 11,
+              paddingHorizontal: 18,
             }}>
-            <Text size={14} lineHeight={20} style={{ color: colors.bg }}>
+            <Icon size={16} color={iconColor} strokeWidth={1.5} />
+            <Text size={14} lineHeight={20} weight="medium" style={{ color: colors.bg, flexShrink: 1 }}>
               {toast.message}
             </Text>
           </View>

@@ -1,5 +1,6 @@
 import { Platform, ScrollView, View } from 'react-native';
 
+import { HAIRLINE } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { useTheme } from '@/theme/theme-provider';
 import { radius } from '@/theme/tokens';
@@ -14,8 +15,8 @@ export function CodeBlock({ code, title, maxHeight, numbers = true }: { code: st
   return (
     <View style={{ borderRadius: radius.field, backgroundColor: colors.surface2, overflow: 'hidden' }}>
       {title ? (
-        <View style={{ paddingHorizontal: 12, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: colors.border }}>
-          <Text size={12.5} weight="semibold" color="text2" style={{ fontFamily: MONO }}>
+        <View style={{ paddingHorizontal: 12, paddingVertical: 8, borderBottomWidth: HAIRLINE, borderBottomColor: colors.border }}>
+          <Text size={12.5} weight="medium" color="text2" style={{ fontFamily: MONO }}>
             {title}
           </Text>
         </View>

@@ -42,7 +42,7 @@ export function AvatarPickerSheet({ visible, onClose, current, name, onPick }: {
                   onPick(code);
                   onClose();
                 }}
-                style={{ padding: 3, borderRadius: 999, borderWidth: 3, borderColor: on ? colors.accentInk : 'transparent' }}>
+                style={{ padding: 3, borderRadius: 999, borderWidth: 1.5, borderColor: on ? colors.text : 'transparent' }}>
                 <Avatar code={code} name={name} size={64} />
               </Pressable>
             );

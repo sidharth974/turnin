@@ -24,26 +24,21 @@ const ICONS: Record<NotifCategory, LucideIcon> = { deadlines: CalendarClock, gra
 
 function NotificationRowItem({ n, onPress }: { n: NotificationRow; onPress: () => void }) {
   const { colors } = useTheme();
-  const Icon = ICONS[categoryFor(n.kind, n.ref?.type)];
   const unread = !n.read_at;
   return (
     <Row
       title={n.title}
       secondary={n.body || undefined}
+      icon={ICONS[categoryFor(n.kind, n.ref?.type)]}
       onPress={onPress}
-      selected={false}
+      chevron={false}
       accessibilityLabel={`${unread ? 'Unread. ' : ''}${n.title}${n.body ? `. ${n.body}` : ''}. ${relativeTime(n.created_at)}`}
-      leading={
-        <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: colors.surface2, alignItems: 'center', justifyContent: 'center' }}>
-          <Icon size={19} color={colors.text2} strokeWidth={1.8} />
-        </View>
-      }
       trailing={
-        <View style={{ alignItems: 'flex-end', gap: 6, minWidth: 44 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Text variant="caption" color="muted">
             {relativeTime(n.created_at)}
           </Text>
-          {unread ? <View accessibilityLabel="Unread" style={{ width: 10, height: 10, borderRadius: radius.pill, backgroundColor: colors.accent }} /> : <View style={{ height: 10 }} />}
+          <View accessibilityLabel={unread ? 'Unread' : undefined} style={{ width: 6, height: 6, borderRadius: radius.pill, backgroundColor: unread ? colors.text : 'transparent' }} />
         </View>
       }
     />
@@ -95,7 +90,7 @@ export function NotificationsScreen() {
   else if (groups.length === 0) body = <EmptyState compact icon={CheckCheck} title="Nothing unread" message="Every notification has been read." />;
   else {
     body = (
-      <View style={{ gap: 24 }}>
+      <View style={{ gap: 32 }}>
         {groups.map((g, gi) => (
           <FadeRise key={g.key} index={gi}>
             <Section title={g.label}>

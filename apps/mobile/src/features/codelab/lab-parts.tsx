@@ -19,7 +19,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Platform, Pressable, ScrollView, View } from 'react-native';
 
 import { APressable } from '@/components/ui/motion';
-import { Badge, Button, Divider } from '@/components/ui/primitives';
+import { Badge, Button, Divider , HAIRLINE } from '@/components/ui/primitives';
 import { Sheet } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { TextField } from '@/components/ui/forms';
@@ -40,7 +40,7 @@ function Block({ label, text, tone }: { label: string; text: string; tone?: 'dan
   if (!text) return null;
   return (
     <View style={{ gap: 4 }}>
-      <Text variant="caption" weight="semibold" color={tone === 'danger' ? 'danger' : 'muted'}>
+      <Text variant="caption" weight="medium" color={tone === 'danger' ? 'danger' : 'muted'}>
         {label}
       </Text>
       <View style={{ backgroundColor: colors.surface2, borderRadius: radius.thumb, padding: space.md }}>
@@ -63,7 +63,7 @@ export function ConsolePanel({ run, running, label }: { run: RunResponse | null;
   if (!run) {
     return (
       <View style={{ padding: space.lg, gap: 4 }}>
-        <Text weight="semibold">Console</Text>
+        <Text weight="medium">Console</Text>
         <Text variant="meta" color="muted">
           Press Run to execute your program. Output, errors and compile messages appear here.
         </Text>
@@ -102,7 +102,7 @@ function DiffView({ lines }: { lines: DiffLine[] }) {
           style={{
             flexDirection: 'row',
             paddingHorizontal: space.md,
-            backgroundColor: l.kind === 'missing' ? withAlpha(colors.ok, 0.14) : l.kind === 'extra' ? withAlpha(colors.danger, 0.14) : 'transparent',
+            backgroundColor: l.kind === 'missing' ? withAlpha(colors.ok, 0.1) : l.kind === 'extra' ? withAlpha(colors.danger, 0.1) : 'transparent',
           }}>
           <Text style={{ fontFamily: MONO, fontSize: 12, width: 16 }} color={l.kind === 'extra' ? 'danger' : l.kind === 'missing' ? 'ok' : 'muted'}>
             {l.kind === 'extra' ? '+' : l.kind === 'missing' ? '-' : ' '}
@@ -137,7 +137,7 @@ function TestRow({ r, index }: { r: TestResultView; index: number }) {
         disabled={!detail}
         onPress={() => setOpen((o) => !o)}
         style={{ minHeight: TOUCH, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.lg, paddingVertical: space.sm }}>
-        <Icon size={20} strokeWidth={2} color={tone === 'pass' ? colors.ok : tone === 'fail' ? colors.danger : colors.muted} />
+        <Icon size={14} strokeWidth={1.5} color={tone === 'pass' ? colors.ok : tone === 'fail' ? colors.danger : colors.muted} />
         <View style={{ flex: 1 }}>
           <Text weight="medium">{label}</Text>
           <Text variant="caption" color="muted">
@@ -146,7 +146,7 @@ function TestRow({ r, index }: { r: TestResultView; index: number }) {
           </Text>
         </View>
         {typeof r.points === 'number' && r.points > 0 ? (
-          <Text variant="meta" weight="bold" color={tone === 'pass' ? 'ok' : 'muted'}>
+          <Text variant="meta" weight="medium" color={tone === 'pass' ? 'ok' : 'muted'}>
             {r.earned ?? 0}/{r.points}
           </Text>
         ) : null}
@@ -166,7 +166,7 @@ export function TestsPanel({ results, compileOutput, status, title }: { results:
   if (!results) {
     return (
       <View style={{ padding: space.lg, gap: 4 }}>
-        <Text weight="semibold">Tests</Text>
+        <Text weight="medium">Tests</Text>
         <Text variant="meta" color="muted">
           Press Run tests to check your code against the visible tests. Hidden tests run only when you submit.
         </Text>
@@ -205,7 +205,7 @@ export function HistoryList({ runs, loading, onOpen }: { runs: CodeRunsRow[] | u
   if (!runs || runs.length === 0) {
     return (
       <View style={{ padding: space.lg, gap: 4 }}>
-        <Text weight="semibold">No runs yet</Text>
+        <Text weight="medium">No runs yet</Text>
         <Text variant="meta" color="muted">Test and submission runs you make are listed here.</Text>
       </View>
     );
@@ -228,7 +228,7 @@ export function HistoryList({ runs, loading, onOpen }: { runs: CodeRunsRow[] | u
                 <Text weight="medium">{KIND_LABEL[r.kind] ?? r.kind} · {r.language}</Text>
                 <Text variant="caption" color="muted">{relativeTime(r.created_at)}</Text>
               </View>
-              {r.total ? <Text variant="meta" weight="bold">{r.passed ?? 0}/{r.total}</Text> : null}
+              {r.total ? <Text variant="meta" weight="medium">{r.passed ?? 0}/{r.total}</Text> : null}
               <Badge label={RUN_STATUS_LABEL[r.status]} tone={tone === 'ok' ? 'ok' : tone === 'warn' ? 'warn' : 'danger'} />
             </Pressable>
           </View>
@@ -296,11 +296,11 @@ export function FileTree({
           alignItems: 'center',
           gap: 6,
           paddingHorizontal: space.md,
-          borderRadius: radius.thumb,
+          borderRadius: radius.pill,
           backgroundColor: sel ? colors.accentSoft : 'transparent',
         }}>
-        <FileCode size={15} color={sel ? colors.accentInk : colors.muted} />
-        <Text variant="meta" weight={sel ? 'semibold' : 'regular'} color={sel ? 'accentInk' : 'text2'} numberOfLines={1}>
+        <FileCode size={14} color={sel ? colors.text : colors.muted} strokeWidth={1.5} />
+        <Text variant="meta" weight={sel ? 'medium' : 'regular'} color={sel ? 'text' : 'muted'} numberOfLines={1}>
           {r.path}
         </Text>
       </APressable>
@@ -316,16 +316,16 @@ export function FileTree({
 
   if (column) {
     return (
-      <View style={{ width: 200, borderRightWidth: 1, borderRightColor: colors.border, backgroundColor: colors.surface }}>
+      <View style={{ width: 200, borderRightWidth: HAIRLINE, borderRightColor: colors.divider }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: space.md, paddingVertical: 4 }}>
-          <Text variant="caption" weight="semibold" color="muted">FILES</Text>
+          <Text variant="caption" weight="medium" color="muted">Files</Text>
           {actions}
         </View>
         <ScrollView accessibilityRole="tablist">
           {rows.map((r) =>
             r.folder ? (
               <View key={r.path} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingLeft: space.md + r.depth * 12, minHeight: 32 }}>
-                <Folder size={15} color={colors.muted} />
+                <Folder size={14} color={colors.muted} strokeWidth={1.5} />
                 <Text variant="meta" color="muted">{r.name}</Text>
               </View>
             ) : (
@@ -337,7 +337,7 @@ export function FileTree({
     );
   }
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface, borderBottomWidth: 1, borderBottomColor: colors.border }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', borderBottomWidth: HAIRLINE, borderBottomColor: colors.divider }}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityRole="tablist" contentContainerStyle={{ gap: 4, padding: 4, alignItems: 'center' }} style={{ flex: 1 }}>
         {rows.filter((r) => !r.folder).map(tab)}
       </ScrollView>
@@ -356,7 +356,7 @@ function IconAction({ icon: Icon, label, onPress, disabled }: { icon: typeof Pen
       accessibilityLabel={label}
       accessibilityState={{ disabled }}
       style={{ width: TOUCH - 6, height: TOUCH - 6, alignItems: 'center', justifyContent: 'center', opacity: disabled ? 0.4 : 1 }}>
-      <Icon size={18} color={colors.text2} strokeWidth={1.9} />
+      <Icon size={14} color={colors.text2} strokeWidth={1.5} />
     </APressable>
   );
 }
@@ -453,7 +453,7 @@ export function EditorToolbar({ onCommand, disabled }: { onCommand: (cmd: Parame
         paddingHorizontal: 8,
         alignItems: 'center',
         justifyContent: 'center',
-        borderRadius: radius.thumb,
+        borderRadius: radius.pill,
         backgroundColor: colors.surface2,
         opacity: disabled ? 0.45 : 1,
       }}>
@@ -461,19 +461,19 @@ export function EditorToolbar({ onCommand, disabled }: { onCommand: (cmd: Parame
     </APressable>
   );
   return (
-    <View style={{ backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.border }}>
+    <View style={{ borderTopWidth: HAIRLINE, borderTopColor: colors.divider }}>
       <ScrollView horizontal keyboardShouldPersistTaps="always" showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, padding: 6, alignItems: 'center' }}>
-        {btn('tab', 'Indent', () => onCommand('indent'), <IndentIncrease size={18} color={colors.text} />, true)}
-        {btn('undo', 'Undo', () => onCommand('undo'), <Undo2 size={18} color={colors.text} />, true)}
-        {btn('redo', 'Redo', () => onCommand('redo'), <Redo2 size={18} color={colors.text} />, true)}
-        {btn('find', 'Find in file', () => onCommand('find'), <Search size={18} color={colors.text} />, true)}
-        <View style={{ width: 1, height: 22, backgroundColor: colors.border }} />
+        {btn('tab', 'Indent', () => onCommand('indent'), <IndentIncrease size={14} color={colors.text} strokeWidth={1.5} />, true)}
+        {btn('undo', 'Undo', () => onCommand('undo'), <Undo2 size={14} color={colors.text} strokeWidth={1.5} />, true)}
+        {btn('redo', 'Redo', () => onCommand('redo'), <Redo2 size={14} color={colors.text} strokeWidth={1.5} />, true)}
+        {btn('find', 'Find in file', () => onCommand('find'), <Search size={14} color={colors.text} strokeWidth={1.5} />, true)}
+        <View style={{ width: HAIRLINE, height: 22, backgroundColor: colors.border }} />
         {KEYS.map((k) =>
           btn(
             k.text,
             k.a11y,
             () => onCommand('insert', k.text),
-            <Text style={{ fontFamily: MONO, fontSize: 17 }} weight="semibold">
+            <Text style={{ fontFamily: MONO, fontSize: 15 }} weight="medium">
               {k.label}
             </Text>,
           ),

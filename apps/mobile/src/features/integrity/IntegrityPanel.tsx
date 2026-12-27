@@ -10,7 +10,7 @@ import { View } from 'react-native';
 import { ErrorState, Skeleton } from '@/components/ui/feedback';
 import { TextArea } from '@/components/ui/forms';
 import { Section, Row } from '@/components/ui/layout';
-import { Badge, Button, Note } from '@/components/ui/primitives';
+import { Button, Note } from '@/components/ui/primitives';
 import { Sheet } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { errorMessage } from '@/lib/errors';
@@ -65,10 +65,9 @@ export function IntegrityPanel({ submissionId }: { submissionId: string }) {
     <View style={{ gap: space.lg }}>
       <Section title="Integrity" footer={SIGNALS_DISCLAIMER}>
         <Row
-          leading={<Icon size={28} color={tone === 'danger' ? colors.danger : tone === 'warn' ? colors.warn : colors.ok} strokeWidth={1.8} />}
+          leading={<Icon size={16} color={tone === 'danger' ? colors.danger : tone === 'warn' ? colors.warn : colors.ok} strokeWidth={1.5} />}
           title={RISK_LABEL[s.risk]}
           secondary={RISK_HINT[s.risk]}
-          trailing={<Badge label={s.risk === 'high' ? 'High' : s.risk === 'medium' ? 'Medium' : 'Low'} tone={tone} icon={Icon} />}
         />
         {s.reasons.map((r) => <Row key={r} title={reasonText(r, s)} />)}
         <Row title="Typed in the editor" secondary="characters" value={String(s.typed_chars)} />

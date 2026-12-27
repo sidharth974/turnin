@@ -58,10 +58,10 @@ export function CohortHeat({ matches, onPick }: { matches: (MatchLite & { id: st
         {ps.slice(0, 8).map((p) => (
           <View key={p.id} style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 32 }} accessible accessibilityLabel={`${p.name}, highest similarity ${percentLabel(p.max)}`}>
             <Text variant="meta" style={{ width: 120 }} numberOfLines={1}>{p.name}</Text>
-            <View style={{ flex: 1, height: 8, borderRadius: radius.pill, backgroundColor: colors.surface2 }}>
-              <View style={{ width: `${Math.round(p.max * 100)}%`, height: 8, borderRadius: radius.pill, backgroundColor: p.max >= 0.85 ? colors.danger : p.max >= 0.6 ? colors.warn : colors.accentInk }} />
+            <View style={{ flex: 1, height: 4, borderRadius: radius.pill, backgroundColor: colors.surface2 }}>
+              <View style={{ width: `${Math.round(p.max * 100)}%`, height: 4, borderRadius: radius.pill, backgroundColor: p.max >= 0.85 ? colors.danger : p.max >= 0.6 ? colors.warn : colors.text2 }} />
             </View>
-            <Text variant="meta" weight="bold" style={{ width: 44 }} align="right">{percentLabel(p.max)}</Text>
+            <Text variant="meta" weight="medium" style={{ width: 44 }} align="right">{percentLabel(p.max)}</Text>
           </View>
         ))}
       </Section>
@@ -89,8 +89,8 @@ export function CohortHeat({ matches, onPick }: { matches: (MatchLite & { id: st
                           onPress={() => id && onPick(id)}
                           accessibilityRole="button"
                           accessibilityLabel={i === j ? `${p.name}` : v === null ? `${p.name} and ${q.name}: no match` : `${p.name} and ${q.name}: ${percentLabel(v)}`}
-                          style={{ width: 44, height: TOUCH - 8, alignItems: 'center', justifyContent: 'center', margin: 1, borderRadius: 6, backgroundColor: i === j ? colors.surface2 : v === null ? 'transparent' : withAlpha(v >= 0.85 ? colors.danger : colors.warn, 0.15 + 0.6 * v) }}>
-                          <Text variant="caption" weight="semibold">{i === j ? '' : v === null ? '' : Math.round(v * 100)}</Text>
+                          style={{ width: 44, height: TOUCH - 8, alignItems: 'center', justifyContent: 'center', margin: 1, borderRadius: 6, backgroundColor: i === j ? colors.surface2 : v === null ? 'transparent' : withAlpha(v >= 0.85 ? colors.danger : colors.warn, 0.08 + 0.4 * v) }}>
+                          <Text variant="caption" weight="medium">{i === j ? '' : v === null ? '' : Math.round(v * 100)}</Text>
                         </Pressable>
                       );
                     })}

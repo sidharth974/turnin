@@ -58,8 +58,12 @@ function icon(name) {
   }
   return iconCache[name];
 }
-const logoInline = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="l-sheet" d="M12 6h30l14 14v34a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/><path class="l-fold" d="M42 6v10a4 4 0 0 0 4 4h10z"/><path class="l-check" d="M20 36l8 8 16-17"/></svg>';
-const logoSvg = (sheet = '#3F4BD8', fold = '#98A0F5', bg = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${bg}<path d="M12 6h30l14 14v34a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="${sheet}"/><path d="M42 6v10a4 4 0 0 0 4 4h10z" fill="${fold}"/><path d="M20 36l8 8 16-17" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// The mark lives in the app: white check dropped into a tray on a black tile (apps/mobile/assets/images/logo.svg).
+const markSrc = read(join(root, 'apps/mobile/assets/images/logo.svg'));
+const markInner = markSrc.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim();
+const logoInline = `<svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">${markInner}</svg>`;
+// logoSvg(rx): standalone mark; rx 0 gives a full-bleed square for OS icons that apply their own mask
+const logoSvg = (rx = 24) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${markInner.replace(/rx="\d+"/, `rx="${rx}"`)}</svg>`;
 
 // ---------------------------------------------------------------- content helpers
 const LANGS = ['Python', 'JavaScript', 'TypeScript', 'Java', 'C', 'C++', 'C#', 'Go', 'Rust', 'Kotlin', 'Swift', 'Ruby', 'PHP', 'R', 'Haskell', 'Scala', 'Lua', 'Perl', 'Dart', 'Bash', 'SQL', 'Julia'];
@@ -74,6 +78,11 @@ function timelineBars() {
     h += `<i style="--h:${v.toFixed(0)}%;--i:${i}"></i>`;
   }
   return h;
+}
+// Product screenshots from the real app: assets/shots/<name>-light.webp and -dark.webp (-m: 390x844 phone, -c: 1200x900 content crop, otherwise 1440x900)
+function shot(name, alt) {
+  const [w, h] = name.endsWith('-m') ? [390, 844] : name.endsWith('-c') ? [1200, 900] : [1440, 900];
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/${name}-dark.webp"><img src="assets/shots/${name}-light.webp" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></picture>`;
 }
 const macros = {
   'timeline-bars': timelineBars,
@@ -90,6 +99,7 @@ function expand(html, ctx) {
       .replace(/\{\{include:([a-z0-9-]+)\}\}/g, (_, n) => read(join(src, 'partials', `${n}.html`)))
       .replace(/\{\{icon:([a-z0-9-]+)\}\}/g, (_, n) => icon(n))
       .replace(/\{\{logo\}\}/g, logoInline)
+      .replace(/\{\{shot:([a-z0-9-]+)\|([^}]*)\}\}/g, (_, n, alt) => shot(n, alt))
       .replace(/\{\{macro:([a-z0-9-]+)\}\}/g, (_, n) => macros[n]())
       .replace(/\{\{page:([a-zA-Z]+)\}\}/g, (_, k) => ctx[k] ?? '')
       .replace(/\{\{([A-Za-z_]+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));
@@ -102,24 +112,27 @@ function expand(html, ctx) {
 mk(join(out, 'assets/fonts')); mk(join(out, 'assets/og'));
 const fonts = {
   'inter.woff2': '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
-  'source-serif-4.woff2': '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2',
   'jetbrains-mono.woff2': '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2',
 };
 for (const [to, from] of Object.entries(fonts)) copyFileSync(join(nm, from), join(out, 'assets/fonts', to));
 
+// screenshots of the real app (docs/src/assets/shots/*.webp, captured with scripts/ui-preview) are copied as they are
+if (existsSync(join(src, 'assets/shots'))) {
+  mk(join(out, 'assets/shots'));
+  for (const f of readdirSync(join(src, 'assets/shots'))) copyFileSync(join(src, 'assets/shots', f), join(out, 'assets/shots', f));
+}
+
 const png = (svg, width, opts = {}) => new Resvg(svg, { fitTo: { mode: 'width', value: width }, ...opts }).render().asPng();
 writeFileSync(join(out, 'assets/logo.svg'), logoSvg());
 writeFileSync(join(out, 'assets/favicon.svg'), logoSvg());
-const iconBg = (r) => `<rect width="64" height="64" rx="${r}" fill="#F7F3EA"/>`;
-const squareLogo = (pad) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#F7F3EA"/><g transform="translate(${pad} ${pad}) scale(${(64 - 2 * pad) / 64})">${logoSvg().replace(/<svg[^>]*>|<\/svg>/g, '')}</g></svg>`;
+copyFileSync(join(root, 'apps/mobile/assets/images/favicon.png'), join(out, 'assets/favicon-96.png'));
 writeFileSync(join(out, 'assets/favicon-32.png'), png(logoSvg(), 32));
-writeFileSync(join(out, 'assets/apple-touch-icon.png'), png(squareLogo(8), 180));
-writeFileSync(join(out, 'assets/icon-192.png'), png(squareLogo(8), 192));
-writeFileSync(join(out, 'assets/icon-512.png'), png(squareLogo(8), 512));
-void iconBg;
+writeFileSync(join(out, 'assets/apple-touch-icon.png'), png(logoSvg(0), 180));
+writeFileSync(join(out, 'assets/icon-192.png'), png(logoSvg(0), 192));
+writeFileSync(join(out, 'assets/icon-512.png'), png(logoSvg(0), 512));
 
 const fontFiles = [
-  join(nm, '@expo-google-fonts/fraunces/600SemiBold/Fraunces_600SemiBold.ttf'),
+  join(nm, '@expo-google-fonts/inter/300Light/Inter_300Light.ttf'),
   join(nm, '@expo-google-fonts/inter/500Medium/Inter_500Medium.ttf'),
   join(nm, '@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf'),
 ];
@@ -130,19 +143,17 @@ function wrap(text, max) {
   return lines;
 }
 function ogSvg(title, desc) {
-  const tl = wrap(title, 22).slice(0, 3);
-  const dl = wrap(desc, 58).slice(0, 2);
-  const ty = 250;
+  const tl = wrap(title, 24).slice(0, 3);
+  const dl = wrap(desc, 62).slice(0, 2);
+  const ty = 270;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<rect width="1200" height="630" fill="#F7F3EA"/>
-<g stroke="#E1D9C7" stroke-width="2">${Array.from({ length: 12 }, (_, i) => `<line x1="0" x2="1200" y1="${70 + i * 52}" y2="${70 + i * 52}"/>`).join('')}</g>
-<line x1="96" x2="96" y1="0" y2="630" stroke="#E6A4A4" stroke-width="2" opacity=".7"/>
-<g transform="translate(130 56) scale(1.1)">${logoSvg().replace(/<svg[^>]*>|<\/svg>/g, '')}</g>
-<text x="210" y="102" font-family="Fraunces" font-weight="600" font-size="44" fill="#17161C">Turnin</text>
-${tl.map((l, i) => `<text x="130" y="${ty + i * 84}" font-family="Fraunces" font-weight="600" font-size="74" fill="#17161C">${esc(l)}</text>`).join('')}
-${dl.map((l, i) => `<text x="130" y="${ty + tl.length * 84 + 18 + i * 40}" font-family="Inter" font-size="30" fill="#4a4856">${esc(l)}</text>`).join('')}
-<path d="M1010 0h190v190z" fill="#3F4BD8"/><path d="M1010 0l190 190h-120a70 70 0 0 1-70-70z" fill="#98A0F5"/>
-<text x="130" y="590" font-family="Inter" font-weight="500" font-size="24" fill="#3F4BD8">${esc(host)}</text>
+<rect width="1200" height="630" fill="#FDFCFC"/>
+<g transform="translate(88 76) scale(.5)">${markInner}</g>
+<text x="150" y="112" font-family="Inter" font-weight="500" font-size="28" fill="#0A0A0A">Turnin</text>
+${tl.map((l, i) => `<text x="88" y="${ty + i * 78}" font-family="Inter" font-weight="300" font-size="68" letter-spacing="-2.4" fill="#0A0A0A">${esc(l)}</text>`).join('')}
+${dl.map((l, i) => `<text x="88" y="${ty + tl.length * 78 + 14 + i * 38}" font-family="Inter" font-weight="400" font-size="26" fill="#6E6E6E">${esc(l)}</text>`).join('')}
+<line x1="88" x2="1112" y1="548" y2="548" stroke="#E0DFDD" stroke-width="2"/>
+<text x="88" y="590" font-family="Inter" font-weight="400" font-size="22" fill="#6E6E6E">${esc(host)}</text>
 </svg>`;
 }
 function ogPng(title, desc) {
@@ -212,7 +223,7 @@ writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n`);
 writeFileSync(join(out, 'site.webmanifest'), JSON.stringify({
   name: cfg.name, short_name: cfg.name, description: 'Assignments, handed in calmly.', start_url: `${basePath}/`, display: 'browser',
-  background_color: '#F7F3EA', theme_color: '#3F4BD8',
+  background_color: '#FDFCFC', theme_color: '#FDFCFC',
   icons: [{ src: 'assets/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }],
 }, null, 2) + '\n');
 console.log(`done: ${pages.length} pages, base ${baseUrl}`);

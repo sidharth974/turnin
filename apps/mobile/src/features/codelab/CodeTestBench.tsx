@@ -10,7 +10,7 @@ import { ScrollView, View } from 'react-native';
 import { ErrorState } from '@/components/ui/feedback';
 import { Segmented, TextArea } from '@/components/ui/forms';
 import { useBreakpoint } from '@/components/ui/layout';
-import { Button, Chip, Note } from '@/components/ui/primitives';
+import { Button, Chip, Note , HAIRLINE } from '@/components/ui/primitives';
 import { Sheet, SheetAction } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { useLanguages, type Files } from '@/lib/api/codelab';
@@ -81,7 +81,7 @@ export function CodeTestBench({ assignmentId, languages, starterFiles }: CodeTes
           Test bench: nothing here is saved or submitted. Hidden tests are shown to you.
         </Text>
       </View>
-      <View style={{ height, borderRadius: radius.thumb, overflow: 'hidden', borderWidth: 1, borderColor: colors.border }}>
+      <View style={{ height, borderRadius: radius.thumb, overflow: 'hidden', borderWidth: HAIRLINE, borderColor: colors.border }}>
         <CodeEditor
           ref={bridge}
           initialFiles={files}
@@ -107,7 +107,7 @@ export function CodeTestBench({ assignmentId, languages, starterFiles }: CodeTes
         value={pane}
         onChange={setPane}
       />
-      <View style={{ borderRadius: radius.thumb, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, maxHeight: 460 }}>
+      <View style={{ borderRadius: radius.thumb, backgroundColor: colors.surface, borderWidth: HAIRLINE, borderColor: colors.border, maxHeight: 460 }}>
         <ScrollView nestedScrollEnabled>
           {pane === 'tests' ? (
             runner.busy === 'test' ? (

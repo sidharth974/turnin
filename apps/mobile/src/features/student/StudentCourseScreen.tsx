@@ -5,11 +5,12 @@ import { View } from 'react-native';
 
 import { confirm } from '@/components/ui/dialog';
 import { EmptyState, ErrorState, QueryBoundary, Skeleton, SkeletonRows } from '@/components/ui/feedback';
-import { CourseBanner } from '@/components/ui/course';
+import { FadeRise } from '@/components/ui/motion';
 import { Row, ScreenScaffold, Section } from '@/components/ui/layout';
 import { Tabs } from '@/components/ui/tabs';
 import { IconButton } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
+import { CourseMeta } from '@/features/coursework/CourseMeta';
 import { StudentAssignmentRow } from '@/features/coursework/AssignmentRowItem';
 import { CourseDoubtsTab } from '@/features/coursework/CourseDoubtsTab';
 import { PostList } from '@/features/coursework/PostCard';
@@ -65,9 +66,9 @@ export function StudentCourseScreen() {
     void members.refetch();
   };
   return (
-    <ScreenScaffold title={c.code} back onRefresh={refresh} refreshing={posts.isRefetching || assignments.isRefetching} right={<IconButton icon={LogOut} label="Leave course" onPress={doLeave} />}>
-      <View style={{ gap: 8 }}>
-        <CourseBanner title={c.title} term={[c.term, c.owner_name].filter(Boolean).join('  ·  ')} color={c.color ?? c.id} />
+    <ScreenScaffold title={c.title} back width="reading" gap={40} onRefresh={refresh} refreshing={posts.isRefetching || assignments.isRefetching} right={<IconButton icon={LogOut} label="Leave course" onPress={doLeave} />}>
+      <View style={{ gap: 12 }}>
+        <CourseMeta color={c.color ?? c.id} parts={[c.code, c.term, c.owner_name]} />
         <Tabs<Tab>
           tabs={[
             { key: 'stream', label: 'Stream' },
@@ -79,6 +80,7 @@ export function StudentCourseScreen() {
           onChange={setTab}
         />
       </View>
+      <FadeRise key={tab}>
       {tab === 'stream' ? (
         <QueryBoundary q={posts} skeleton={<SkeletonRows />} isEmpty={(d) => d.length === 0} empty={<EmptyState icon={Megaphone} title="Nothing posted yet" message="Announcements, notes and the class schedule from your professor appear here." />}>
           {(rows) => (
@@ -120,6 +122,7 @@ export function StudentCourseScreen() {
           )}
         </QueryBoundary>
       ) : null}
+      </FadeRise>
     </ScreenScaffold>
   );
 }

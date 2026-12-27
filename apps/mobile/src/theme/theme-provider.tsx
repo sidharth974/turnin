@@ -36,13 +36,15 @@ function useWebChrome(colors: Palette, name: ThemeName) {
     }
     el.textContent = `
       :focus { outline: none; }
-      :focus-visible { outline: 2px solid ${colors.accentInk}; outline-offset: 2px; }
+      :focus-visible { outline: 1.5px solid ${colors.link}; outline-offset: 2px; border-radius: 6px; }
       html, body, #root { background: ${colors.bg}; height: 100%; }
-      body { color-scheme: ${name}; -webkit-font-smoothing: antialiased; font-family: Inter_400Regular, Inter, system-ui, sans-serif; }
-      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      body { color-scheme: ${name}; -webkit-font-smoothing: antialiased; font-family: Inter_400Regular, Inter, system-ui, sans-serif; letter-spacing: -0.003em; }
+      a { color: ${colors.link}; }
+      ::-webkit-scrollbar { width: 8px; height: 8px; }
       ::-webkit-scrollbar-thumb { background: ${colors.border}; border-radius: 8px; border: 2px solid ${colors.bg}; }
+      ::-webkit-scrollbar-thumb:hover { background: ${colors.muted}; }
       ::-webkit-scrollbar-track { background: transparent; }
-      ::selection { background: ${colors.accentSoft}; }
+      ::selection { background: ${colors.link}33; }
       textarea, input { outline: none; }
     `;
     document.documentElement.style.backgroundColor = colors.bg;

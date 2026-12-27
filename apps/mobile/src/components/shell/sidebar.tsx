@@ -22,7 +22,7 @@ import { radius } from '@/theme/tokens';
 import type { Href } from 'expo-router';
 import type { LucideIcon } from 'lucide-react-native';
 
-export const SIDEBAR_WIDTH = 264;
+export const SIDEBAR_WIDTH = 240;
 
 function NavLink({ id, label, Icon, dot, active, onPress }: { id?: string; label: string; Icon?: LucideIcon; /** Course id / colour: renders a colour dot instead of an icon. */ dot?: string; active: boolean; onPress: () => void }) {
   const { colors } = useTheme();
@@ -37,9 +37,9 @@ function NavLink({ id, label, Icon, dot, active, onPress }: { id?: string; label
       accessibilityState={{ selected: active }}
       onPress={onPress}
       {...handlers}
-      style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: active ? colors.accentSoft : hovered ? colors.surface2 : 'transparent' }}>
-      {Icon ? <Icon size={20} color={active ? colors.accentInk : colors.text2} strokeWidth={active ? 2.2 : 1.8} /> : <CourseDot color={dot} size={12} style={{ marginHorizontal: 4 }} />}
-      <Text size={14.5} weight={active ? 'semibold' : 'medium'} style={{ flex: 1, color: active ? colors.accentInk : colors.text2 }} numberOfLines={1}>
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 36, paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: active ? colors.surface2 : hovered ? colors.accentSoft : 'transparent' }}>
+      {Icon ? <Icon size={16} color={active ? colors.text : colors.muted} strokeWidth={1.5} /> : <CourseDot color={dot} size={8} style={{ marginHorizontal: 4 }} />}
+      <Text size={14} weight="medium" style={{ flex: 1, color: active ? colors.text : colors.text2 }} numberOfLines={1}>
         {label}
       </Text>
     </Pressable>
@@ -59,21 +59,21 @@ export function Sidebar({ role }: { role: NavRole }) {
   const base = role === 'student' ? '/student' : '/prof';
 
   return (
-    <View style={{ width: SIDEBAR_WIDTH, backgroundColor: colors.bg, borderRightWidth: HAIRLINE, borderRightColor: colors.border, paddingTop: insets.top + 16, paddingBottom: 12 + insets.bottom }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 18, paddingBottom: 16 }}>
-        <Logo size={32} color={colors.accent} />
-        <Text size={20} weight="bold" style={{ flex: 1 }}>
+    <View style={{ width: SIDEBAR_WIDTH, backgroundColor: colors.bg, borderRightWidth: HAIRLINE, borderRightColor: colors.divider, paddingTop: insets.top + 20, paddingBottom: 16 + insets.bottom }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingLeft: 22, paddingRight: 12, paddingBottom: 20 }}>
+        <Logo size={24} color={colors.accent} markColor={colors.onAccent} />
+        <Text size={16} weight="medium" style={{ flex: 1 }}>
           Turnin
         </Text>
         <NotificationBell />
       </View>
-      <ScrollView contentContainerStyle={{ paddingHorizontal: 10, gap: 2 }}>
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 12, gap: 2 }}>
         {NAV[role].map((it) => (
           <NavLink key={it.key} id={`nav-${it.key}`} label={it.label} Icon={it.icon} active={path === `${base}/${it.key}` || path.startsWith(`${base}/${it.key}/`)} onPress={() => router.navigate(it.href)} />
         ))}
         {courses.data && courses.data.length > 0 ? (
-          <View style={{ marginTop: 20, gap: 2, borderTopWidth: HAIRLINE, borderTopColor: colors.border, paddingTop: 14 }}>
-            <Text size={12} weight="semibold" color="muted" style={{ paddingHorizontal: 14, paddingBottom: 4 }}>
+          <View style={{ marginTop: 24, gap: 2 }}>
+            <Text size={12} weight="medium" color="muted" style={{ paddingHorizontal: 12, paddingBottom: 6 }}>
               Courses
             </Text>
             {courses.data.slice(0, 12).map((c) => (
@@ -86,10 +86,10 @@ export function Sidebar({ role }: { role: NavRole }) {
         accessibilityRole="button"
         accessibilityLabel="Account menu"
         onPress={() => setMenu(true)}
-        style={(st) => ({ flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: 10, padding: 10, borderRadius: radius.pill, backgroundColor: isHovered(st) ? colors.surface2 : 'transparent' })}>
-        <Avatar name={me?.full_name} code={me?.avatar_code} size={36} />
+        style={(st) => ({ flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: 12, padding: 8, borderRadius: radius.pill, backgroundColor: isHovered(st) ? colors.accentSoft : 'transparent' })}>
+        <Avatar name={me?.full_name} code={me?.avatar_code} size={28} />
         <View style={{ flex: 1 }}>
-          <Text size={14} weight="semibold" numberOfLines={1}>
+          <Text size={13} weight="medium" numberOfLines={1}>
             {me?.full_name ?? 'Account'}
           </Text>
           <Text variant="caption" color="muted" numberOfLines={1}>

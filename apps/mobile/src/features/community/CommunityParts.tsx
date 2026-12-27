@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { EmptyState } from '@/components/ui/feedback';
 import { TextArea } from '@/components/ui/forms';
 import { Row, Section } from '@/components/ui/layout';
-import { Badge, Button, Card } from '@/components/ui/primitives';
+import { Badge, Button, HAIRLINE } from '@/components/ui/primitives';
 import { Sheet } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { Markdownish } from '@/components/ui/markdownish';
@@ -13,15 +13,16 @@ import type { GroupRow, ModLogRow } from '@/lib/api/community';
 import { dateTimeLabel, plural } from '@/lib/format';
 import { MOD_ACTION_LABEL, modLogSentence, MOD_REASON_MIN, validateReason, type GroupRole } from '@/lib/modlog';
 import { useTheme } from '@/theme/theme-provider';
+import { radius } from '@/theme/tokens';
 
 /** The transparency promise, stated plainly. Shown on the directory, group page and moderation console. */
 export function TransparencyNote({ compact }: { compact?: boolean }) {
   const { colors } = useTheme();
   return (
-    <Card variant="feature" style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }} accessibilityLabel="How the community works">
-      <ShieldCheck size={22} color={colors.accentInk} strokeWidth={1.8} />
+    <View accessibilityLabel="How the community works" style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start', padding: 16, borderRadius: radius.field, borderWidth: HAIRLINE, borderColor: colors.border }}>
+      <ShieldCheck size={16} color={colors.muted} strokeWidth={1.5} />
       <View style={{ flex: 1, gap: 4 }}>
-        <Text size={14} weight="semibold">
+        <Text size={13} weight="medium">
           Real names, written rules, a public moderation log
         </Text>
         <Text variant="meta" color="muted">
@@ -30,7 +31,7 @@ export function TransparencyNote({ compact }: { compact?: boolean }) {
             : 'Everyone here uses their real name. Each group has rules you can read before you join, and every moderator action (removals, warnings, bans) is recorded in a log with the moderator and reason, visible to every member. Community is separate from grading: nothing here affects your marks.'}
         </Text>
       </View>
-    </Card>
+    </View>
   );
 }
 

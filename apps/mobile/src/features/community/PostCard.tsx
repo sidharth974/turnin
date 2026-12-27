@@ -6,7 +6,7 @@ import { AttachmentList } from '@/components/attachment-list';
 import { Avatar } from '@/components/ui/avatar';
 import { TextField } from '@/components/ui/forms';
 import { Markdownish } from '@/components/ui/markdownish';
-import { Card, IconButton } from '@/components/ui/primitives';
+import { HAIRLINE, IconButton } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { ReasonSheet } from '@/features/community/CommunityParts';
 import { useCommentOnPost, useLikePost, usePostComments, useReportContent, type GroupCommentRow, type GroupPostRow, type ModLogRow } from '@/lib/api/community';
@@ -15,13 +15,13 @@ import { relativeTime } from '@/lib/format';
 import { removalFor, tombstoneText } from '@/lib/modlog';
 import { useToast } from '@/providers/toast-provider';
 import { useTheme } from '@/theme/theme-provider';
-import { radius, TOUCH, withAlpha } from '@/theme/tokens';
+import { radius, TOUCH } from '@/theme/tokens';
 
 function Tombstone({ text }: { text: string }) {
   const { colors } = useTheme();
   return (
-    <View accessibilityRole="text" style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start', padding: 12, borderRadius: radius.field, backgroundColor: withAlpha(colors.danger, 0.08) }}>
-      <Trash2 size={16} color={colors.danger} strokeWidth={1.9} />
+    <View accessibilityRole="text" style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start', padding: 12, borderRadius: radius.field, borderWidth: HAIRLINE, borderColor: colors.border }}>
+      <Trash2 size={16} color={colors.muted} strokeWidth={1.5} />
       <Text variant="meta" color="text2" style={{ flex: 1 }}>
         {text}
       </Text>
@@ -35,7 +35,7 @@ function CommentItem({ c, log, mine, onReport }: { c: GroupCommentRow; log: ModL
     <View style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
       <Avatar name={c.author_name} code={c.avatar_code} size={28} />
       <View style={{ flex: 1, gap: 2 }}>
-        <Text size={13} weight="semibold">
+        <Text size={13} weight="medium">
           {mine ? 'You' : c.author_name} <Text variant="caption" color="muted">{relativeTime(c.created_at)}</Text>
         </Text>
         {c.removed ? <Tombstone text={tombstoneText(r?.moderator_name, r?.reason)} /> : <Text variant="body">{c.body}</Text>}
@@ -70,18 +70,18 @@ export function PostCard({ post, groupId, meId, isMember, log }: { post: GroupPo
   };
 
   return (
-    <Card style={{ gap: 10, paddingVertical: 16 }}>
+    <View style={{ gap: 10, paddingVertical: 20 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
         <Avatar name={post.author_name} code={post.avatar_code} size={36} />
         <View style={{ flex: 1 }}>
-          <Text size={14} weight="semibold" numberOfLines={1}>
+          <Text size={14} weight="medium" numberOfLines={1}>
             {mine ? 'You' : post.author_name}
           </Text>
           <Text variant="caption" color="muted">
             {relativeTime(post.created_at)}
           </Text>
         </View>
-        {!post.removed && !mine && isMember ? <IconButton icon={Flag} label={`Report post by ${post.author_name}`} size={18} onPress={() => setReporting({ kind: 'post', ref: post.id })} /> : null}
+        {!post.removed && !mine && isMember ? <IconButton icon={Flag} label={`Report post by ${post.author_name}`} size={16} onPress={() => setReporting({ kind: 'post', ref: post.id })} /> : null}
       </View>
       {post.removed ? (
         <Tombstone text={tombstoneText(removal?.moderator_name, removal?.reason)} />
@@ -100,8 +100,8 @@ export function PostCard({ post, groupId, meId, isMember, log }: { post: GroupPo
               disabled={!isMember}
               onPress={() => like.mutate({ postId: post.id, on: !post.i_liked }, { onError: (e) => toast.error(errorMessage(e)) })}
               style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: TOUCH, paddingHorizontal: 12, marginLeft: -12, borderRadius: radius.pill, backgroundColor: pressed ? colors.surface2 : 'transparent' })}>
-              <Heart size={18} color={post.i_liked ? colors.danger : colors.muted} fill={post.i_liked ? colors.danger : 'none'} strokeWidth={1.9} />
-              <Text size={13} color={post.i_liked ? 'danger' : 'muted'} weight={post.i_liked ? 'semibold' : 'regular'}>
+              <Heart size={16} color={post.i_liked ? colors.text : colors.muted} fill={post.i_liked ? colors.text : 'none'} strokeWidth={1.5} />
+              <Text size={13} color={post.i_liked ? 'text' : 'muted'}>
                 {post.like_count}
               </Text>
             </Pressable>
@@ -111,8 +111,8 @@ export function PostCard({ post, groupId, meId, isMember, log }: { post: GroupPo
               accessibilityState={{ expanded: open }}
               onPress={() => setOpen((o) => !o)}
               style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: TOUCH, paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: pressed ? colors.surface2 : 'transparent' })}>
-              <MessageCircle size={18} color={open ? colors.accentInk : colors.muted} strokeWidth={1.9} />
-              <Text size={13} color={open ? 'accentInk' : 'muted'}>
+              <MessageCircle size={16} color={open ? colors.text : colors.muted} strokeWidth={1.5} />
+              <Text size={13} color={open ? 'text' : 'muted'}>
                 {post.comment_count}
               </Text>
             </Pressable>
@@ -166,6 +166,6 @@ export function PostCard({ post, groupId, meId, isMember, log }: { post: GroupPo
           }
         }}
       />
-    </Card>
+    </View>
   );
 }

@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { confirm } from '@/components/ui/dialog';
 import { EmptyState, QueryBoundary, SkeletonRows } from '@/components/ui/feedback';
 import { Row, Section } from '@/components/ui/layout';
-import { Badge } from '@/components/ui/primitives';
 import { Sheet, SheetAction } from '@/components/ui/sheet';
 import { useMembers, useRemoveMember, useSetMemberRole, type MemberRow } from '@/lib/api/posts';
 import { errorMessage } from '@/lib/errors';
@@ -32,7 +31,7 @@ export function MembersTab({ courseId }: { courseId: string }) {
         {(rows) => (
           <Section>
             {rows.map((m) => (
-              <Row key={m.user_id} avatar={{ name: m.full_name, code: m.avatar_code }} title={m.full_name} secondary={[m.roll_no, m.role === 'professor' ? 'Professor' : m.role === 'ta' ? 'Teaching assistant' : 'Student'].filter(Boolean).join(' · ')} trailing={m.role === 'ta' ? <Badge label="TA" tone="accent" /> : undefined} onPress={m.role === 'professor' ? undefined : () => setSel(m)} />
+              <Row key={m.user_id} avatar={{ name: m.full_name, code: m.avatar_code }} title={m.full_name} secondary={[m.roll_no, m.role === 'professor' ? 'Professor' : m.role === 'ta' ? 'Teaching assistant' : 'Student'].filter(Boolean).join(' · ')} value={m.role === 'ta' ? 'TA' : undefined} onPress={m.role === 'professor' ? undefined : () => setSel(m)} />
             ))}
           </Section>
         )}

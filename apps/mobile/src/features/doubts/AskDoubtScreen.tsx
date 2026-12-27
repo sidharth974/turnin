@@ -83,7 +83,7 @@ export function AskDoubtScreen() {
       footer={<Button label="Post doubt" icon={Send} full loading={ask.isPending} disabled={up.busy} onPress={() => void submit()} />}>
       {myCourses.length > 1 ? (
         <View style={{ gap: 8 }}>
-          <Text size={13} weight="semibold" color="text2">
+          <Text size={13} weight="medium" color="text2">
             Course
           </Text>
           <ChipRow options={myCourses.map((c) => ({ value: c.id, label: c.code }))} value={effectiveCourse ?? ''} onChange={(v) => { setCourseId(v); setAssignmentId(null); }} />
@@ -114,7 +114,7 @@ export function AskDoubtScreen() {
       <FilePickerRow items={up.items} onPick={up.add} onRemove={up.remove} disabled={!effectiveCourse} />
 
       <View style={{ gap: 10 }}>
-        <Text size={13} weight="semibold" color="text2">
+        <Text size={13} weight="medium" color="text2">
           Who can see this
         </Text>
         <Segmented

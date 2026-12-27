@@ -9,10 +9,11 @@ import { confirm } from '@/components/ui/dialog';
 import { EmptyState, ErrorState, Skeleton } from '@/components/ui/feedback';
 import { ListGroup, Row, ScreenScaffold, Section, useBreakpoint } from '@/components/ui/layout';
 import { Markdownish } from '@/components/ui/markdownish';
-import { Button, Card, IconButton } from '@/components/ui/primitives';
-import { StatusPill } from '@/components/ui/status-pill';
+import { Button, IconButton } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
-import { useBump } from '@/components/ui/motion';
+import { FadeRise, useBump } from '@/components/ui/motion';
+import { TwoPane } from '@/features/coursework/TwoPane';
+import { QuietStatus } from '@/features/coursework/QuietStatus';
 import { AskDoubtSheet } from '@/features/coursework/AskDoubtSheet';
 import { AttachmentList } from '@/features/coursework/AttachmentList';
 import { GradeSummary } from '@/features/coursework/GradeSummary';
@@ -158,31 +159,32 @@ export function StudentAssignmentScreen() {
   const metaLine = [`${a.points} points`, a.allow_resubmit ? 'Resubmission allowed' : null].filter(Boolean).join(' · ');
 
   const left = (
-    <View style={{ gap: 24 }}>
+    <View style={{ gap: 32 }}>
       {openCase ? (
         <ListGroup>
           <Row icon={Gavel} danger title="Academic integrity case open" secondary="Read the concern and respond with your side" onPress={() => router.push(`/case/${openCase.id}` as Href)} />
         </ListGroup>
       ) : null}
 
+      <FadeRise>
       <View style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <StatusPill status={sub?.my_status ?? a.my_status ?? 'missing'} label={undefined} />
+          <QuietStatus status={sub?.my_status ?? a.my_status ?? 'missing'} />
           <Text variant="meta" color="muted">
             {metaLine}
           </Text>
         </View>
         {a.due_at ? (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-            <Clock size={16} color={colors.muted} strokeWidth={1.9} />
-            <Text size={15} weight="semibold">
+            <Clock size={16} color={colors.muted} strokeWidth={1.5} />
+            <Text size={15} weight="medium">
               {showCountdown ? '' : 'Due '}
               {dateTimeLabel(a.due_at)}
             </Text>
             {showCountdown ? <CountdownLabel iso={a.due_at} /> : null}
           </View>
         ) : (
-          <Text size={15} weight="semibold">
+          <Text size={15} weight="medium">
             No deadline
           </Text>
         )}
@@ -201,7 +203,7 @@ export function StudentAssignmentScreen() {
         ) : null}
         {sub?.status === 'returned' && sub.returned_note ? (
           <View style={{ gap: 2 }}>
-            <Text size={13} weight="semibold" color="status.returned">
+            <Text size={13} weight="medium" color="status.returned">
               Sent back for rework
             </Text>
             <Text variant="meta" color="text2">
@@ -210,18 +212,22 @@ export function StudentAssignmentScreen() {
           </View>
         ) : null}
       </View>
+      </FadeRise>
 
       {a.instructions?.trim() || (a.attachments && a.attachments.length > 0) ? (
+        <FadeRise index={1}>
         <Section title="Instructions" card={false}>
           <Markdownish text={a.instructions} />
           <AttachmentList items={a.attachments} />
         </Section>
+        </FadeRise>
       ) : null}
     </View>
   );
 
   const right = (
-    <View style={{ gap: 24 }}>
+    <FadeRise index={2}>
+    <View style={{ gap: 32 }}>
       {state === 'not_open' ? (
         <EmptyState compact title="Not open yet" message="This assignment is not published." />
       ) : kind === 'code' ? (
@@ -249,8 +255,8 @@ export function StudentAssignmentScreen() {
 
       {receipt ? (
         <Animated.View style={{ transform: [{ scaleX: bump.scaleX }, { scaleY: bump.scaleY }] }}>
-          <Card variant="feature" accessibilityRole="summary" style={{ gap: 6 }}>
-            <Text size={15} weight="bold">
+          <View accessibilityRole="summary" style={{ gap: 6 }}>
+            <Text variant="rowTitle">
               Submitted. Here is your receipt.
             </Text>
             <Text variant="meta" color="text2">
@@ -261,11 +267,11 @@ export function StudentAssignmentScreen() {
               {receipt.receipt_hash}
             </Text>
             {receipt.auto_score != null ? (
-              <Text size={14} weight="semibold">
+              <Text size={14} weight="medium">
                 Auto score: {formatScore(receipt.auto_score, a.points)}
               </Text>
             ) : null}
-          </Card>
+          </View>
         </Animated.View>
       ) : null}
 
@@ -293,6 +299,7 @@ export function StudentAssignmentScreen() {
         </Section>
       ) : null}
     </View>
+    </FadeRise>
   );
 
   return (
@@ -309,10 +316,7 @@ export function StudentAssignmentScreen() {
       footer={footer}
       right={<IconButton icon={CircleHelp} label="Ask a doubt about this assignment" onPress={() => setAsk(true)} />}>
       {isWide && kind !== 'code' ? (
-        <View style={{ flexDirection: 'row', gap: 40, alignItems: 'flex-start' }}>
-          <View style={{ flex: 1 }}>{left}</View>
-          <View style={{ flex: 1.3, minWidth: 0 }}>{right}</View>
-        </View>
+        <TwoPane ratio={1} gap={32} left={left} right={right} />
       ) : (
         <>
           {left}

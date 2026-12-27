@@ -490,7 +490,7 @@ function Lab({
 
   const header = (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.sm, paddingBottom: space.sm }}>
-      <Chip label={options.find((o) => o.id === language)?.label ?? language} selected onPress={() => canEdit && setSheet('lang')} />
+      <Chip label={options.find((o) => o.id === language)?.label ?? language} onPress={() => canEdit && setSheet('lang')} />
       {isStudent && status ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }} accessibilityLiveRegion="polite">
           <status.icon size={14} color={status.tone === 'danger' ? colors.danger : status.tone === 'warn' ? colors.warn : colors.muted} />
@@ -500,7 +500,7 @@ function Lab({
         </View>
       ) : null}
       <View style={{ flex: 1 }} />
-      {isStudent && cutoff && !submitted ? <CountdownLabel iso={cutoff} /> : null}
+      {isStudent && assignment.due_at && !submitted ? <CountdownLabel iso={assignment.due_at} /> : null}
       <IconButton icon={Settings2} label="Editor settings" onPress={() => setSheet('settings')} />
     </View>
   );
@@ -510,7 +510,7 @@ function Lab({
     if (notOpen) {
       return (
         <Note>
-          <Clock size={14} color={colors.text2} /> Not open yet. You can read the starter code, but running and submitting unlock when your professor publishes this assignment.
+          <Clock size={14} color={colors.text2} strokeWidth={1.5} /> Not open yet. You can read the starter code, but running and submitting unlock when your professor publishes this assignment.
         </Note>
       );
     }
@@ -523,7 +523,7 @@ function Lab({
           : 'Submitted';
       return (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.sm, paddingVertical: space.sm }}>
-          <ShieldCheck size={18} color={colors.accentInk} />
+          <ShieldCheck size={16} color={colors.accentInk} strokeWidth={1.5} />
           <Text variant="meta" color="text2" style={{ flex: 1 }}>
             {lead}
             {r ? ` Version ${r.version}, receipt ${r.receipt_hash.slice(0, 12)}...` : ''}
@@ -536,7 +536,7 @@ function Lab({
     if (closed || pastCutoff) {
       return (
         <Note>
-          <Lock size={14} color={colors.text2} /> {closed ? 'This assignment is closed, so the code is read-only.' : 'The deadline has passed, so this code is read-only. Late submissions are closed.'}
+          <Lock size={14} color={colors.text2} strokeWidth={1.5} /> {closed ? 'This assignment is closed, so the code is read-only.' : 'The deadline has passed, so this code is read-only. Late submissions are closed.'}
           {!submitted && isStudent ? ' You did not submit.' : ''}
         </Note>
       );
@@ -552,7 +552,7 @@ function Lab({
   ) : null;
 
   const editorPane = (
-    <View style={{ flex: 1, flexDirection: 'column', display: showEditor ? 'flex' : 'none', minWidth: 0, borderRadius: radius.thumb, overflow: 'hidden', borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface }}>
+    <View style={{ flex: 1, flexDirection: 'column', display: showEditor ? 'flex' : 'none', minWidth: 0, borderRadius: radius.field, overflow: 'hidden', borderWidth: HAIRLINE, borderColor: colors.border, backgroundColor: colors.bg }}>
       <View style={{ flex: 1, minWidth: 0 }}>
         <FileTree column={false} files={fileNames} active={active} onOpen={openFile} onAdd={() => setSheet('add')} onRename={(n) => (setRenameTarget(n), setSheet('rename'))} onDelete={deleteFile} locked={!canEdit} />
         <View style={{ flex: 1, minHeight: 240 }}>
@@ -633,13 +633,13 @@ function Lab({
   const actions = canRun || canSubmit ? (
     <View
       style={[
-        { flexDirection: 'row', gap: space.sm, flexWrap: 'wrap', alignItems: 'center', paddingVertical: space.sm, backgroundColor: colors.bg },
-        Platform.OS === 'web' ? ({ position: 'sticky', bottom: 0, zIndex: 5, borderTopWidth: HAIRLINE, borderTopColor: colors.border } as object) : null,
+        { flexDirection: 'row', gap: space.sm, flexWrap: 'wrap', alignItems: 'center', paddingVertical: space.xs, backgroundColor: colors.bg },
+        Platform.OS === 'web' ? ({ position: 'sticky', bottom: 0, zIndex: 5, borderTopWidth: HAIRLINE, borderTopColor: colors.divider } as object) : null,
       ]}>
-      {canRun ? <Button label="Run" icon={Play} onPress={run} loading={runner.busy === 'run'} disabled={runner.busy !== null} variant="secondary" /> : null}
-      {canRun ? <Button label={layout === 'tabs' ? 'Tests' : 'Run tests'} icon={FlaskConical} onPress={runTests} loading={runner.busy === 'test'} disabled={runner.busy !== null} variant="secondary" /> : null}
+      {canRun ? <Button label="Run" icon={Play} onPress={run} loading={runner.busy === 'run'} disabled={runner.busy !== null} variant="secondary" compact /> : null}
+      {canRun ? <Button label={layout === 'tabs' ? 'Tests' : 'Run tests'} icon={FlaskConical} onPress={runTests} loading={runner.busy === 'test'} disabled={runner.busy !== null} variant="secondary" compact /> : null}
       <View style={{ flex: 1 }} />
-      {isStudent ? <Button label="Submit" icon={Send} onPress={openSubmit} disabled={!canSubmit || runner.busy !== null} /> : null}
+      {isStudent ? <Button label="Submit" icon={Send} onPress={openSubmit} disabled={!canSubmit || runner.busy !== null} compact /> : null}
     </View>
   ) : null;
 
@@ -713,10 +713,10 @@ function Lab({
       <Sheet visible={sheet === 'settings'} onClose={() => setSheet(null)} title="Editor settings">
         <View style={{ gap: space.lg, paddingBottom: space.md }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md }}>
-            <Type size={18} color={colors.text2} />
+            <Type size={16} color={colors.text2} strokeWidth={1.5} />
             <Text weight="medium" style={{ flex: 1 }}>Font size</Text>
             <IconButton icon={Minus} label="Smaller text" onPress={() => changeFont(-1)} disabled={fontSize <= 11} />
-            <Text weight="bold" style={{ minWidth: 28 }} align="center">{fontSize}</Text>
+            <Text weight="medium" style={{ minWidth: 28 }} align="center">{fontSize}</Text>
             <IconButton icon={Plus} label="Larger text" onPress={() => changeFont(1)} disabled={fontSize >= 24} />
           </View>
           <View style={{ gap: 4 }}>
@@ -798,7 +798,7 @@ function SubmitSheet({
         <ScrollView style={{ maxHeight: 520 }} contentContainerStyle={{ gap: space.md, paddingBottom: space.md }}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, alignItems: 'center' }}>
             <Badge label={RUN_STATUS_LABEL[result.status]} tone={tone === 'ok' ? 'ok' : tone === 'warn' ? 'warn' : 'danger'} icon={Check} />
-            <Text weight="bold">{result.passed}/{result.total} tests passed</Text>
+            <Text weight="medium">{result.passed}/{result.total} tests passed</Text>
           </View>
           {result.hidden_tests > 0 ? (
             <Text variant="meta" color="muted">
@@ -809,7 +809,7 @@ function SubmitSheet({
           ) : null}
           <TestsPanel results={result.results as TestResultView[]} status={result.status} compileOutput={result.compile_output} />
           <View style={{ backgroundColor: colors.surface2, borderRadius: radius.thumb, padding: space.md, gap: 4 }}>
-            <Text variant="caption" weight="semibold" color="muted">RECEIPT</Text>
+            <Text variant="caption" weight="medium" color="muted">Receipt</Text>
             <Text selectable variant="meta" style={{ fontFamily: undefined }}>Version {result.submission.version} · {new Date(result.submission.submitted_at).toLocaleString()}{result.submission.is_late ? ' · late' : ''}</Text>
             <Text selectable size={12} color="text2">{result.submission.receipt_hash}</Text>
             {result.submission.auto_score !== null && result.submission.auto_score !== undefined ? <Text variant="meta">Automatic score: {result.submission.auto_score}</Text> : null}
@@ -823,7 +823,7 @@ function SubmitSheet({
     <Sheet visible={visible} onClose={() => !busy && onClose()} title="Submit your code?">
       <View style={{ gap: space.md, paddingBottom: space.md }}>
         <Text color="text2">
-          We run <Text weight="bold">all</Text> tests on exactly this code, including hidden ones, and then submit it. {assignment.allow_resubmit ? 'You can reopen it for editing before the deadline.' : 'You cannot change it afterwards.'}
+          We run all tests on exactly this code, including hidden ones, and then submit it. {assignment.allow_resubmit ? 'You can reopen it for editing before the deadline.' : 'You cannot change it afterwards.'}
         </Text>
         <View style={{ backgroundColor: colors.surface2, borderRadius: radius.thumb, padding: space.md, gap: 4 }}>
           <Text variant="meta">{language} · {fileCount} {fileCount === 1 ? 'file' : 'files'} · {(bytes / 1024).toFixed(1)} KB</Text>

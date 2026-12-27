@@ -8,7 +8,7 @@ import { SearchField } from '@/components/ui/forms';
 import { Row, Section } from '@/components/ui/layout';
 import { Button, IconButton } from '@/components/ui/primitives';
 import { Sheet, SheetAction } from '@/components/ui/sheet';
-import { StatusPill } from '@/components/ui/status-pill';
+import { QuietStatus } from '@/features/coursework/QuietStatus';
 import { Text } from '@/components/ui/text';
 import { useSubmissions, type SubmissionRow } from '@/lib/api/submissions';
 import { dateTimeLabel, formatScore } from '@/lib/format';
@@ -57,7 +57,7 @@ export function SubmissionsList({ assignmentId, points }: { assignmentId: string
                   avatar={{ name: s.student_name }}
                   title={s.student_name}
                   secondary={`${s.roll_no ?? ''}${s.roll_no ? ' · ' : ''}${s.submitted_at ? dateTimeLabel(s.submitted_at) : ''}${s.version > 1 ? ` · v${s.version}` : ''}${s.similarity_max ? ` · ${Math.round(s.similarity_max * 100)}% similar` : ''}${s.risk !== 'low' ? ` · ${s.risk} risk` : ''}${s.is_late ? ' · late' : ''}`}
-                  trailing={<StatusPill status={s.status === 'graded' && !s.grade_published_at ? 'graded' : s.my_status} compact label={s.status === 'graded' && s.score != null ? `${formatScore(s.score, points)}${s.grade_published_at ? '' : ' draft'}` : undefined} />}
+                  trailing={<QuietStatus status={s.status === 'graded' && !s.grade_published_at ? 'graded' : s.my_status} label={s.status === 'graded' && s.score != null ? `${formatScore(s.score, points)}${s.grade_published_at ? '' : ' draft'}` : undefined} />}
                   onPress={() => router.push({ pathname: '/submission/[id]', params: { id: s.id } })}
                 />
               ))}
@@ -66,18 +66,18 @@ export function SubmissionsList({ assignmentId, points }: { assignmentId: string
         }
       </QueryBoundary>
       <Sheet visible={open} onClose={() => setOpen(false)} title="Filter and sort">
-        <Text size={12} weight="semibold" color="muted" style={{ paddingHorizontal: 14, paddingTop: 6 }}>
+        <Text size={13} weight="medium" color="muted" style={{ paddingHorizontal: 14, paddingTop: 6 }}>
           Status
         </Text>
         {STATUS.map((s) => (
           <SheetAction key={s.v} label={s.l} selected={f.status === s.v} onPress={() => set({ status: s.v })} />
         ))}
-        <Text size={12} weight="semibold" color="muted" style={{ paddingHorizontal: 14, paddingTop: 10 }}>
+        <Text size={13} weight="medium" color="muted" style={{ paddingHorizontal: 14, paddingTop: 10 }}>
           Show only
         </Text>
         <SheetAction label="Late submissions" icon={Clock} selected={f.lateOnly} onPress={() => set({ lateOnly: !f.lateOnly })} />
         <SheetAction label="Flagged (risk, similarity or open case)" icon={ShieldAlert} selected={f.flaggedOnly} onPress={() => set({ flaggedOnly: !f.flaggedOnly })} />
-        <Text size={12} weight="semibold" color="muted" style={{ paddingHorizontal: 14, paddingTop: 10 }}>
+        <Text size={13} weight="medium" color="muted" style={{ paddingHorizontal: 14, paddingTop: 10 }}>
           Sort
         </Text>
         {SORT.map((s) => (

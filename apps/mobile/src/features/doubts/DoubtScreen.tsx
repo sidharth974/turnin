@@ -23,7 +23,7 @@ import { useNow } from '@/lib/use-now';
 import { useProfile } from '@/providers/profile-provider';
 import { useToast } from '@/providers/toast-provider';
 import { useTheme } from '@/theme/theme-provider';
-import { radius, TOUCH, withAlpha } from '@/theme/tokens';
+import { radius, TOUCH } from '@/theme/tokens';
 
 function ReplyCard({ reply, mine, onHelpful, index, onToggleAnswer }: { reply: DoubtReplyRow; mine: boolean; onHelpful: (on: boolean) => void; index: number; onToggleAnswer?: (on: boolean) => void }) {
   const { colors } = useTheme();
@@ -34,11 +34,11 @@ function ReplyCard({ reply, mine, onHelpful, index, onToggleAnswer }: { reply: D
     <FadeRise index={index}>
       <View
         accessibilityLabel={`${reply.is_answer ? 'Answer. ' : ''}Reply by ${reply.author_name}`}
-        style={{ gap: 10, paddingVertical: 14, paddingLeft: reply.is_answer ? 12 : 0, borderLeftWidth: reply.is_answer ? 3 : 0, borderLeftColor: colors.ok }}>
+        style={{ gap: 10, paddingVertical: 14, paddingLeft: reply.is_answer ? 12 : 0, borderLeftWidth: reply.is_answer ? 2 : 0, borderLeftColor: colors.text }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <Avatar name={reply.author_name} size={32} />
           <View style={{ flex: 1 }}>
-            <Text size={14} weight="semibold" numberOfLines={1}>
+            <Text size={14} weight="medium" numberOfLines={1}>
               {mine ? 'You' : reply.author_name}
             </Text>
             <Text variant="caption" color="muted">
@@ -57,8 +57,8 @@ function ReplyCard({ reply, mine, onHelpful, index, onToggleAnswer }: { reply: D
             disabled={mine}
             onPress={() => onHelpful(!reply.i_marked_helpful)}
             style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: TOUCH, paddingHorizontal: 12, marginLeft: -12, borderRadius: radius.pill, backgroundColor: pressed ? colors.surface2 : 'transparent' })}>
-            <ThumbsUp size={17} color={reply.i_marked_helpful ? colors.accentInk : colors.muted} fill={reply.i_marked_helpful ? withAlpha(colors.accentInk, 0.2) : 'none'} strokeWidth={1.9} />
-            <Text size={13} weight={reply.i_marked_helpful ? 'semibold' : 'regular'} color={reply.i_marked_helpful ? 'accentInk' : 'muted'}>
+            <ThumbsUp size={16} color={reply.i_marked_helpful ? colors.text : colors.muted} fill={reply.i_marked_helpful ? colors.text : 'none'} strokeWidth={1.5} />
+            <Text size={13} color={reply.i_marked_helpful ? 'text' : 'muted'}>
               {reply.helpful_count > 0 ? `${reply.helpful_count} helpful` : mine ? 'No helpful marks yet' : 'Helpful'}
             </Text>
           </Pressable>
@@ -161,7 +161,7 @@ export function DoubtScreen() {
           {d.title}
         </Text>
         {d.question_ref ? (
-          <Text size={13} weight="semibold" color="accentInk">
+          <Text size={13} weight="medium" color="accentInk">
             About: {d.question_ref}
           </Text>
         ) : null}

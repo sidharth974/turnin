@@ -4,18 +4,18 @@ import { useTheme } from '@/theme/theme-provider';
 import { fonts, typeScale, type Palette, type StatusKey } from '@/theme/tokens';
 
 export type TextColor = 'text' | 'text2' | 'muted' | 'accentInk' | 'accent' | 'onAccent' | 'danger' | 'ok' | 'warn' | 'onDanger' | `status.${StatusKey}`;
-type Weight = 'regular' | 'medium' | 'semibold' | 'bold';
+type Weight = 'light' | 'regular' | 'medium' | 'semibold' | 'bold';
 export type TextVariant = keyof typeof typeScale;
 
-const VARIANTS: Record<TextVariant, { size: number; lineHeight: number; weight: Weight }> = {
+const VARIANTS: Record<TextVariant, { size: number; lineHeight: number; weight: Weight; tracking?: number }> = {
   caption: { size: 12, lineHeight: 16, weight: 'regular' },
   meta: { size: 13, lineHeight: 18, weight: 'regular' },
   body: { size: 15, lineHeight: 22, weight: 'regular' },
-  rowTitle: { size: 17, lineHeight: 23, weight: 'semibold' },
-  section: { size: 17, lineHeight: 24, weight: 'bold' },
-  sheetTitle: { size: 20, lineHeight: 26, weight: 'bold' },
-  screenTitle: { size: 28, lineHeight: 34, weight: 'bold' },
-  hero: { size: 40, lineHeight: 46, weight: 'bold' },
+  rowTitle: { size: 15, lineHeight: 22, weight: 'medium' },
+  section: { size: 18, lineHeight: 26, weight: 'medium', tracking: -0.2 },
+  sheetTitle: { size: 20, lineHeight: 26, weight: 'regular', tracking: -0.3 },
+  screenTitle: { size: 32, lineHeight: 38, weight: 'light', tracking: -0.64 },
+  hero: { size: 48, lineHeight: 54, weight: 'light', tracking: -0.96 },
 };
 
 export type AppTextProps = TextProps & {
@@ -42,17 +42,20 @@ export function Text({ variant, size, weight, color = 'text', lineHeight, serif:
   const w = weight ?? v?.weight ?? 'regular';
   const family = fonts[w];
   const s = size ?? v?.size ?? 15;
+  // Display sizes get tight tracking (-0.02em) like the ElevenLabs headings.
+  const tracking = v?.tracking ?? (s >= 24 && (w === 'light' || w === 'regular') ? Math.round(s * -0.02 * 100) / 100 : undefined);
   const base: TextStyle = {
     fontFamily: family,
     fontSize: s,
     color: resolveColor(colors, color),
     lineHeight: lineHeight ?? v?.lineHeight ?? Math.round(s * 1.4),
+    ...(tracking !== undefined ? { letterSpacing: tracking } : null),
     ...(align ? { textAlign: align } : null),
   };
   return <RNText {...rest} style={[base, style]} />;
 }
 
-/** Tiny muted label (12/600), e.g. inside forms. No uppercase letter-spacing (design v2). */
+/** Small muted label (13/500), e.g. inside forms. No uppercase, no letter-spacing (design v3). */
 export function Tag({ style, color = 'muted', ...rest }: AppTextProps) {
-  return <Text size={12} weight="semibold" color={color} accessibilityRole="header" style={style} {...rest} />;
+  return <Text size={13} weight="medium" color={color} accessibilityRole="header" style={style} {...rest} />;
 }

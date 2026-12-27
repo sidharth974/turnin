@@ -2,10 +2,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, type ComponentRef, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { Modal, Pressable, useWindowDimensions, View } from 'react-native';
 
-import { Button } from '@/components/ui/primitives';
+import { Button , HAIRLINE } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { useTheme } from '@/theme/theme-provider';
-import { radius, withAlpha } from '@/theme/tokens';
+import { radius } from '@/theme/tokens';
 
 export const TOUR_KEY = 'turnin.tour_seen';
 
@@ -92,7 +92,7 @@ export function TourProvider({ children }: { children: ReactNode }) {
           <Pressable accessibilityLabel="Skip tour" onPress={finish} style={{ flex: 1, backgroundColor: colors.scrim }}>
             <View
               pointerEvents="none"
-              style={{ position: 'absolute', left: rect.x - 6, top: rect.y - 6, width: rect.width + 12, height: rect.height + 12, borderRadius: radius.field + 4, borderWidth: 2, borderColor: colors.accent, backgroundColor: withAlpha(colors.accent, 0.16) }}
+              style={{ position: 'absolute', left: rect.x - 6, top: rect.y - 6, width: rect.width + 12, height: rect.height + 12, borderRadius: radius.field, borderWidth: 1.5, borderColor: colors.text }}
             />
             <Pressable
               accessible
@@ -105,19 +105,21 @@ export function TourProvider({ children }: { children: ReactNode }) {
                 ...(below ? { top: rect.y + rect.height + 16 } : { bottom: H - rect.y + 16 }),
                 backgroundColor: colors.surface,
                 borderRadius: radius.card,
-                padding: 18,
-                gap: 6,
+                borderWidth: HAIRLINE,
+                borderColor: colors.border,
+                padding: 20,
+                gap: 8,
               }}>
-              <Text size={12} weight="semibold" color="accentInk">
+              <Text size={12} weight="medium" color="muted">
                 {`${(step ?? 0) + 1} of ${TOUR_STEPS.length}`}
               </Text>
-              <Text variant="rowTitle" accessibilityRole="header">
+              <Text size={18} lineHeight={24} weight="regular" accessibilityRole="header">
                 {s.title}
               </Text>
               <Text variant="meta" color="muted">
                 {s.body}
               </Text>
-              <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 8, marginTop: 10 }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 8, marginTop: 12 }}>
                 <Button label="Skip" variant="ghost" compact onPress={finish} />
                 <Button
                   label={(step ?? 0) + 1 === TOUR_STEPS.length ? 'Done' : 'Next'}

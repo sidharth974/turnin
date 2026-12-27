@@ -69,7 +69,11 @@ export function DoubtBoard({ q, courseId, assignmentId, staff }: { q: Q; courseI
       <View style={{ flex: 1 }}>
         <DoubtListItem doubt={d} staff={staff} courseLabel={courseId ? null : courseLabel.get(d.course_id)} assignmentTitle={d.assignment_id ? assignmentTitle.get(d.assignment_id) : null} onPress={() => open(d)} />
       </View>
-      {staff && d.status === 'open' ? <IconButton icon={MessageSquareReply} label={`Quick reply to ${d.title}`} onPress={() => setQuick(d)} /> : null}
+      {staff ? (
+        <View style={{ width: 52, alignItems: 'center' }}>
+          {d.status === 'open' ? <IconButton icon={MessageSquareReply} label={`Quick reply to ${d.title}`} onPress={() => setQuick(d)} /> : null}
+        </View>
+      ) : null}
     </View>
   );
 
@@ -106,7 +110,7 @@ export function DoubtBoard({ q, courseId, assignmentId, staff }: { q: Q; courseI
 
   return (
     <View style={{ gap: 14 }}>
-      {!staff ? <Button label="Ask a doubt" icon={Plus} full onPress={() => router.push(askDoubtHref(courseId, assignmentId))} /> : null}
+      {!staff ? <View style={{ alignItems: 'flex-start' }}><Button label="Ask a doubt" icon={Plus} onPress={() => router.push(askDoubtHref(courseId, assignmentId))} /></View> : null}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
         <SearchField style={{ flex: 1 }} value={filters.query} onChangeText={(v) => setFilters((f) => ({ ...f, query: v }))} placeholder="Search doubts" />
         <IconButton icon={SlidersHorizontal} label={filterCount > 0 ? `Filters, ${filterCount} active` : 'Filters'} badge={filterCount > 0 ? filterCount : false} onPress={() => setSheet(true)} />
@@ -127,7 +131,7 @@ export function DoubtBoard({ q, courseId, assignmentId, staff }: { q: Q; courseI
         {quick ? (
           <View style={{ gap: 12, padding: 10 }}>
             <View style={{ gap: 4 }}>
-              <Text size={13} weight="semibold" color="muted">
+              <Text size={13} weight="medium" color="muted">
                 {quick.author_name}
               </Text>
               <Text variant="rowTitle">{quick.title}</Text>

@@ -6,23 +6,21 @@ import { Row, Section } from '@/components/ui/layout';
 import { Text } from '@/components/ui/text';
 import { formatScore, percent } from '@/lib/format';
 import { normalizeRubricScores, scoreFraction, type RubricItem } from '@/lib/grading';
-import { useTheme } from '@/theme/theme-provider';
 
 /** Student-facing grade, flat: ring + score, late penalty note, rubric rows, feedback. Only mounted once published. */
 export function GradeSummary({ score, points, rubric, rubricScores, feedback, penaltyPct }: { score: number; points: number; rubric: RubricItem[] | null; rubricScores: unknown; feedback: string | null; penaltyPct?: number | null }) {
-  const { colors } = useTheme();
   const frac = scoreFraction(score, points);
   const scores = normalizeRubricScores(rubricScores);
   return (
-    <View style={{ gap: 20 }}>
+    <View style={{ gap: 32 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
-        <ProgressRing progress={frac ?? 0} size={72} stroke={8} color={colors.status.graded} label="Score">
-          <Text size={16} weight="bold">
+        <ProgressRing progress={frac ?? 0} size={64} stroke={3} label="Score">
+          <Text size={14} weight="medium">
             {frac != null ? percent(frac) : '-'}
           </Text>
         </ProgressRing>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text size={28} weight="bold" accessibilityLabel={`Score ${formatScore(score, points)}`}>
+          <Text size={32} lineHeight={38} weight="light" accessibilityLabel={`Score ${formatScore(score, points)}`}>
             {formatScore(score, points)}
           </Text>
           {penaltyPct ? (

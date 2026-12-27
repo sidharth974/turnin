@@ -1,9 +1,10 @@
 import { useRouter } from 'expo-router';
-import { CalendarDays, CalendarClock, ClipboardList } from 'lucide-react-native';
+import { CalendarDays } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
 import { EmptyState, QueryBoundary, SkeletonRows } from '@/components/ui/feedback';
+import { FadeRise } from '@/components/ui/motion';
 import { Tabs } from '@/components/ui/tabs';
 import { Row, ScreenScaffold, Section } from '@/components/ui/layout';
 import { groupByDay } from '@/lib/agenda';
@@ -11,7 +12,7 @@ import { useAgenda } from '@/lib/api/agenda';
 import { useCourseList } from '@/lib/api/posts';
 import { dayLabel, timeLabel } from '@/lib/format';
 
-/** Everything dated: deadlines and scheduled sessions, grouped by day, tinted per course. */
+/** Everything dated: deadlines and scheduled sessions, grouped by day, marked with a course dot. */
 export function StudentAgendaScreen() {
   const router = useRouter();
   const q = useAgenda();
@@ -19,7 +20,7 @@ export function StudentAgendaScreen() {
   const [when, setWhen] = useState<'upcoming' | 'earlier'>('upcoming');
   const colorOf = useMemo(() => new Map((courses.data ?? []).map((c) => [c.id, c.color ?? c.id])), [courses.data]);
   return (
-    <ScreenScaffold title="Agenda" tabRoot onRefresh={() => void q.refetch()} refreshing={q.isRefetching}>
+    <ScreenScaffold title="Agenda" tabRoot width="reading" gap={40} onRefresh={() => void q.refetch()} refreshing={q.isRefetching}>
       <Tabs tabs={[{ key: 'upcoming', label: 'Upcoming' }, { key: 'earlier', label: 'Earlier' }]} value={when} onChange={setWhen} />
       <QueryBoundary
         q={q}
@@ -33,13 +34,13 @@ export function StudentAgendaScreen() {
           if (when === 'earlier') groups = groups.reverse().slice(0, 30);
           if (groups.length === 0) return <EmptyState icon={CalendarDays} title={when === 'upcoming' ? 'Nothing coming up' : 'Nothing earlier'} message={when === 'upcoming' ? 'Deadlines and class sessions from your courses show up here.' : 'Past deadlines and sessions will be listed here.'} />;
           return (
-            <View style={{ gap: 24 }}>
-              {groups.map((g) => (
-                <Section key={g.key} title={`${dayLabel(g.date)} · ${g.date.toLocaleDateString(undefined, { weekday: 'long' })}`}>
+            <View style={{ gap: 48 }}>
+              {groups.map((g, gi) => (
+                <FadeRise key={g.key} index={gi}>
+                <Section title={`${dayLabel(g.date)} · ${g.date.toLocaleDateString(undefined, { weekday: 'long' })}`}>
                   {g.items.map((it) => (
                     <Row
                       key={`${it.kind}-${it.ref_id}`}
-                      icon={it.kind === 'assignment_due' ? ClipboardList : CalendarClock}
                       color={colorOf.get(it.course_id) ?? it.course_id}
                       title={it.title}
                       secondary={`${it.course_code} · ${it.kind === 'assignment_due' ? 'Due' : 'Class'} ${timeLabel(new Date(it.at))}${it.ends_at ? ` to ${timeLabel(new Date(it.ends_at))}` : ''}`}
@@ -47,6 +48,7 @@ export function StudentAgendaScreen() {
                     />
                   ))}
                 </Section>
+                </FadeRise>
               ))}
             </View>
           );

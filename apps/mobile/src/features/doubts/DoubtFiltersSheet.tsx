@@ -36,14 +36,14 @@ export function DoubtFiltersSheet({ visible, onClose, filters, onChange, assignm
     <Sheet visible={visible} onClose={onClose} title="Filter doubts">
       <View style={{ gap: 16, padding: 10 }}>
         <View style={{ gap: 8 }}>
-          <Text size={13} weight="semibold" color="text2">
+          <Text size={13} weight="medium" color="text2">
             Status
           </Text>
           <ChipRow options={STATUS_OPTIONS} value={filters.status} onChange={(v) => onChange({ ...filters, status: v as DoubtFilters['status'] })} />
         </View>
         {assignments.length > 0 ? (
           <View style={{ gap: 8 }}>
-            <Text size={13} weight="semibold" color="text2">
+            <Text size={13} weight="medium" color="text2">
               Assignment
             </Text>
             <ChipRow options={[{ value: '', label: 'All' }, ...assignments.map((a) => ({ value: a.id, label: a.title }))]} value={filters.assignmentId ?? ''} onChange={(v) => onChange({ ...filters, assignmentId: v || null })} />

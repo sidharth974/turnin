@@ -26,7 +26,7 @@ export function GradebookTab({ courseId, code }: { courseId: string; code: strin
     if (r === 'failed') toast.error('Could not export the gradebook.');
     else toast.success(r === 'downloaded' ? 'Gradebook downloaded' : 'Gradebook ready to share');
   };
-  const W = 96;
+  const W = 112;
   return (
     <View style={{ gap: 16 }}>
       <QueryBoundary q={book} skeleton={<SkeletonRows />} isEmpty={() => cols.length === 0 || students.length === 0} empty={<EmptyState title="No grades yet" message="Once assignments are published and students are in, the gradebook fills in here." />}>
@@ -39,15 +39,15 @@ export function GradebookTab({ courseId, code }: { courseId: string; code: strin
               <ScrollView horizontal showsHorizontalScrollIndicator>
                 <View>
                   <View style={{ flexDirection: 'row', borderBottomWidth: HAIRLINE, borderBottomColor: colors.border }}>
-                    <Text size={12} weight="semibold" color="muted" style={{ width: 180, padding: 10 }}>
+                    <Text size={12} weight="medium" color="muted" style={{ width: 180, padding: 10 }}>
                       Student
                     </Text>
                     {cols.map((c) => (
-                      <Text key={c.id} size={12} weight="semibold" color="muted" numberOfLines={2} style={{ width: W, padding: 10 }}>
+                      <Text key={c.id} size={12} lineHeight={16} weight="medium" color="muted" numberOfLines={2} style={{ width: W, padding: 10, height: 52, overflow: 'hidden' }}>
                         {c.title}
                       </Text>
                     ))}
-                    <Text size={12} weight="semibold" color="muted" style={{ width: W, padding: 10 }}>
+                    <Text size={12} weight="medium" color="muted" style={{ width: W, padding: 10 }}>
                       Total
                     </Text>
                   </View>
@@ -66,13 +66,13 @@ export function GradebookTab({ courseId, code }: { courseId: string; code: strin
                         const graded = cell && cell.score != null && cell.status === 'graded';
                         const label = !cell ? '-' : cell.status === 'excused' ? 'Excused' : graded ? formatScore(cell.score, cell.points) : cell.status === 'missing' ? 'Missing' : cell.status === 'draft' ? 'Draft' : 'To grade';
                         return (
-                          <Text key={c.id} size={13} weight={graded ? 'semibold' : 'regular'} color={cell?.status === 'missing' ? 'danger' : graded ? 'text' : 'muted'} style={{ width: W, padding: 10 }} accessibilityLabel={`${s.name}, ${c.title}: ${label}`}>
+                          <Text key={c.id} size={13} weight={graded ? 'medium' : 'regular'} color={cell?.status === 'missing' ? 'danger' : graded ? 'text' : 'muted'} style={{ width: W, padding: 10 }} accessibilityLabel={`${s.name}, ${c.title}: ${label}`}>
                             {label}
                             {cell?.is_late ? ' (late)' : ''}
                           </Text>
                         );
                       })}
-                      <Text size={13} weight="bold" style={{ width: W, padding: 10 }}>
+                      <Text size={13} weight="medium" style={{ width: W, padding: 10 }}>
                         {s.pct != null ? `${s.pct}%` : '-'}
                       </Text>
                     </View>

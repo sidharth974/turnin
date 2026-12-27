@@ -7,7 +7,7 @@ import { useMemo, useRef, useState, type ComponentRef, type MutableRefObject, ty
 import { ScrollView, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 
 import { useBreakpoint } from '@/components/ui/layout';
-import { Chip, IconButton } from '@/components/ui/primitives';
+import { Chip, IconButton , HAIRLINE } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { MONO } from '@/features/codelab/mono';
 import type { MatchedSubmission, SimilarityMatchesRow } from '@/lib/api/integrity';
@@ -39,16 +39,16 @@ function Pane({ side, kind, scrollRef, onScroll, height, lineRef }: { side: Side
       {side.rows.map((r, i) =>
         r.kind === 'header' ? (
           <View key={i} onLayout={(e: LayoutChangeEvent) => lineRef.current.set(i, e.nativeEvent.layout.y)} style={{ height: HEADER_H, justifyContent: 'center', paddingHorizontal: space.md, backgroundColor: colors.surface2 }}>
-            <Text variant="caption" weight="semibold" numberOfLines={1}>
+            <Text variant="caption" weight="medium" numberOfLines={1}>
               {r.file} · {r.total > 0 ? percentLabel(r.matched / r.total) : '0%'} matched
             </Text>
           </View>
         ) : (
-          <View key={i} onLayout={(e: LayoutChangeEvent) => lineRef.current.set(i, e.nativeEvent.layout.y)} style={{ flexDirection: 'row', minHeight: LINE_H, ...(code ? { height: LINE_H } : null), backgroundColor: r.hit ? withAlpha(colors.warn, 0.18) : 'transparent', borderLeftWidth: 3, borderLeftColor: r.hit ? colors.warn : 'transparent' }}>
+          <View key={i} onLayout={(e: LayoutChangeEvent) => lineRef.current.set(i, e.nativeEvent.layout.y)} style={{ flexDirection: 'row', minHeight: LINE_H, ...(code ? { height: LINE_H } : null), backgroundColor: r.hit ? withAlpha(colors.warn, 0.1) : 'transparent', borderLeftWidth: HAIRLINE, borderLeftColor: r.hit ? colors.warn : 'transparent' }}>
             {code ? <Text style={{ fontFamily: MONO, fontSize: 11, width: 36, textAlign: 'right', paddingRight: 8, lineHeight: LINE_H }} color="muted">{r.no}</Text> : null}
             <Text style={{ fontFamily: code ? MONO : undefined, fontSize: code ? 12 : 14, lineHeight: code ? LINE_H : 21, paddingHorizontal: code ? 0 : space.sm, flexShrink: code ? 0 : 1 }} {...(code ? {} : { selectable: true })}>
               {r.segments.map((s) => (
-                <Text key={s.start} style={{ fontFamily: code ? MONO : undefined, fontSize: code ? 12 : 14, lineHeight: code ? LINE_H : 21, fontWeight: s.hit ? '700' : '400', backgroundColor: s.hit ? withAlpha(colors.warn, 0.32) : 'transparent' }}>
+                <Text key={s.start} style={{ fontFamily: code ? MONO : undefined, fontSize: code ? 12 : 14, lineHeight: code ? LINE_H : 21, backgroundColor: s.hit ? withAlpha(colors.warn, 0.22) : 'transparent' }}>
                   {s.text === '' ? ' ' : s.text}
                 </Text>
               ))}
@@ -59,7 +59,7 @@ function Pane({ side, kind, scrollRef, onScroll, height, lineRef }: { side: Side
     </View>
   );
   return (
-    <View style={{ height, borderRadius: radius.thumb, overflow: 'hidden', borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface }}>
+    <View style={{ height, borderRadius: radius.thumb, overflow: 'hidden', borderWidth: HAIRLINE, borderColor: colors.border }}>
       <ScrollView ref={scrollRef} onScroll={onScroll} scrollEventThrottle={16} nestedScrollEnabled showsVerticalScrollIndicator>
         {code ? (
           <ScrollView horizontal nestedScrollEnabled showsHorizontalScrollIndicator>
@@ -118,7 +118,7 @@ export function SideBySide({ match, a, b }: { match: SimilarityMatchesRow; a: Ma
 
   const heading = (s: Side, n: number) => (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingBottom: space.xs }}>
-      <Text weight="semibold" style={{ flex: 1 }} numberOfLines={1}>{s.name}</Text>
+      <Text weight="medium" style={{ flex: 1 }} numberOfLines={1}>{s.name}</Text>
       <Text variant="caption" color="muted">{percentLabel(s.cover)} of this work matched · {n} {n === 1 ? 'block' : 'blocks'}</Text>
     </View>
   );
@@ -144,7 +144,7 @@ export function SideBySide({ match, a, b }: { match: SimilarityMatchesRow; a: Ma
         </View>
       </View>
       <Text variant="caption" color="muted" style={{ color: colors.muted }}>
-        Highlighted, bold text with a side bar is a run of matching content. Variable names, comments and spacing are ignored by the comparison. Shared starter code is excluded. A match is a prompt to look closer, not a verdict.
+        Highlighted text with a side bar is a run of matching content. Variable names, comments and spacing are ignored by the comparison. Shared starter code is excluded. A match is a prompt to look closer, not a verdict.
       </Text>
     </View>
   );

@@ -68,7 +68,7 @@ export function NewGroupScreen() {
       />
       {rules.trim().length === 0 ? <Button label="Use a starter set of rules" variant="secondary" compact onPress={() => setRules(RULES_TEMPLATE)} /> : null}
       <View style={{ gap: 8 }}>
-        <Text size={13} weight="semibold" color="text2">
+        <Text size={13} weight="medium">
           Visibility
         </Text>
         <Segmented value={visibility} onChange={setVisibility} accessibilityLabel="Visibility" options={[{ value: 'public', label: 'Open to institution' }, { value: 'private', label: 'Private' }]} />

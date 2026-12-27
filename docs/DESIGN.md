@@ -1,39 +1,52 @@
-# Turnin design system v2 (supersedes v1)
+# Turnin design system v3 (ElevenLabs look; supersedes v2 colour, radius, motion, type and icons)
 
-Goal: the calm, full-screen, flat feel of Opinion Threads, with Google Classroom's friendly colour. No UI kit: our own primitives on **lucide** icons and **Reanimated**, all values from `theme/tokens.ts`.
+Goal: the calm, minimal look of https://elevenlabs.io: eggshell paper, near-black ink, solid colours, hairline rings instead of shadows, lots of whitespace, small thin icons. v3 replaces the v2 Classroom colour system, bold type, big icons and spring motion; the **structural rules in section 1 and the layout patterns in section 5 are unchanged**. No UI kit: our own primitives on **lucide** icons and `Animated`, all values from `theme/tokens.ts`.
 
 ## 1. Rules (apply to every screen)
 1. **Flat, not cards.** The page itself is the surface. No card inside a card, no bordered boxes around sections. Content sits on the page background; separate things with whitespace, a section heading and hairline dividers. Allowed containers: (a) a list group = full-bleed rows with an inset 1 px divider, (b) one "feature surface" per screen at most (e.g. the sticky submit bar, a colour banner), (c) sheets/dialogs.
 2. **Edge to edge.** Lists and banners run to the screen edge on narrow screens. On wide screens the content area fills the space beside the sidebar up to ~1200 px (not a 720 px strip) and uses **two panes** where it fits (list | detail, instructions | work area).
 3. **One accent per row.** A row has a leading mark (course colour dot/avatar/icon), a title, one secondary line, and one trailing item (status pill or value or chevron). Never more.
-4. **Big plain headers.** Screen title 28/700 Inter, left aligned, with the primary action as a single icon or pill on the right. Section titles 17/700 (no uppercase letter-spaced captions except tiny 12/600 muted labels inside forms).
+4. **Big calm headers.** Screen title 32/300 (Inter Light, tracking -0.02em), left aligned, with the primary action as a single icon or pill on the right. Section titles 18/500. No uppercase captions, no heavy weights.
 5. **Secondary options live in bottom sheets** (filters, sort, more actions), never inline clutter. Rare actions are icon-only.
 6. **No duplicated information** on a screen (e.g. the due time appears once).
-7. **Motion is feedback**: spring press, staggered entry, no decoration; respect reduced motion.
+7. **Motion is subtle**: fade + rise on mount, scale .98 on press, no springs or bounce, no decoration; respect reduced motion.
 8. **Every state designed**: loading skeleton rows, empty state with an icon and one action, error with retry.
 9. Touch targets 44 px, text contrast >= 4.5:1, status never by colour alone (icon + label).
 
 ## 2. Typography
-**Inter only** (400, 500, 600, 700), exactly as Opinion Threads. No serif anywhere in the app. Scale: 12 caption, 13 meta, 15 body, 17 row title / section title, 20 sheet title, 28 screen title (700). Numbers (marks, %) 700. Monospace only inside the code editor.
+**Inter only** (300, 400, 500). ElevenLabs' display face (Waldenburg) is proprietary, so display headings are **Inter Light**. `semibold` and `bold` map to Medium (500): no bold-heavy headings anywhere. Scale: 12 caption, 13 meta / labels (500), 15 body, 15/500 row title, 18/500 section title, 20/400 sheet title, **32/300 screen title** (tracking -0.02em), 40-48/300 hero. Sizes >= 24 in light/regular get -0.02em tracking automatically. Numbers (marks, %) 500. Monospace only inside the code editor. No uppercase letter-spaced captions.
 
-## 3. Colour (Classroom-friendly, vivid but clean)
-Light: bg `#FFFFFF`, surface `#FFFFFF`, surface2 `#F1F3F4`, border `#DADCE0`, text `#202124`, text2 `#3C4043`, muted `#5F6368`, accent `#1A73E8`, onAccent `#FFFFFF`, accentInk `#1967D2`, danger `#D93025`, ok `#188038`, warn `#E37400`, scrim rgba(32,33,36,.4).
-Dark (as Opinion Threads' base): bg `#0B0C10`, surface `#13151C`, surface2 `#191C26`, border `#242735`, text `#F2F3F7`, text2 `#D6D8E2`, muted `#9AA0B4`, accent `#8AB4F8`, onAccent `#0B0C10`, accentInk `#8AB4F8`, danger `#F28B82`, ok `#81C995`, warn `#FDD663`.
-**Course colours** (assigned per course, used for dots, avatars, banners, progress rings; each has `solid`, `soft` tint and readable `ink`): blue `#1A73E8`, green `#188038`, red `#D93025`, amber `#F9AB00`, purple `#9334E6`, teal `#12B5CB`, orange `#E8710A`, pink `#E52592`.
-**Status** (always icon + label): draft slate, submitted blue, late orange, graded green, missing red, returned amber, excused purple.
-Accent themes (Slack-style, user selectable): Blue (default), Green, Purple, Teal, Orange, Pink, Mono.
-Colour is the hero on the Classroom-style **course banner** (full-width band in the course colour with the course title in white) and on course dots/avatars; everything else stays neutral so those pop.
+## 3. Colour (ElevenLabs only; light + dark)
+Colour is monochrome; brand colours appear only as small marks. **Primary actions are black (white in dark mode), never blue.**
+Light: bg `#FDFCFC` (eggshell), surface `#FDFCFC`, surface2 `#F5F3F1` (inputs, chips, hover), border `#E0DFDD`, divider `#EBE8E4`, text `#0A0A0A`, text2 `#404040`, muted `#6E6E6E` (brand muted is `#737373`, which is 4.3:1 on surface2; this value passes 4.5:1 everywhere), accent (button fill) `#0A0A0A`, onAccent `#FFFFFF`, accentSoft = 6% black (active nav pill, hover), link `#0A59D2`, scrim rgba(10,10,10,.4).
+Dark: bg `#0A0A0A`, surface `#121212`, surface2 `#171717`, border `#262626`, divider `#1D1D1D`, text `#FAFAFA`, text2 `#D4D4D4`, muted `#A3A3A3`, accent `#FAFAFA` with onAccent `#0A0A0A`, accentSoft = 10% white, link `#5B9BFF`.
+**Brand colours** (the only colours): blue `#0A59D2` (links, focus ring, info), red `#F41A2F` (danger, late/missing), orange `#FF4704`, green `#76B900`, teal `#00CCBC`, purple `#635BFF`, sky `#2B7FFF`. Text-safe inks (>= 4.5:1) are used whenever a colour is text or an icon: light danger `#D8132A`, ok `#4A7A00`, warn `#B54500`; dark ones are lightened (`#FF6B78`, `#8FCB1F`, `#FF7A3D`). Use them for: course identity dots, status icons, links and the focus ring. Never as large fills, never as tinted backgrounds or icon bubbles.
+**Course colours** (`CourseColorId`): blue, red, orange, green, teal, purple, sky; each has `solid`, `soft`, `ink`, `onSolid`. Old Classroom ids (amber, pink, indigo...) map to the nearest brand colour. A course is identified by a **8 px dot**, never by a coloured slab.
+**Status** (always icon + label): the icon carries the colour, the label is neutral text on a quiet hairline pill. draft muted, submitted blue, late orange, graded green, missing red, returned orange, excused purple.
+**Accent themes** (user selectable, `AccentId`): `black` (default; white in dark mode) and `blue` (brand blue fills for buttons/selection). Stored ids from earlier versions are ignored.
 
 ## 4. Shape and space
-Radius: pill 999 for chips/buttons/status, 12 for fields, 16 for sheets and the single feature surface. Row height 56-72. Screen side padding 16 narrow / 24 wide. Section gap 24. No shadows except sheets/menus.
+Radius: **pill 999 for buttons, chips, tabs, nav items and status**, **16 for cards/panels/feature surface**, **12 for inputs and sheet rows**, 20 for sheets and dialogs. **No drop shadows**: surfaces are separated by hairline rings (`border` 1 px) and dividers. Row height 52-60. Side padding **24 narrow / 48 wide**, section gap 32, page max width 1100 (forms 640).
+
+## 3b. Icons
+lucide, **16 px by default** (14 inline in text and pills, 18 maximum in nav/sidebar/headers), `strokeWidth` 1.5, colour muted or text. No tinted icon bubbles/discs, no large icons in rows or empty states (empty states use one 20 px muted icon). The Row leading mark is a 16 px muted icon or an 8-10 px course dot. The app icon is a solid black tile with a white check dropped in a tray (`scripts/make-icons.py`, `components/brand/logo.tsx`).
+
+## 3c. Motion
+Subtle and short. Mount: fade + translateY 10 px up, 450 ms, `cubic-bezier(.22, 1, .36, 1)` (`EASE`), stagger 60 ms per item (max 8) via `FadeRise index`. Press: scale .98, 150 ms (`useSquish`), no spring. Sheets slide up 360 ms with the same easing. Toasts fade + 8 px drift. No parallax, no looping decoration. Everything honours the OS reduce-motion setting. Tokens: `motion` in `theme/tokens.ts`.
 
 ## 5. Layout patterns
 - **Wide (>= 900 px)**: left sidebar (icons + labels, course list with colour dots, profile at the bottom), content area full width. Master/detail where it fits.
 - **Narrow**: bottom tab bar, full-bleed lists, sticky bottom action bar for the primary action (Submit, Save).
-- **Course page**: colour banner (title, code, term) then tabs (Stream, Assignments, People/Roster, Doubts, Grades) as plain underlined text tabs.
+- **Course page**: quiet `CourseBanner` (8 px course dot + `CODE · term`, then the big light title), then tabs (Stream, Assignments, People/Roster, Doubts, Grades) as plain text tabs with a 1.5 px underline on the active one.
 - **Assignment page (student)**: wide = left pane instructions + meta, right pane the work area (editor/answer/quiz); narrow = meta line, instructions, work area, sticky submit bar. The code editor gets the width (>= 60% on wide); console/tests sit under it or in a right panel, never squeezing the editor below 480 px.
 - **Lists** (assignments, submissions, doubts, notifications, members): one row component, 1 px inset divider, tap target = whole row.
-- Forms: label above field, 12 px radius, filled `surface2` fields without borders, error text below.
+- Forms: 13/500 label above the field, 12 px radius, `surface2` fill with a hairline ring (darkens to `text` on focus), error text below. Auth and onboarding are one centred column (max 380-400): logo + wordmark top-left like the website nav, a large light heading, one full-width black pill primary, an `or` hairline divider, quiet secondary pills. Onboarding is two steps (role, details) with outlined radio choices.
+- **Shell**: sidebar 240 px: logo + wordmark + bell, then pill nav items (16 px icon + 14/500 text; active = `surface2` pill with black text), course dots, account row at the bottom, all separated by whitespace and one hairline. Narrow: 5 tabs, 16 px icon over an 11 px label, active = `surface2` pill.
 
 ## 6. Primitives (components/ui)
-Keep the existing export names and props (screens depend on them) but re-skin: `Card` becomes a flat container (no border, no fill by default; `variant="feature"` is the only filled one), `Row`/`ListGroup` carry dividers, `Section` is heading + content, `Chip`/`StatusPill` are pills, `Button` variants primary/secondary/ghost/danger as pills, `Sheet`/`Dialog`/`Toast` unchanged in behaviour. Add `CourseBanner`, `CourseDot`, `ListGroup`, `Tabs` (underlined text tabs), `SectionHeader`, `ScreenHeader`.
+Same export names and props as v2 (screens depend on them), re-skinned:
+- `Button` variants: `primary` (accent pill, 44 px, 14/500), `secondary` (surface2 pill with hairline ring), `ghost` (text, hover tint), `danger` (solid danger pill). Icons 16 px. `compact` = 36 px.
+- `Chip` pill 32 px, selected = black pill. `Badge` and `StatusPill` = quiet hairline pills with a coloured 12 px icon. `Segmented` = pill track with a raised selected pill.
+- `TextField`/`TextArea`/`SearchField` 44 px, 12 radius, hairline ring. `Tabs` = text + thin underline. `Sheet` 20 radius, hairline top ring; `SheetAction` has an optional `leading` node. `Toast` = dark pill with a 16 px icon. `Avatar` initials on a neutral disc (or a brand course colour when `color` is set).
+- `Card` flat container; `variant="feature"` = surface2 + hairline ring + 16 radius + 20 padding (one per screen).
+- `Row`/`ListGroup`/`Section`/`SectionHeader`/`ScreenHeader`/`ScreenScaffold`, `CourseBanner` (quiet header), `CourseDot`, `CourseTile` (28 px letter tile, pickers only), `EmptyState`/`ErrorState` (one small icon, no bubble), `Skeleton`/`SkeletonRows`, `ProgressRing` (3 px stroke, black progress).

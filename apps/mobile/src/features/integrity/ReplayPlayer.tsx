@@ -2,7 +2,7 @@ import { CircleAlert, Clock, Pause, Play, ShieldAlert, SkipBack, SkipForward } f
 import { useEffect, useMemo, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
-import { Badge, Chip, IconButton } from '@/components/ui/primitives';
+import { Badge, Chip, IconButton , HAIRLINE } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { MONO } from '@/features/codelab/mono';
 import { dateTimeLabel } from '@/lib/format';
@@ -45,7 +45,7 @@ export function ReplayPlayer({ revisions, height = 360 }: { revisions: RevisionL
   if (frames.length === 0) {
     return (
       <View style={{ padding: space.lg, gap: 4 }}>
-        <Text weight="semibold">No saved drafts</Text>
+        <Text weight="medium">No saved drafts</Text>
         <Text variant="meta" color="muted">Drafts are saved while a student writes in the Turnin editor. There are none for this submission, for example because it was written outside the editor.</Text>
       </View>
     );
@@ -75,14 +75,14 @@ export function ReplayPlayer({ revisions, height = 360 }: { revisions: RevisionL
         </View>
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, alignItems: 'center' }}>
-        <Text variant="meta" weight="semibold">Draft {i + 1} of {frames.length}</Text>
+        <Text variant="meta" weight="medium">Draft {i + 1} of {frames.length}</Text>
         <Text variant="meta" color="muted">{f.at ? dateTimeLabel(new Date(f.at).toISOString()) : ''} · {elapsedLabel(frames, i)} in</Text>
         <View style={{ flex: 1 }} />
         {PLAY_SPEEDS.map((s) => (
           <Chip key={s} label={`${s}x`} selected={speed === s} onPress={() => setSpeed(s)} />
         ))}
       </View>
-      <Text variant="caption" color="muted">
+      <Text variant="caption" color="muted" style={{ flexShrink: 1 }}>
         Typed in this step: {f.typed} · Added text highlighted: {f.addedChars} characters
         {f.blocked > 0 ? ` · Blocked paste: ${f.blocked}` : ''}
         {f.unexplained > 0 ? ` · Appeared without typing: ${f.unexplained}` : ''}
@@ -102,20 +102,20 @@ export function ReplayPlayer({ revisions, height = 360 }: { revisions: RevisionL
           ))}
         </ScrollView>
       ) : null}
-      <View style={{ height, borderRadius: radius.thumb, backgroundColor: colors.surface2, overflow: 'hidden' }}>
+      <View style={{ height, borderRadius: radius.field, borderWidth: HAIRLINE, borderColor: colors.border, overflow: 'hidden' }}>
         <ScrollView nestedScrollEnabled contentContainerStyle={{ padding: space.md }}>
-          <ScrollView horizontal nestedScrollEnabled showsHorizontalScrollIndicator>
+          <View>
             <Text selectable style={{ fontFamily: MONO, fontSize: 13, lineHeight: 19 }}>
               {text === '' ? ' ' : segs.map((s) => (
-                <Text key={s.start} style={{ fontFamily: MONO, fontSize: 13, lineHeight: 19, backgroundColor: s.hit ? withAlpha(colors.ok, 0.22) : 'transparent' }}>
+                <Text key={s.start} style={{ fontFamily: MONO, fontSize: 13, lineHeight: 19, backgroundColor: s.hit ? withAlpha(colors.ok, 0.16) : 'transparent' }}>
                   {s.text}
                 </Text>
               ))}
             </Text>
-          </ScrollView>
+          </View>
         </ScrollView>
       </View>
-      <Text variant="caption" color="muted">Green background: text added since the previous draft. Drafts are snapshots taken about every 20 seconds of activity, so short edits between them are not shown.</Text>
+      <Text variant="caption" color="muted" style={{ flexShrink: 1 }}>Green background: text added since the previous draft. Drafts are snapshots taken about every 20 seconds of activity, so short edits between them are not shown.</Text>
     </View>
   );
 }

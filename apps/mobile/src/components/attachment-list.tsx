@@ -25,7 +25,7 @@ export function AttachmentList({ items }: { items: AttachmentRef[] | null | unde
             accessibilityLabel={`Open attachment ${a.name}`}
             onPress={() => openAttachment(a).catch((e) => toast.error(errorMessage(e)))}
             style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: TOUCH, paddingHorizontal: 12, borderRadius: radius.field, backgroundColor: pressed ? colors.border : colors.surface2 })}>
-            <Icon size={18} color={colors.text2} strokeWidth={1.7} />
+            <Icon size={16} color={colors.text2} strokeWidth={1.5} />
             <Text size={14} weight="medium" numberOfLines={1} style={{ flex: 1 }}>
               {a.name}
             </Text>

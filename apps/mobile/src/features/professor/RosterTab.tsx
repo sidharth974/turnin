@@ -6,7 +6,8 @@ import { confirm } from '@/components/ui/dialog';
 import { EmptyState, QueryBoundary, SkeletonRows } from '@/components/ui/feedback';
 import { Segmented, SearchField, TextArea, TextField } from '@/components/ui/forms';
 import { Row, Section } from '@/components/ui/layout';
-import { Badge, Button, Card, IconButton } from '@/components/ui/primitives';
+import { Button, Card, IconButton } from '@/components/ui/primitives';
+import { QuietText } from '@/features/coursework/QuietStatus';
 import { Sheet, SheetAction } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { useAddRosterStudent, useImportRoster, useRemoveRosterStudent, useRoster, useUpdateRosterEntry, type RosterImportResult } from '@/lib/api/roster';
@@ -22,7 +23,6 @@ import { radius } from '@/theme/tokens';
 
 export type RosterLine = { id: string; course_id: string; roll_no: string | null; full_name: string; email: string | null; phone: string | null; status: 'invited' | 'joined' | 'removed'; user_id: string | null; added_at: string; joined_at: string | null };
 
-const TONE = { invited: 'warn', joined: 'ok', removed: 'neutral' } as const;
 const LABEL = { invited: 'Invited', joined: 'Joined', removed: 'Removed' } as const;
 
 export function inviteMessage(course: Pick<CourseFull, 'code' | 'title'>, r: Pick<RosterLine, 'full_name' | 'email' | 'phone'>): string {
@@ -80,17 +80,17 @@ export function RosterTab({ course }: { course: CourseFull }) {
   return (
     <View style={{ gap: 14 }}>
       <Card style={{ gap: 12 }}>
-        <Text size={15} weight="semibold">
+        <Text size={15} weight="medium">
           Genuine students only
         </Text>
         <Text variant="meta" color="muted">
           {course.enrollment_mode === 'roster' ? 'Only students on this roster can join. They are added automatically when they sign in with the verified email or phone number you list.' : 'Students on the roster are added automatically, and anyone with the join code can also join.'}
         </Text>
-        <Segmented accessibilityLabel="Enrollment mode" options={[{ value: 'roster', label: 'Roster only' }, { value: 'code', label: 'Roster + code' }]} value={course.enrollment_mode} onChange={(m) => void setMode(m)} />
+        <View style={{ maxWidth: 360 }}><Segmented accessibilityLabel="Enrollment mode" options={[{ value: 'roster', label: 'Roster only' }, { value: 'code', label: 'Roster + code' }]} value={course.enrollment_mode} onChange={(m) => void setMode(m)} /></View>
         {course.enrollment_mode === 'code' ? (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.surface2, borderRadius: radius.field, paddingLeft: 14 }}>
-            <KeyRound size={18} color={colors.muted} strokeWidth={1.8} />
-            <Text size={22} weight="bold" selectable style={{ flex: 1, letterSpacing: 4 }} accessibilityLabel={`Join code ${course.join_code ?? ''}`}>
+            <KeyRound size={16} color={colors.muted} strokeWidth={1.5} />
+            <Text size={20} weight="medium" selectable style={{ flex: 1, letterSpacing: 4 }} accessibilityLabel={`Join code ${course.join_code ?? ''}`}>
               {course.join_code ?? '------'}
             </Text>
             <IconButton icon={Copy} label="Copy join code" onPress={() => course.join_code && void copyOrShare(course.join_code).then((r) => r === 'copied' && toast.success('Code copied'))} />
@@ -119,7 +119,11 @@ export function RosterTab({ course }: { course: CourseFull }) {
         {plural(all.length, 'student')} on the roster · {joined} joined · {all.length - joined} waiting to sign in
       </Text>
       {all.length > 6 ? <SearchField value={search} onChangeText={setSearch} placeholder="Search name, roll no, email or phone" /> : null}
-      {all.length > 0 ? <Segmented accessibilityLabel="Status filter" options={[{ value: 'all', label: 'All' }, { value: 'invited', label: 'Invited' }, { value: 'joined', label: 'Joined' }]} value={filter} onChange={setFilter} /> : null}
+      {all.length > 0 ? (
+        <View style={{ maxWidth: 360 }}>
+          <Segmented accessibilityLabel="Status filter" options={[{ value: 'all', label: 'All' }, { value: 'invited', label: 'Invited' }, { value: 'joined', label: 'Joined' }]} value={filter} onChange={setFilter} />
+        </View>
+      ) : null}
 
       <QueryBoundary q={q} skeleton={<SkeletonRows />} isEmpty={() => all.length === 0} empty={<EmptyState title="Your roster is empty" message="Add students one by one, or paste a list from Excel (roll number, name, email and/or phone). Each student is added the moment they sign in." action={<Button label="Import a list" icon={Upload} onPress={() => setImportOpen(true)} />} />}>
         {() =>
@@ -128,7 +132,7 @@ export function RosterTab({ course }: { course: CourseFull }) {
           ) : (
             <Section>
               {rows.map((r) => (
-                <Row key={r.id} title={r.full_name} secondary={[r.roll_no, r.email, r.phone].filter(Boolean).join(' · ')} trailing={<Badge label={LABEL[r.status]} tone={TONE[r.status]} />} onPress={() => setActions(r)} />
+                <Row key={r.id} title={r.full_name} secondary={[r.roll_no, r.email, r.phone].filter(Boolean).join(' · ')} trailing={<QuietText label={LABEL[r.status]} tone={r.status === 'invited' ? 'warn' : 'muted'} />} onPress={() => setActions(r)} />
               ))}
             </Section>
           )
@@ -255,7 +259,7 @@ function ImportSheet({ visible, onClose, course }: { visible: boolean; onClose: 
         {result ? (
           <>
             <View style={{ backgroundColor: colors.surface2, borderRadius: radius.field, padding: 14, gap: 4 }}>
-              <Text size={15} weight="semibold">
+              <Text size={15} weight="medium">
                 Import finished
               </Text>
               <Text variant="meta" color="text2">
@@ -281,7 +285,7 @@ function ImportSheet({ visible, onClose, course }: { visible: boolean; onClose: 
             <Button label="Choose a CSV file" icon={FileUp} variant="secondary" onPress={pick} />
             {parsed ? (
               <View style={{ gap: 8 }}>
-                <Text size={14} weight="semibold">
+                <Text size={14} weight="medium">
                   {parsed.rows.length} ready{parsed.errors.length ? ` · ${parsed.errors.length} with problems` : ''}
                 </Text>
                 <View style={{ backgroundColor: colors.surface2, borderRadius: radius.field, overflow: 'hidden' }}>
@@ -306,7 +310,7 @@ function ImportSheet({ visible, onClose, course }: { visible: boolean; onClose: 
                 </View>
                 {parsed.errors.length > 0 ? (
                   <View style={{ gap: 4 }} accessibilityRole="alert">
-                    <Text size={13} weight="semibold" color="danger">
+                    <Text size={13} weight="medium" color="danger">
                       Fix these rows or they will be skipped
                     </Text>
                     {parsed.errors.slice(0, 12).map((x) => (

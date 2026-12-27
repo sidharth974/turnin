@@ -6,6 +6,7 @@ import { useWebKeys } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { useTheme } from '@/theme/theme-provider';
 import { radius } from '@/theme/tokens';
+import { HAIRLINE } from '@/components/ui/primitives';
 
 export type DialogButton = { text: string; style?: 'default' | 'cancel' | 'destructive'; onPress?: () => void };
 type DialogState = { title: string; message?: string; buttons: DialogButton[] } | null;
@@ -60,7 +61,7 @@ export function AppDialogHost() {
           onPress={() => {}}
           accessibilityViewIsModal
           accessibilityRole="alert"
-          style={{ width: '100%', maxWidth: 380, borderRadius: radius.sheet, backgroundColor: colors.surface, padding: 22, gap: 8 }}>
+          style={{ width: '100%', maxWidth: 380, borderRadius: radius.sheet, backgroundColor: colors.surface, borderWidth: HAIRLINE, borderColor: colors.border, padding: 24, gap: 8 }}>
           <Text variant="section" accessibilityRole="header">
             {state.title}
           </Text>
@@ -79,14 +80,16 @@ export function AppDialogHost() {
                   accessibilityRole="button"
                   onPress={() => close(b)}
                   style={(st) => ({
-                    minHeight: 44,
+                    minHeight: 40,
                     justifyContent: 'center',
-                    paddingHorizontal: 20,
+                    paddingHorizontal: 18,
                     borderRadius: 999,
+                    borderWidth: secondary ? 1 : 0,
+                    borderColor: colors.border,
                     backgroundColor: secondary ? colors.surface2 : destructive ? colors.danger : colors.accent,
                     opacity: st.pressed ? 0.8 : isHovered(st) ? 0.92 : 1,
                   })}>
-                  <Text size={15} weight="semibold" style={{ color: secondary ? colors.text : destructive ? colors.onDanger : colors.onAccent }}>
+                  <Text size={14} weight="medium" style={{ color: secondary ? colors.text : destructive ? colors.onDanger : colors.onAccent }}>
                     {b.text}
                   </Text>
                 </Pressable>

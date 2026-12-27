@@ -11,7 +11,7 @@ import { KIND_LABEL } from '@/lib/composer';
 import { dateTimeLabel } from '@/lib/format';
 
 /** Assignments of a course with submitted / graded counts. */
-export function AssignmentsTab({ courseId, archived, color }: { courseId: string; archived: boolean; color?: string | null }) {
+export function AssignmentsTab({ courseId, archived }: { courseId: string; archived: boolean; color?: string | null }) {
   const router = useRouter();
   const q = useAssignments(courseId);
   const create = () => router.push({ pathname: '/assignment/[id]', params: { id: 'new', course: courseId } });
@@ -29,7 +29,6 @@ export function AssignmentsTab({ courseId, archived, color }: { courseId: string
               <Row
                 key={a.id}
                 icon={KIND_ICON[a.kind]}
-                color={color ?? courseId}
                 title={a.title}
                 secondary={`${KIND_LABEL[a.kind]} · ${a.due_at ? dateTimeLabel(a.due_at) : 'no deadline'} · ${a.submitted_count ?? 0}/${a.student_count ?? 0} in${a.graded_count ? ` · ${a.graded_count} graded` : ''}`}
                 trailing={<StatusBadge status={a.status} />}

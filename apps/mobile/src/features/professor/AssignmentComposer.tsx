@@ -236,7 +236,7 @@ export function AssignmentComposer({ courseId, assignment, onDone, onCancel }: {
           <View style={{ flex: 1.2 }}>{form}</View>
           <View style={{ flex: 1, position: 'sticky' as never, top: 8, gap: 12 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              <Eye size={16} color={colors.muted} strokeWidth={1.8} />
+              <Eye size={16} color={colors.muted} strokeWidth={1.5} />
               <Text variant="meta" color="muted">
                 Live preview
               </Text>

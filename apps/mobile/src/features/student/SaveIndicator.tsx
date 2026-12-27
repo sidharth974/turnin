@@ -19,7 +19,7 @@ export function SaveIndicator({ status, savedAt, error }: { status: SaveStatus; 
   }[status];
   return (
     <View accessibilityRole="text" accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-      <meta.Icon size={14} color={meta.color} strokeWidth={2} />
+      <meta.Icon size={14} color={meta.color} strokeWidth={1.5} />
       <Text variant="caption" style={{ color: meta.color, flexShrink: 1 }}>
         {meta.text}
       </Text>

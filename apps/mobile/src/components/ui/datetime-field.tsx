@@ -115,14 +115,14 @@ export function DateTimeField({
             accessibilityLabel={`${label ?? 'Date and time'}: ${value ? dateTimeLabel(value) : 'not set'}`}
             onPress={open}
             style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, paddingHorizontal: 14, borderRadius: radius.field, backgroundColor: colors.surface2, borderWidth: 2, borderColor: error ? colors.danger : 'transparent' }}>
-            <CalendarClock size={18} color={colors.muted} strokeWidth={1.8} />
+            <CalendarClock size={16} color={colors.muted} strokeWidth={1.5} />
             <Text size={16} color={value ? 'text' : 'muted'}>
               {value ? dateTimeLabel(value) : placeholder}
             </Text>
           </Pressable>
           {clearable && value ? (
             <Pressable accessibilityRole="button" accessibilityLabel="Clear date" onPress={() => onChange(null)} style={{ width: TOUCH, height: TOUCH, alignItems: 'center', justifyContent: 'center' }}>
-              <X size={18} color={colors.muted} strokeWidth={1.8} />
+              <X size={16} color={colors.muted} strokeWidth={1.5} />
             </Pressable>
           ) : null}
         </>,

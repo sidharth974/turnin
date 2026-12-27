@@ -7,8 +7,8 @@
 <meta name="description" content="Straight answers about integrity, the Code Lab, doubts and grades, privacy and getting the app.">
 <link rel="canonical" href="https://sidharth974.github.io/turnin/faq.html">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14151A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FDFCFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Turnin">
 <meta property="og:title" content="FAQ · Turnin">
@@ -23,31 +23,34 @@
 <meta name="twitter:image" content="https://sidharth974.github.io/turnin/assets/og/faq.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can students really not copy and paste?","acceptedAnswer":{"@type":"Answer","text":"Inside Turnin's answer and code editors, paste is blocked and each attempt is logged for the professor. The app also compares the text with recorded keystrokes and notes characters that appeared without typing. A determined person can still read from another screen and retype, which is why cohort similarity review and edit replay exist too."}},{"@type":"Question","name":"Does Turnin detect AI-written text?","acceptedAnswer":{"@type":"Answer","text":"No. We do not run an AI-text detector, because such tools are unreliable and can wrongly accuse honest students. Turnin compares submissions with each other and shows how the work was typed. Professors decide what it means."}},{"@type":"Question","name":"Will a high similarity score get me penalised automatically?","acceptedAnswer":{"@type":"Answer","text":"Never. A score only places a submission in a professor's review queue. If a case is opened you can see the professor's note and respond. Any decision is made by a person and recorded."}},{"@type":"Question","name":"Can I see who I matched with?","acceptedAnswer":{"@type":"Answer","text":"No. Students never see the identity of another student in a similarity case. Professors do."}},{"@type":"Question","name":"What about code that is legitimately similar, like a standard algorithm?","acceptedAnswer":{"@type":"Answer","text":"Short, common solutions will match. That is why a professor sees the highlighted ranges, the context and the typing history rather than a bare number, and can dismiss a match with a note."}},{"@type":"Question","name":"Which languages are supported?","acceptedAnswer":{"@type":"Answer","text":"Python, JavaScript, TypeScript, Java, C, C++, C#, Go, Rust, Kotlin, Swift, Ruby, PHP, R, Haskell, Scala, Lua, Perl, Dart, Bash, SQL and Julia. Each institution chooses which are enabled, and each assignment can narrow the list."}},{"@type":"Question","name":"Is it safe to run other people's code?","acceptedAnswer":{"@type":"Answer","text":"Every run happens in a fresh container with no network, a read-only filesystem, no extra privileges, and strict time, memory and output limits. Clients never talk to the runner directly. More on security."}},{"@type":"Question","name":"Can I install packages?","acceptedAnswer":{"@type":"Answer","text":"Runs have no network, so packages cannot be downloaded at run time. What is available is whatever the runner image for that language includes, and what your professor allows."}},{"@type":"Question","name":"Do hidden tests exist?","acceptedAnswer":{"@type":"Answer","text":"Yes, if the professor adds them. They run when you submit. You see whether they passed only if the professor chooses to show it, and their inputs and expected outputs are never sent to your device."}},{"@type":"Question","name":"Can my classmates see my doubt?","acceptedAnswer":{"@type":"Answer","text":"You choose: private to your professor, or public to the course. A public doubt can be anonymous to classmates. Professors can always see who asked."}},{"@type":"Question","name":"What is the re-evaluation window?","acceptedAnswer":{"@type":"Answer","text":"After grades are published, students have a number of days (set per course) to request a re-check with their reasons. The professor responds in writing and both the old and new marks are kept."}},{"@type":"Question","name":"When do I see my grade?","acceptedAnswer":{"@type":"Answer","text":"When your professor publishes it. Before that you see the status of your submission but not a mark."}},{"@type":"Question","name":"What if I submit and the deadline passes?","acceptedAnswer":{"@type":"Answer","text":"Submissions become immutable once the deadline (plus any late cut-off) has passed. Your receipt shows exactly what was submitted and when."}},{"@type":"Question","name":"What data does Turnin keep about me?","acceptedAnswer":{"@type":"Answer","text":"Your account email and name, your course memberships, your submissions and files, editor activity used for integrity review, and similarity results. The privacy policy lists everything, why, and for how long."}},{"@type":"Question","name":"Does this website track me?","acceptedAnswer":{"@type":"Answer","text":"No analytics, no advertising trackers and no cookies. Your colour theme choice is stored only in your browser."}},{"@type":"Question","name":"How do I delete my account?","acceptedAnswer":{"@type":"Answer","text":"From your profile in the app. Your Turnin data is removed, as described in the privacy policy. You can also write to privacy@example.invalid."}},{"@type":"Question","name":"Is there an iPhone app?","acceptedAnswer":{"@type":"Answer","text":"Not yet. An App Store listing is coming soon. Until then, the web app works in Safari on iPhone and iPad."}},{"@type":"Question","name":"How do I install the Android app?","acceptedAnswer":{"@type":"Answer","text":"Download the .apk from the GitHub Releases link on the download page and open it. Android will ask you to allow the install. To update, install the newer release over the old one."}},{"@type":"Question","name":"Can my college use Turnin?","acceptedAnswer":{"@type":"Answer","text":"Turnin is configured per institution. Write to privacy@example.invalid to start a conversation."}}]}</script>
-<script>(function(){var d=document.documentElement,t,a;try{t=localStorage.getItem('turnin-theme');a=localStorage.getItem('turnin-accent')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;if(a&&a!=='indigo')d.dataset.acc=a;d.classList.add('js')})()</script>
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="style.css">
 
 </head>
 <body data-page="faq">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Turnin, home"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="l-sheet" d="M12 6h30l14 14v34a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/><path class="l-fold" d="M42 6v10a4 4 0 0 0 4 4h10z"/><path class="l-check" d="M20 36l8 8 16-17"/></svg><span>Turnin</span></a>
+  <a class="brand" href="index.html" aria-label="Turnin, home"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" fill="#0A0A0A"/>
+  <path fill="#FFFFFF" d="M22.0 20.0L55.0 20.0L55.0 35.0L22.0 35.0Z"/>
+  <path fill="#FFFFFF" d="M40.0 20.0L55.0 20.0L55.0 78.0L40.0 78.0Z"/>
+  <circle fill="#FFFFFF" cx="69.3" cy="28.1" r="8.9"/></svg><span>Turnin</span></a>
   <nav aria-label="Primary">
-    <a class="link" href="index.html#features">Features</a>
-    <a class="link" href="index.html#how">How it works</a>
-    <a class="link" href="index.html#install">Install</a>
-    <a class="link" href="privacy.html">Privacy</a>
-    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark theme" title="Switch light or dark theme"><span class="t-sun"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></span><span class="t-moon"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span></button>
-    <a class="btn primary small" href="https://sidharth974.github.io/turnin/app/"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg>Open web app</a>
+    <a class="link" href="features.html">Features</a>
+    <a class="link" href="code-lab.html">Code Lab</a>
+    <a class="link" href="integrity.html">Integrity</a>
+    <a class="link" href="download.html">Download</a>
+    <a class="link" href="faq.html">FAQ</a>
+    <a class="btn primary small" href="https://sidharth974.github.io/turnin/app/">Open app</a>
   </nav>
 </div></header>
 
 <main id="main" tabindex="-1">
-<section class="page-hero"><span class="blob a"></span><span class="blob b"></span><div class="wrap">
+<section class="page-hero"><div class="wrap">
   <span class="pill"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></svg>FAQ</span>
   <h1>Questions, <em>answered straight.</em></h1>
   <p class="lead">If something here is missing, email us and we will add it.</p>
@@ -93,13 +96,20 @@
 <footer><div class="wrap">
   <div class="foot-top">
     <div>
-      <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="l-sheet" d="M12 6h30l14 14v34a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/><path class="l-fold" d="M42 6v10a4 4 0 0 0 4 4h10z"/><path class="l-check" d="M20 36l8 8 16-17"/></svg><span>Turnin</span></a>
+      <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" fill="#0A0A0A"/>
+  <path fill="#FFFFFF" d="M22.0 20.0L55.0 20.0L55.0 35.0L22.0 35.0Z"/>
+  <path fill="#FFFFFF" d="M40.0 20.0L55.0 20.0L55.0 78.0L40.0 78.0Z"/>
+  <circle fill="#FFFFFF" cx="69.3" cy="28.1" r="8.9"/></svg><span>Turnin</span></a>
       <p>Assignment submission for colleges. Calm for students, clear for professors, honest about what it can and cannot know.</p>
     </div>
-    <nav class="foot-links" aria-label="Site">
-      <a href="features.html">Features</a><a href="code-lab.html">Code Lab</a><a href="integrity.html">Integrity</a><a href="security.html">Security</a>
-      <a href="for-students.html">Students</a><a href="for-professors.html">Professors</a><a href="community.html">Community</a><a href="download.html">Download</a>
-      <a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:privacy@example.invalid">Contact</a>
+    <nav class="fcol" aria-label="Product"><b>Product</b>
+      <a href="features.html">Features</a><a href="code-lab.html">Code Lab</a><a href="integrity.html">Integrity</a><a href="community.html">Community</a><a href="download.html">Download</a>
+    </nav>
+    <nav class="fcol" aria-label="For"><b>For</b>
+      <a href="for-students.html">Students</a><a href="for-professors.html">Professors</a><a href="faq.html">FAQ</a><a href="https://github.com/sidharth974/turnin">GitHub</a>
+    </nav>
+    <nav class="fcol" aria-label="Legal"><b>Company</b>
+      <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="security.html">Security</a><a href="mailto:privacy@example.invalid">Contact</a>
     </nav>
   </div>
   <p class="foot-bottom"><span>&copy; 2026 Turnin</span><span>Integrity tools flag. Professors decide. Students can respond.</span></p>

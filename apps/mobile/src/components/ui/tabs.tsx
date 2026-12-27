@@ -17,28 +17,28 @@ function TabButton({ label, count, active, onPress }: { label: string; count?: n
       accessibilityState={{ selected: active }}
       onPress={onPress}
       {...handlers}
-      style={{ minHeight: 48, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 6, backgroundColor: hovered && !active ? colors.surface2 : 'transparent', borderTopLeftRadius: 8, borderTopRightRadius: 8 }}>
-      <Text size={14.5} weight={active ? 'semibold' : 'medium'} style={{ color: active ? colors.accentInk : colors.muted }} numberOfLines={1}>
+      style={{ minHeight: 44, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 6 }}>
+      <Text size={14} weight="medium" style={{ color: active ? colors.text : hovered ? colors.text2 : colors.muted }} numberOfLines={1}>
         {label}
       </Text>
       {count ? (
-        <Text size={12} weight="semibold" style={{ color: active ? colors.accentInk : colors.muted }}>
+        <Text size={12} weight="medium" style={{ color: colors.muted }}>
           {count}
         </Text>
       ) : null}
-      <View style={{ position: 'absolute', left: 10, right: 10, bottom: 0, height: 3, borderTopLeftRadius: 3, borderTopRightRadius: 3, backgroundColor: active ? colors.accentInk : 'transparent' }} />
+      <View style={{ position: 'absolute', left: 14, right: 14, bottom: -1, height: 1.5, backgroundColor: active ? colors.text : 'transparent' }} />
     </Pressable>
   );
 }
 
 /**
- * Plain underlined text tabs (course page: Stream, Assignments, People...). Scrolls sideways when it does not fit,
- * with a hairline under the whole row. Controlled: `value` + `onChange`.
+ * Plain text tabs with a thin underline on the active one (course page: Stream, Assignments, People...). Scrolls sideways
+ * when it does not fit, with a hairline under the whole row. Controlled: `value` + `onChange`.
  */
 export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: readonly TabItem<T>[]; value: T; onChange: (k: T) => void }) {
   const { colors } = useTheme();
   return (
-    <View accessibilityRole="tablist" style={{ borderBottomWidth: HAIRLINE, borderBottomColor: colors.border }}>
+    <View accessibilityRole="tablist" style={{ borderBottomWidth: HAIRLINE, borderBottomColor: colors.divider }}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
         {tabs.map((t) => (
           <TabButton key={t.key} label={t.label} count={t.count} active={t.key === value} onPress={() => onChange(t.key)} />

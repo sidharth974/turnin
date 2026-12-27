@@ -22,15 +22,15 @@ export function QuizPanel({ questions, loading, error, onRetry, draft, editable 
   if (questions.length === 0) return <EmptyState title="No questions yet" message="Your professor has not added questions to this quiz." />;
   const done = answeredCount(questions, draft.quiz as Record<string, QuizAnswer>);
   return (
-    <View style={{ gap: 20 }}>
+    <View style={{ gap: 24 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-        <ProgressRing progress={done / questions.length} size={52} stroke={6} label="Questions answered">
-          <Text size={13} weight="bold">
+        <ProgressRing progress={done / questions.length} size={44} stroke={3} label="Questions answered">
+          <Text size={12} weight="medium">
             {done}/{questions.length}
           </Text>
         </ProgressRing>
         <View style={{ flex: 1, gap: 4 }}>
-          <Text size={15} weight="semibold">
+          <Text variant="rowTitle">
             {done === questions.length ? 'All answered' : `${questions.length - done} left`}
           </Text>
           {editable ? <SaveIndicator status={draft.status} savedAt={draft.savedAt} error={draft.error} /> : null}
@@ -41,7 +41,7 @@ export function QuizPanel({ questions, loading, error, onRetry, draft, editable 
         return (
           <View key={q.id} style={{ gap: 10, paddingTop: i > 0 ? 8 : 0, borderTopWidth: i > 0 ? HAIRLINE : 0, borderTopColor: colors.border }} accessibilityLabel={`Question ${i + 1} of ${questions.length}`}>
             <View style={{ flexDirection: 'row', gap: 8 }}>
-              <Text size={15.5} weight="semibold" style={{ flex: 1 }}>
+              <Text variant="rowTitle" style={{ flex: 1 }}>
                 {i + 1}. {q.prompt}
               </Text>
               <Text variant="caption" color="muted">
@@ -75,8 +75,8 @@ export function QuizPanel({ questions, loading, error, onRetry, draft, editable 
                           draft.setAnswer(q.id, next.length ? next : null);
                         }
                       }}
-                      style={{ minHeight: TOUCH, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, borderRadius: radius.field, backgroundColor: on ? colors.accentSoft : colors.surface2 }}>
-                      <Icon size={20} color={on ? colors.accentInk : colors.muted} strokeWidth={1.9} />
+                      style={{ minHeight: TOUCH, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, borderRadius: radius.field, backgroundColor: on ? colors.surface2 : 'transparent', borderWidth: HAIRLINE, borderColor: on ? colors.text : colors.border }}>
+                      <Icon size={16} color={on ? colors.text : colors.muted} strokeWidth={1.5} />
                       <Text size={15} style={{ flex: 1 }}>
                         {opt}
                       </Text>

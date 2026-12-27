@@ -201,7 +201,6 @@ export function GroupScreen() {
           ) : (
             <Button label="Join group" icon={Users} onPress={() => setJoining(true)} />
           )}
-          <Button label="Read the rules" variant="secondary" icon={ScrollText} onPress={() => setRules(true)} />
         </View>
       </View>
       <TransparencyNote compact />

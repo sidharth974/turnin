@@ -69,7 +69,7 @@ function StudentForm({ ctx, requests, submissionId }: { ctx: RegradeContext; req
         <Section title="Your open request">
           <View style={{ paddingHorizontal: 16, paddingVertical: 12, gap: 10 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-              <Text size={13} weight="semibold">
+              <Text size={13} weight="medium">
                 Sent {dateTimeLabel(open.created_at)}
               </Text>
               <WindowBadge endsAt={end} />
@@ -83,7 +83,7 @@ function StudentForm({ ctx, requests, submissionId }: { ctx: RegradeContext; req
         </Section>
       ) : win.state === 'closed' || blocked ? (
         <Card style={{ gap: 6 }}>
-          <Text size={15} weight="semibold" accessibilityRole="header">
+          <Text size={15} weight="medium" accessibilityRole="header">
             The regrade window has closed
           </Text>
           <Text variant="meta" color="muted">

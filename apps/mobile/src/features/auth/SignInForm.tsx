@@ -3,7 +3,7 @@ import { ChevronDown, Mail, Phone } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { Button } from '@/components/ui/primitives';
+import { Button, HAIRLINE } from '@/components/ui/primitives';
 import { Segmented, TextField } from '@/components/ui/forms';
 import { Sheet, SheetAction } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
@@ -122,12 +122,12 @@ export function SignInForm() {
         <Button label="Verify and continue" full loading={busy === 'verify'} disabled={code.length < 6} onPress={() => void verify()} />
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           <Pressable accessibilityRole="button" onPress={() => { setStep('enter'); setError(null); }} style={{ minHeight: TOUCH, justifyContent: 'center' }}>
-            <Text size={14} weight="semibold" color="accentInk">
+            <Text size={14} weight="medium" color="text2">
               {method === 'email' ? 'Change email' : 'Change number'}
             </Text>
           </Pressable>
           <Pressable accessibilityRole="button" disabled={cooldown > 0 || !!busy} onPress={() => void send()} style={{ minHeight: TOUCH, justifyContent: 'center', opacity: cooldown > 0 ? 0.6 : 1 }}>
-            <Text size={14} weight="semibold" color="accentInk">
+            <Text size={14} weight="medium" color="text2">
               {cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend code'}
             </Text>
           </Pressable>
@@ -137,7 +137,7 @@ export function SignInForm() {
   }
 
   return (
-    <View style={{ gap: 16 }}>
+    <View style={{ gap: 20 }}>
       <Segmented
         accessibilityLabel="Sign in method"
         value={method}
@@ -181,10 +181,10 @@ export function SignInForm() {
           onSubmitEditing={() => void send()}
           trailing={
             <Pressable accessibilityRole="button" accessibilityLabel={`Country code ${country.dial}, change`} onPress={() => setPicker(true)} style={{ flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: TOUCH, paddingLeft: 8 }}>
-              <Text size={15} weight="semibold">
+              <Text size={14} weight="medium">
                 {country.dial}
               </Text>
-              <ChevronDown size={16} color={colors.muted} strokeWidth={2} />
+              <ChevronDown size={14} color={colors.muted} strokeWidth={1.5} />
             </Pressable>
           }
         />
@@ -192,11 +192,11 @@ export function SignInForm() {
       <Button label="Send code" full loading={busy === 'send'} disabled={disabled} onPress={() => void send()} />
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-        <View style={{ flex: 1, height: 1, backgroundColor: colors.border }} />
+        <View style={{ flex: 1, height: HAIRLINE, backgroundColor: colors.divider }} />
         <Text variant="caption" color="muted">
           or
         </Text>
-        <View style={{ flex: 1, height: 1, backgroundColor: colors.border }} />
+        <View style={{ flex: 1, height: HAIRLINE, backgroundColor: colors.divider }} />
       </View>
 
       <Button label="Continue with Google" variant="secondary" full loading={busy === 'google'} disabled={disabled} onPress={() => void oauth('google')} />
@@ -206,7 +206,7 @@ export function SignInForm() {
             buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
             buttonStyle={name === 'dark' ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
             cornerRadius={radius.pill}
-            style={{ height: TOUCH + 4 }}
+            style={{ height: TOUCH }}
             onPress={() => (disabled ? undefined : void oauth('apple'))}
           />
         </View>

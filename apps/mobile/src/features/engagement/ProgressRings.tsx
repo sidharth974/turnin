@@ -6,7 +6,6 @@ import { ProgressRing } from '@/components/ui/progress-ring';
 import { Text } from '@/components/ui/text';
 import { useEngagementProgress, useEngagementStats } from '@/lib/api/engagement';
 import { ringSpecs } from '@/lib/engagement';
-import { useTheme } from '@/theme/theme-provider';
 import { radius } from '@/theme/tokens';
 
 /**
@@ -15,8 +14,7 @@ import { radius } from '@/theme/tokens';
  * `v_course_progress` (progress = mean over your courses). Renders nothing when there is no data at all.
  */
 export function ProgressRings({ onTimeRate, avgScorePct, progress }: { onTimeRate?: number | null; avgScorePct?: number | null; progress?: number | null }) {
-  const { colors } = useTheme();
-  const needStats = onTimeRate === undefined || avgScorePct === undefined;
+    const needStats = onTimeRate === undefined || avgScorePct === undefined;
   const stats = useEngagementStats(needStats);
   const prog = useEngagementProgress(progress === undefined);
   if ((needStats && stats.isLoading) || (progress === undefined && prog.isLoading)) return <Skeleton height={132} round={radius.card} />;
@@ -28,13 +26,12 @@ export function ProgressRings({ onTimeRate, avgScorePct, progress }: { onTimeRat
     progress: meanProgress,
   });
   if (needStats && !stats.data && meanProgress == null) return null;
-  const color = { on_time: colors.status.submitted, score: colors.status.graded, progress: colors.accent };
   return (
-    <Card style={{ flexDirection: 'row', justifyContent: 'space-around', gap: 8 }} accessibilityLabel={specs.map((s) => `${s.label} ${s.display}`).join(', ')}>
+    <Card variant="flat" style={{ flexDirection: 'row', justifyContent: 'space-around', gap: 8, paddingHorizontal: 0 }} accessibilityLabel={specs.map((s) => `${s.label} ${s.display}`).join(', ')}>
       {specs.map((s) => (
         <View key={s.key} style={{ alignItems: 'center', gap: 8 }}>
-          <ProgressRing progress={s.value} size={72} stroke={8} color={color[s.key]} label={`${s.label} ${s.display}`}>
-            <Text size={15} weight="bold">
+          <ProgressRing progress={s.value} size={72} stroke={3} label={`${s.label} ${s.display}`}>
+            <Text size={15} weight="medium">
               {s.display}
             </Text>
           </ProgressRing>

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Platform, TextInput, View } from 'react-native';
 
 import { FilePickerRow } from '@/components/ui/file-picker-row';
+import { HAIRLINE } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { SaveIndicator } from '@/features/student/SaveIndicator';
 import type { useAnswerDraft } from '@/features/student/useAnswerDraft';
@@ -68,7 +69,7 @@ export function WrittenPanel({ assignment, draft, uploader, editable, submitted 
       <View style={{ gap: 16 }}>
         {draft.text.trim() ? (
           <View style={{ gap: 6 }}>
-            <Text size={13} weight="semibold" color="muted">
+            <Text size={13} weight="medium" color="muted">
               {isFile ? 'Note to your professor' : 'Your answer'} · {words} word{words === 1 ? '' : 's'}
             </Text>
             <Text variant="body" selectable>
@@ -84,7 +85,7 @@ export function WrittenPanel({ assignment, draft, uploader, editable, submitted 
     <View style={{ gap: 14 }}>
       {(
         <View style={{ gap: 6 }}>
-          <Text size={13} weight="semibold" color="text2">
+          <Text size={13} weight="medium" color="text2">
             {isFile ? 'Note to your professor (optional)' : 'Your answer'}
             {!isFile && s.require_text ? ' *' : ''}
           </Text>
@@ -101,7 +102,7 @@ export function WrittenPanel({ assignment, draft, uploader, editable, submitted 
             placeholderTextColor={colors.muted}
             accessibilityLabel={isFile ? 'Note to your professor' : 'Your answer'}
             style={[
-              { minHeight: isFile ? 96 : 280, paddingHorizontal: 14, paddingVertical: 12, borderRadius: radius.field, backgroundColor: colors.surface2, color: colors.text, fontFamily: fonts.regular, fontSize: 16, lineHeight: 24 },
+              { minHeight: isFile ? 96 : 280, paddingHorizontal: 14, paddingVertical: 12, borderRadius: radius.field, backgroundColor: colors.surface2, borderWidth: HAIRLINE, borderColor: colors.border, color: colors.text, fontFamily: fonts.regular, fontSize: 15, lineHeight: 22 },
               Platform.OS === 'web' ? ({ outlineStyle: 'none', resize: 'vertical' } as object) : null,
             ]}
           />

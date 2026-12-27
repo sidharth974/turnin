@@ -2,6 +2,7 @@ import { Clock, Globe, Lock } from 'lucide-react-native';
 import { View } from 'react-native';
 
 import { Badge, Chip } from '@/components/ui/primitives';
+import { QuietText } from '@/features/coursework/QuietStatus';
 import { Row } from '@/components/ui/layout';
 import { Text } from '@/components/ui/text';
 import type { DoubtRow } from '@/lib/api/doubts';
@@ -9,10 +10,9 @@ import { DOUBT_STATUS_LABEL, slaInfo, type DoubtStatus } from '@/lib/doubts';
 import { plural, relativeTime } from '@/lib/format';
 import { useNow } from '@/lib/use-now';
 
-const STATUS_TONE: Record<DoubtStatus, 'warn' | 'accent' | 'ok'> = { open: 'warn', answered: 'accent', resolved: 'ok' };
 
 export function DoubtStatusBadge({ status }: { status: DoubtStatus }) {
-  return <Badge label={DOUBT_STATUS_LABEL[status]} tone={STATUS_TONE[status]} />;
+  return <QuietText label={DOUBT_STATUS_LABEL[status]} tone={status === 'open' ? 'warn' : 'muted'} dot={status === 'open'} />;
 }
 
 /** Live SLA badge; renders nothing when there is no SLA information. Overdue reads clearly as text, not just colour. */

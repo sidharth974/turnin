@@ -11,7 +11,7 @@ import { confirm } from '@/components/ui/dialog';
 import { ErrorState, Skeleton } from '@/components/ui/feedback';
 import { TextArea } from '@/components/ui/forms';
 import { ScreenScaffold, Section, Row } from '@/components/ui/layout';
-import { Badge, Button, Chip, Note } from '@/components/ui/primitives';
+import { Badge, Button, Chip, Note , HAIRLINE } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { dateTimeLabel } from '@/lib/format';
 import { errorMessage } from '@/lib/errors';
@@ -32,8 +32,8 @@ const OUTCOMES: CaseOutcome[] = ['cleared', 'warning', 'penalty', 'referred'];
 function Block({ title, children }: { title: string; children: string }) {
   const { colors } = useTheme();
   return (
-    <View style={{ gap: 4, borderLeftWidth: 3, borderLeftColor: colors.border, paddingLeft: space.md }}>
-      <Text variant="caption" weight="semibold" color="muted">{title}</Text>
+    <View style={{ gap: 4, borderLeftWidth: HAIRLINE, borderLeftColor: colors.border, paddingLeft: space.md }}>
+      <Text variant="caption" weight="medium" color="muted">{title}</Text>
       <Text selectable color="text2">{children}</Text>
     </View>
   );

@@ -22,7 +22,7 @@ export function QuizBuilder({ questions, onChange, error }: { questions: DraftQu
       {questions.map((q, i) => (
         <View key={q.key} style={{ borderTopWidth: HAIRLINE, borderTopColor: colors.border, paddingTop: 14, gap: 10 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-            <Text size={14} weight="semibold" style={{ flex: 1 }}>
+            <Text variant="rowTitle" style={{ flex: 1 }}>
               Question {i + 1}
             </Text>
             <IconButton icon={ArrowUp} label={`Move question ${i + 1} up`} disabled={i === 0} onPress={() => onChange(moveItem(questions, i, i - 1))} />
@@ -35,7 +35,7 @@ export function QuizBuilder({ questions, onChange, error }: { questions: DraftQu
             <TextArea label="Accepted answers" hint="One per line. Matching ignores case and extra spaces." value={typeof q.answer === 'string' ? q.answer : ''} onChangeText={(v) => set(i, { answer: v })} minLines={2} />
           ) : (
             <View style={{ gap: 8 }}>
-              <Text size={13} weight="semibold" color="text2">
+              <Text size={13} weight="medium" color="text2">
                 Options (tap the mark to set the correct {q.kind === 'mcq' ? 'one' : 'ones'})
               </Text>
               {q.options.map((o, oi) => {
@@ -55,7 +55,7 @@ export function QuizBuilder({ questions, onChange, error }: { questions: DraftQu
                         }
                       }}
                       style={{ width: TOUCH, height: TOUCH, alignItems: 'center', justifyContent: 'center' }}>
-                      <Icon size={22} color={on ? colors.ok : colors.muted} strokeWidth={2} />
+                      <Icon size={16} color={on ? colors.ok : colors.muted} strokeWidth={1.5} />
                     </Pressable>
                     <TextField style={{ flex: 1 }} accessibilityLabel={`Option ${oi + 1}`} value={o} onChangeText={(v) => set(i, { options: q.options.map((x, k) => (k === oi ? v : x)) })} placeholder={`Option ${oi + 1}`} />
                     <IconButton

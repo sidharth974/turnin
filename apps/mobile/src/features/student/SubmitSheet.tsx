@@ -25,8 +25,8 @@ export function SubmitSheet({ visible, onClose, onConfirm, busy, title, lines, w
           ))}
         </View>
         {late.late ? (
-          <View accessibilityRole="alert" style={{ flexDirection: 'row', gap: 10, backgroundColor: `${colors.warn}1F`, borderRadius: radius.field, padding: 12 }}>
-            <Clock size={18} color={colors.warn} strokeWidth={2} />
+          <View accessibilityRole="alert" style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+            <Clock size={16} color={colors.warn} strokeWidth={1.5} />
             <Text variant="meta" color="text" style={{ flex: 1 }}>
               {late.blocked ? 'The deadline has passed and late work may not be accepted.' : `This will be marked late (${late.days} day${late.days === 1 ? '' : 's'})${late.pct ? ` with a ${late.pct}% penalty` : ''}.`}
             </Text>
@@ -34,7 +34,7 @@ export function SubmitSheet({ visible, onClose, onConfirm, busy, title, lines, w
         ) : null}
         {(warnings ?? []).map((w) => (
           <View key={w} style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
-            <CircleAlert size={16} color={colors.warn} strokeWidth={2} />
+            <CircleAlert size={16} color={colors.warn} strokeWidth={1.5} />
             <Text variant="meta" color="text2" style={{ flex: 1 }}>
               {w}
             </Text>

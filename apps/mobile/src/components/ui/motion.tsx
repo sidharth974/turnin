@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Animated, Easing, Platform, Pressable, type StyleProp, type ViewStyle } from 'react-native';
 
+import { motion } from '@/theme/tokens';
+
 /**
- * Motion kit. Principles: anticipation + squash (press in), follow-through (spring on release), ease in/out,
- * staging (stagger). Everything respects the OS "reduce motion" setting (`useReducedMotion`).
+ * Motion kit (design v3, ElevenLabs-calm): fade + rise 10 px over 450 ms with cubic-bezier(.22,1,.36,1), 60 ms stagger,
+ * 150 ms press scale .98. No springs or bounce. Everything respects the OS "reduce motion" setting (`useReducedMotion`).
  */
+export const EASE = Easing.bezier(motion.ease[0], motion.ease[1], motion.ease[2], motion.ease[3]);
 
 /** react-native-web has no native animation driver: asking for it only prints warnings. */
 export const USE_NATIVE_DRIVER = Platform.OS !== 'web';
@@ -48,22 +51,23 @@ export function useHover() {
   return { hovered, handlers };
 }
 
-/** Press feedback: squash on touch down, springy release. Pair with `APressable`. */
-export function useSquish(depth = 0.96) {
+/** Press feedback: 150 ms scale to .98 and back (no spring). Pair with `APressable`. `depth` is clamped to the subtle range. */
+export function useSquish(depth = motion.pressScale) {
   const reduce = useReducedMotion();
   const [scale] = useState(() => new Animated.Value(1));
+  const to = Math.max(depth, 0.97);
   const onPressIn = useCallback(() => {
     if (reduce) return;
-    Animated.timing(scale, { toValue: depth, duration: 80, easing: Easing.out(Easing.quad), useNativeDriver: USE_NATIVE_DRIVER }).start();
-  }, [scale, depth, reduce]);
+    Animated.timing(scale, { toValue: to, duration: motion.press, easing: EASE, useNativeDriver: USE_NATIVE_DRIVER }).start();
+  }, [scale, to, reduce]);
   const onPressOut = useCallback(() => {
     if (reduce) return;
-    Animated.spring(scale, { toValue: 1, friction: 3.5, tension: 260, useNativeDriver: USE_NATIVE_DRIVER }).start();
+    Animated.timing(scale, { toValue: 1, duration: motion.press, easing: EASE, useNativeDriver: USE_NATIVE_DRIVER }).start();
   }, [scale, reduce]);
   return { scale, onPressIn, onPressOut };
 }
 
-/** Squash-and-stretch whenever `trigger` becomes truthy / changes (e.g. submission accepted). Spread into a transform. */
+/** A very small scale pulse whenever `trigger` becomes truthy / changes (e.g. submission accepted). Spread into a transform. */
 export function useBump(trigger: unknown) {
   const reduce = useReducedMotion();
   const [x] = useState(() => new Animated.Value(1));
@@ -72,19 +76,19 @@ export function useBump(trigger: unknown) {
     if (!trigger || reduce) return;
     Animated.sequence([
       Animated.parallel([
-        Animated.timing(x, { toValue: 1.05, duration: 90, useNativeDriver: USE_NATIVE_DRIVER }),
-        Animated.timing(y, { toValue: 0.9, duration: 90, useNativeDriver: USE_NATIVE_DRIVER }),
+        Animated.timing(x, { toValue: 1.02, duration: 160, easing: EASE, useNativeDriver: USE_NATIVE_DRIVER }),
+        Animated.timing(y, { toValue: 1.02, duration: 160, easing: EASE, useNativeDriver: USE_NATIVE_DRIVER }),
       ]),
       Animated.parallel([
-        Animated.spring(x, { toValue: 1, friction: 4, tension: 200, useNativeDriver: USE_NATIVE_DRIVER }),
-        Animated.spring(y, { toValue: 1, friction: 4, tension: 200, useNativeDriver: USE_NATIVE_DRIVER }),
+        Animated.timing(x, { toValue: 1, duration: 260, easing: EASE, useNativeDriver: USE_NATIVE_DRIVER }),
+        Animated.timing(y, { toValue: 1, duration: 260, easing: EASE, useNativeDriver: USE_NATIVE_DRIVER }),
       ]),
     ]).start();
   }, [trigger, x, y, reduce]);
   return { scaleX: x, scaleY: y };
 }
 
-/** Fades and rises into place; stagger with `index` (max 6 steps of 70 ms) to lead the eye down a list. */
+/** Fades and rises 10 px into place over 450 ms; stagger with `index` (60 ms steps, max 8) to lead the eye down a page. */
 export function FadeRise({ index = 0, children, style }: { index?: number; children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const reduce = useReducedMotion();
   const [t] = useState(() => new Animated.Value(0));
@@ -93,10 +97,10 @@ export function FadeRise({ index = 0, children, style }: { index?: number; child
       t.setValue(1);
       return;
     }
-    Animated.timing(t, { toValue: 1, duration: 480, delay: Math.min(index, 6) * 70, easing: Easing.bezier(0.2, 0.8, 0.2, 1), useNativeDriver: USE_NATIVE_DRIVER }).start();
+    Animated.timing(t, { toValue: 1, duration: motion.enter, delay: Math.min(index, motion.maxStagger) * motion.stagger, easing: EASE, useNativeDriver: USE_NATIVE_DRIVER }).start();
   }, [t, index, reduce]);
   return (
-    <Animated.View style={[style, { opacity: t, transform: [{ translateY: t.interpolate({ inputRange: [0, 1], outputRange: [16, 0] }) }] }]}>
+    <Animated.View style={[style, { opacity: t, transform: [{ translateY: t.interpolate({ inputRange: [0, 1], outputRange: [motion.rise, 0] }) }] }]}>
       {children}
     </Animated.View>
   );

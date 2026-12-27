@@ -30,7 +30,7 @@ export function GradeContextCard({ ctx }: { ctx: RegradeContext }) {
   return (
     <Card style={{ gap: 12 }}>
       <View style={{ gap: 2 }}>
-        <Text size={12} weight="semibold" color="muted">
+        <Text size={12} weight="medium" color="muted">
           {[a?.course_code, 'Graded work'].filter(Boolean).join(' · ')}
         </Text>
         <Text variant="section" accessibilityRole="header">
@@ -44,7 +44,7 @@ export function GradeContextCard({ ctx }: { ctx: RegradeContext }) {
         ) : null}
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
-        <Text size={34} weight="bold" accessibilityLabel={`Score ${formatScore(s.score, a?.points)}`}>
+        <Text size={32} weight="light" accessibilityLabel={`Score ${formatScore(s.score, a?.points)}`}>
           {formatScore(s.score, a?.points)}
         </Text>
         {s.grade_published_at ? (
@@ -60,7 +60,7 @@ export function GradeContextCard({ ctx }: { ctx: RegradeContext }) {
               <Text size={14} color="text2" style={{ flex: 1 }}>
                 {l.label}
               </Text>
-              <Text size={14} weight="semibold">
+              <Text size={14} weight="medium">
                 {l.got == null ? '-' : l.got}/{l.max}
               </Text>
             </View>
@@ -69,7 +69,7 @@ export function GradeContextCard({ ctx }: { ctx: RegradeContext }) {
       ) : null}
       {s.feedback ? (
         <View style={{ gap: 4 }}>
-          <Text size={13} weight="semibold" color="text2">
+          <Text size={13} weight="medium" color="text2">
             Feedback
           </Text>
           <Markdownish text={s.feedback} />
@@ -85,7 +85,7 @@ export function RegradeEntry({ r, showStudent }: { r: RegradeRow; showStudent?: 
     <Card style={{ gap: 8 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, justifyContent: 'space-between' }}>
         <View style={{ flex: 1 }}>
-          <Text size={13} weight="semibold">
+          <Text size={13} weight="medium">
             {showStudent && r.student_name ? `${r.student_name} · ` : ''}
             Requested {dateTimeLabel(r.created_at)}
           </Text>
@@ -95,13 +95,13 @@ export function RegradeEntry({ r, showStudent }: { r: RegradeRow; showStudent?: 
         </View>
         <RegradeStatusBadge status={r.status} />
       </View>
-      <Text size={13} weight="semibold" color="text2">
+      <Text size={13} weight="medium" color="text2">
         Reason
       </Text>
       <Markdownish text={r.reason} />
       {r.response ? (
         <View style={{ gap: 4 }}>
-          <Text size={13} weight="semibold" color="text2">
+          <Text size={13} weight="medium" color="text2">
             Professor&apos;s response{r.decided_at ? ` · ${dateTimeLabel(r.decided_at)}` : ''}
           </Text>
           <Markdownish text={r.response} />

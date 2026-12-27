@@ -5,7 +5,7 @@ import { View } from 'react-native';
 
 import { confirm } from '@/components/ui/dialog';
 import { EmptyState, ErrorState, Skeleton } from '@/components/ui/feedback';
-import { Row, ScreenScaffold, Section, SectionHeader, useBreakpoint } from '@/components/ui/layout';
+import { Row, ScreenScaffold, Section } from '@/components/ui/layout';
 import { Tabs } from '@/components/ui/tabs';
 import { Markdownish } from '@/components/ui/markdownish';
 import { Button, IconButton } from '@/components/ui/primitives';
@@ -39,7 +39,6 @@ export function ProfessorAssignmentScreen() {
   const del = useDeleteAssignment();
   const dup = useDuplicateAssignment();
   const pubGrades = usePublishGrades();
-  const { isWide } = useBreakpoint();
   const [tab, setTab] = useState<Tab>('submissions');
   const [menu, setMenu] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -126,7 +125,8 @@ export function ProfessorAssignmentScreen() {
       title={a.title}
       subtitle={`${a.course_code} · ${KIND_LABEL[a.kind]} · ${a.points} pts`}
       back
-      width="wide"
+      width="reading"
+      gap={40}
       onRefresh={() => {
         void aq.refetch();
         void subs.refetch();
@@ -145,20 +145,8 @@ export function ProfessorAssignmentScreen() {
         </View>
       ) : null}
       {a.status === 'scheduled' ? <Text variant="meta" color="muted">Scheduled to publish {a.publish_at ? dateTimeLabel(a.publish_at) : 'soon'}.</Text> : null}
-      {isWide ? (
-        <View style={{ flexDirection: 'row', gap: 40, alignItems: 'flex-start' }}>
-          <View style={{ flex: 1.5, minWidth: 0, gap: 16 }}>
-            <SectionHeader title="Submissions" count={a.submitted_count ?? undefined} />
-            {submissionsPane}
-          </View>
-          <View style={{ flex: 1, minWidth: 0 }}>{overview}</View>
-        </View>
-      ) : (
-        <>
-          <Tabs<Tab> tabs={[{ key: 'submissions', label: 'Submissions', count: a.submitted_count ?? undefined }, { key: 'overview', label: 'Overview' }]} value={tab} onChange={setTab} />
-          {tab === 'submissions' ? submissionsPane : overview}
-        </>
-      )}
+      <Tabs<Tab> tabs={[{ key: 'submissions', label: 'Submissions', count: a.submitted_count ?? undefined }, { key: 'overview', label: 'Overview' }]} value={tab} onChange={setTab} />
+      {tab === 'submissions' ? submissionsPane : overview}
       <Sheet visible={menu} onClose={() => setMenu(false)} title="Assignment">
         <SheetAction label="Edit" icon={Pencil} onPress={() => { setMenu(false); setEditing(true); }} />
         <SheetAction label="Duplicate" icon={Copy} onPress={() => void run(async () => { const nid = await dup.mutateAsync(a); router.replace({ pathname: '/assignment/[id]', params: { id: nid } }); }, 'Copy created as a draft')} />

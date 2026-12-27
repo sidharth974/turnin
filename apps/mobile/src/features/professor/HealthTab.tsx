@@ -1,8 +1,7 @@
-import { TriangleAlert } from 'lucide-react-native';
 
 import { EmptyState, QueryBoundary, SkeletonRows } from '@/components/ui/feedback';
 import { Row, Section } from '@/components/ui/layout';
-import { Badge } from '@/components/ui/primitives';
+import { QuietText } from '@/features/coursework/QuietStatus';
 import { useClassHealth } from '@/lib/api/grading';
 import { relativeTime } from '@/lib/format';
 
@@ -20,7 +19,7 @@ export function HealthTab({ courseId }: { courseId: string }) {
                 avatar={{ name: r.student_name }}
                 title={r.student_name}
                 secondary={`${r.submitted} in · ${r.missing} missing · ${r.late} late${r.avg_score_pct != null ? ` · avg ${Math.round(r.avg_score_pct)}%` : ''}${r.last_active_at ? ` · active ${relativeTime(r.last_active_at)}` : ''}`}
-                trailing={r.at_risk ? <Badge label="At risk" tone="danger" icon={TriangleAlert} /> : undefined}
+                trailing={r.at_risk ? <QuietText label="At risk" tone="danger" dot /> : undefined}
               />
             ))}
           </Section>

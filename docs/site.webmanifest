@@ -4,8 +4,8 @@
   "description": "Assignments, handed in calmly.",
   "start_url": "/turnin/",
   "display": "browser",
-  "background_color": "#F7F3EA",
-  "theme_color": "#3F4BD8",
+  "background_color": "#FDFCFC",
+  "theme_color": "#FDFCFC",
   "icons": [
     {
       "src": "assets/icon-192.png",

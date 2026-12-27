@@ -90,11 +90,11 @@ function report(chars: number, via: BlockVia) {
 
 // ------------------------------------------------------------------------------------------------ editor
 const highlight = HighlightStyle.define([
-  { tag: [t.keyword, t.controlKeyword, t.operatorKeyword, t.definitionKeyword, t.moduleKeyword, t.modifier], color: 'var(--syn-keyword)', fontWeight: '600' },
+  { tag: [t.keyword, t.controlKeyword, t.operatorKeyword, t.definitionKeyword, t.moduleKeyword, t.modifier], color: 'var(--syn-keyword)' },
   { tag: [t.string, t.special(t.string), t.regexp, t.character], color: 'var(--syn-string)' },
   { tag: [t.number, t.bool, t.null, t.atom, t.literal], color: 'var(--syn-number)' },
-  { tag: [t.comment, t.lineComment, t.blockComment, t.docComment], color: 'var(--syn-comment)', fontStyle: 'italic' },
-  { tag: [t.function(t.variableName), t.function(t.propertyName), t.definition(t.function(t.variableName)), t.labelName], color: 'var(--syn-fn)', fontWeight: '600' },
+  { tag: [t.comment, t.lineComment, t.blockComment, t.docComment], color: 'var(--syn-comment)' },
+  { tag: [t.function(t.variableName), t.function(t.propertyName), t.definition(t.function(t.variableName)), t.labelName], color: 'var(--syn-fn)' },
   { tag: [t.typeName, t.className, t.namespace, t.annotation], color: 'var(--syn-type)' },
   { tag: [t.operator, t.punctuation, t.separator], color: 'var(--syn-op)' },
   { tag: t.invalid, color: 'var(--danger)' },
