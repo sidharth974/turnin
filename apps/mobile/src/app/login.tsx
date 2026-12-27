@@ -25,7 +25,7 @@ export default function LoginScreen() {
               Turn in your work, calmly.
             </Text>
             <Text variant="body" color="muted">
-              Sign in with your college email or phone. Your professor adds you to the class roster; your courses appear automatically.
+              Sign in with your email or phone. Your professor or tutor adds you to the class roster; your courses appear automatically.
             </Text>
           </View>
         </FadeRise>
