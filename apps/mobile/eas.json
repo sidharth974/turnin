@@ -8,18 +8,27 @@
       "developmentClient": true,
       "distribution": "internal",
       "channel": "development",
-      "environment": "development"
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://hwkpcpuuousphqzsxjdg.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_juSRATurjLbP3VHwSo1CKA_g34D5bh1"
+      }
     },
     "preview": {
       "distribution": "internal",
       "autoIncrement": true,
       "channel": "preview",
-      "environment": "preview"
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://hwkpcpuuousphqzsxjdg.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_juSRATurjLbP3VHwSo1CKA_g34D5bh1"
+      }
     },
     "production": {
       "autoIncrement": true,
       "channel": "production",
-      "environment": "production"
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://hwkpcpuuousphqzsxjdg.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_juSRATurjLbP3VHwSo1CKA_g34D5bh1"
+      }
     }
   },
   "submit": {

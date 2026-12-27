@@ -53,7 +53,7 @@ supabase functions deploy turnin-similarity      --project-ref <ref> --no-verify
 supabase functions deploy turnin-push            --project-ref <ref> --no-verify-jwt
 supabase functions deploy turnin-delete-account  --project-ref <ref> --no-verify-jwt
 ```
-Requirements on the database side: the `turnin` schema is exposed to PostgREST (Settings -> API -> Exposed schemas), `service_role` has privileges on `turnin` tables, and the `turnin_private.*` functions called by the code (`record_code_run`, `finalize_attachment`, `store_similarity`, `effective_cutoff`) are executable by `service_role` only and reachable through PostgREST (add `turnin_private` to the exposed schemas but revoke from `anon`/`authenticated`, or point `_shared/svc.ts` at `turnin.svc_*` wrappers; it is the single place that names them).
+Requirements on the database side (all done by the migrations): the `turnin` schema is exposed to PostgREST (Settings -> API -> Exposed schemas), `service_role` has privileges on `turnin` tables, and the service-only helpers are reached through the `turnin.svc_*` wrappers (`svc_record_code_run`, `svc_finalize_attachment`, `svc_store_similarity`, `svc_effective_cutoff`, `svc_claim_pushes`), executable by `service_role` only. `turnin_private` is never exposed. `_shared/svc.ts` is the single place that names them.
 
 ## Cron
 `turnin_private.tick()` (pg_cron, every minute) calls the functions over pg_net with the shared secret, e.g.

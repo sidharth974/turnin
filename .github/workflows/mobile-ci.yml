@@ -35,5 +35,5 @@ jobs:
         run: npx expo export -p web
         env:
           # Public values only; the build works without them (the login screen then reports missing config).
-          EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
-          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+          EXPO_PUBLIC_SUPABASE_URL: https://hwkpcpuuousphqzsxjdg.supabase.co
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_juSRATurjLbP3VHwSo1CKA_g34D5bh1
