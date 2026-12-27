@@ -65,7 +65,7 @@ export function SignInForm() {
 
   const verify = async (value = code) => {
     if (!target || value.trim().length < 6) {
-      setError('Enter the 6-digit code.');
+      setError('Enter the code from your message.');
       return;
     }
     setError(null);
@@ -108,7 +108,7 @@ export function SignInForm() {
           onChangeText={(v) => {
             const digits = v.replace(/\D/g, '').slice(0, 8);
             setCode(digits);
-            if (digits.length === 6 && !busy) void verify(digits);
+            if (digits.length === 8 && !busy) void verify(digits);   // the project sends 8-digit codes; shorter codes use the button
           }}
           inputMode="numeric"
           keyboardType="number-pad"
