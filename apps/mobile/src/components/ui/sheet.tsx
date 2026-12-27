@@ -78,7 +78,7 @@ export function Sheet({ visible, onClose, title, children }: { visible: boolean;
             }}>
             <View style={{ alignSelf: 'center', width: 36, height: 4, borderRadius: 2, backgroundColor: colors.border, marginTop: 8 }} />
             {title ? (
-              <Text variant="rowTitle" accessibilityRole="header" style={{ paddingHorizontal: 20, paddingTop: 14, paddingBottom: 6 }}>
+              <Text variant="sheetTitle" accessibilityRole="header" style={{ paddingHorizontal: 20, paddingTop: 14, paddingBottom: 6 }}>
                 {title}
               </Text>
             ) : null}

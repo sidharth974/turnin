@@ -5,14 +5,14 @@ import { View } from 'react-native';
 
 import { confirm } from '@/components/ui/dialog';
 import { EmptyState, ErrorState, Skeleton } from '@/components/ui/feedback';
-import { Row, ScreenScaffold, Section } from '@/components/ui/layout';
+import { Row, ScreenScaffold, Section, SectionHeader, useBreakpoint } from '@/components/ui/layout';
+import { Tabs } from '@/components/ui/tabs';
 import { Markdownish } from '@/components/ui/markdownish';
-import { Badge, Button, IconButton } from '@/components/ui/primitives';
+import { Button, IconButton } from '@/components/ui/primitives';
 import { Sheet, SheetAction } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { AttachmentList } from '@/features/coursework/AttachmentList';
 import { StatusBadge } from '@/features/coursework/AssignmentRowItem';
-import { TabStrip } from '@/features/coursework/TabStrip';
 import { AssignmentComposer } from '@/features/professor/AssignmentComposer';
 import { SubmissionsList } from '@/features/professor/SubmissionsList';
 import { useAssignment, useCloseAssignment, useDeleteAssignment, useDuplicateAssignment, usePublishAssignment } from '@/lib/api/assignments';
@@ -20,7 +20,7 @@ import { usePublishGrades, useSubmissions } from '@/lib/api/submissions';
 import { KIND_LABEL } from '@/lib/composer';
 import { errorMessage } from '@/lib/errors';
 import { dateTimeLabel, plural } from '@/lib/format';
-import { latePolicyText, needsGrading } from '@/lib/grading';
+import { latePolicyText } from '@/lib/grading';
 import { unpublishedCount } from '@/lib/review';
 import { useToast } from '@/providers/toast-provider';
 
@@ -39,6 +39,7 @@ export function ProfessorAssignmentScreen() {
   const del = useDeleteAssignment();
   const dup = useDuplicateAssignment();
   const pubGrades = usePublishGrades();
+  const { isWide } = useBreakpoint();
   const [tab, setTab] = useState<Tab>('submissions');
   const [menu, setMenu] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -75,7 +76,6 @@ export function ProfessorAssignmentScreen() {
     }
   };
   const unpub = unpublishedCount(subs.data ?? []);
-  const waiting = needsGrading(a.submitted_count, a.graded_count);
   const publishAll = async () => {
     if (unpub === 0) return toast.show('Every graded submission is already published');
     if (!(await confirm(`Publish ${plural(unpub, 'grade')}?`, 'Students see their score and feedback immediately and are notified.', { confirmLabel: 'Publish all' }))) return;
@@ -96,6 +96,31 @@ export function ProfessorAssignmentScreen() {
     }
   };
   const s = a.settings ?? {};
+  const submissionsPane = (
+    <View style={{ gap: 16 }}>
+      {unpub > 0 ? (
+        <View style={{ alignItems: 'flex-start' }}>
+          <Button label={`Publish ${plural(unpub, 'grade')}`} icon={Upload} variant="secondary" compact onPress={publishAll} loading={pubGrades.isPending} />
+        </View>
+      ) : null}
+      <SubmissionsList assignmentId={a.id} points={a.points} />
+    </View>
+  );
+  const overview = (
+    <View style={{ gap: 24 }}>
+      <Section title="Instructions" card={false}>
+        <Markdownish text={a.instructions || '_No instructions._'} />
+        <AttachmentList items={a.attachments} />
+      </Section>
+      <Section title="Settings">
+        <Row title="Late policy" secondary={latePolicyText(a.late_policy, dateTimeLabel)} />
+        <Row title="Resubmission" secondary={a.allow_resubmit ? 'Students can unsubmit and resubmit before the deadline' : 'Final once submitted'} />
+        {a.kind === 'code' ? <Row title="Code" secondary={`${s.languages?.length ? s.languages.join(', ') : 'any language'} · ${s.time_limit_ms ?? 2000} ms · ${s.memory_mb ?? 256} MB · ${a.visible_tests?.length ?? 0} visible and ${a.hidden_test_count} hidden tests`} /> : null}
+        {a.kind === 'file' || a.kind === 'written' ? <Row title="Files" secondary={`Up to ${s.max_files ?? 0} files, ${s.max_mb ?? 25} MB each${s.allowed_ext?.length ? ` (${s.allowed_ext.join(', ')})` : ''}`} /> : null}
+        {a.rubric && a.rubric.length ? <Row title="Rubric" secondary={a.rubric.map((r) => `${r.label} (${r.points})`).join(', ')} /> : null}
+      </Section>
+    </View>
+  );
   return (
     <ScreenScaffold
       title={a.title}
@@ -108,35 +133,31 @@ export function ProfessorAssignmentScreen() {
       }}
       refreshing={aq.isRefetching}
       right={<IconButton icon={MoreHorizontal} label="Assignment actions" onPress={() => setMenu(true)} />}>
-      <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+      <View style={{ flexDirection: 'row', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
         <StatusBadge status={a.status} />
-        <Badge label={`${a.submitted_count ?? 0}/${a.student_count ?? 0} submitted`} />
-        <Badge label={`${a.graded_count ?? 0} graded`} tone="ok" />
-        {waiting > 0 ? <Badge label={`${waiting} to grade`} tone="accent" /> : null}
-        {a.due_at ? <Badge label={`Due ${dateTimeLabel(a.due_at)}`} /> : null}
+        <Text variant="meta" color="muted" style={{ flexShrink: 1 }}>
+          {[`${a.submitted_count ?? 0}/${a.student_count ?? 0} submitted`, `${a.graded_count ?? 0} graded`, a.due_at ? `Due ${dateTimeLabel(a.due_at)}` : null].filter(Boolean).join(' · ')}
+        </Text>
       </View>
-      {a.status === 'draft' ? <Button label="Publish now" icon={Rocket} loading={publish.isPending} onPress={() => run(() => publish.mutateAsync(a.id), 'Published')} /> : null}
-      {a.status === 'scheduled' ? <Text variant="meta" color="muted">Scheduled to publish {a.publish_at ? dateTimeLabel(a.publish_at) : 'soon'}.</Text> : null}
-      <TabStrip<Tab> tabs={[{ value: 'submissions', label: 'Submissions', count: a.submitted_count ?? undefined }, { value: 'overview', label: 'Overview' }]} value={tab} onChange={setTab} />
-      {tab === 'submissions' ? (
-        <>
-          {unpub > 0 ? <Button label={`Publish ${plural(unpub, 'grade')}`} icon={Upload} variant="secondary" onPress={publishAll} loading={pubGrades.isPending} /> : null}
-          <SubmissionsList assignmentId={a.id} points={a.points} />
-        </>
-      ) : (
-        <View style={{ gap: 16 }}>
-          <Section title="Instructions" card={false}>
-            <Markdownish text={a.instructions || '_No instructions._'} />
-            <AttachmentList items={a.attachments} />
-          </Section>
-          <Section title="Settings">
-            <Row title="Late policy" secondary={latePolicyText(a.late_policy, dateTimeLabel)} />
-            <Row title="Resubmission" secondary={a.allow_resubmit ? 'Students can unsubmit and resubmit before the deadline' : 'Final once submitted'} />
-            {a.kind === 'code' ? <Row title="Code" secondary={`${s.languages?.length ? s.languages.join(', ') : 'any language'} · ${s.time_limit_ms ?? 2000} ms · ${s.memory_mb ?? 256} MB · ${a.visible_tests?.length ?? 0} visible and ${a.hidden_test_count} hidden tests`} /> : null}
-            {a.kind === 'file' || a.kind === 'written' ? <Row title="Files" secondary={`Up to ${s.max_files ?? 0} files, ${s.max_mb ?? 25} MB each${s.allowed_ext?.length ? ` (${s.allowed_ext.join(', ')})` : ''}`} /> : null}
-            {a.rubric && a.rubric.length ? <Row title="Rubric" secondary={a.rubric.map((r) => `${r.label} (${r.points})`).join(', ')} /> : null}
-          </Section>
+      {a.status === 'draft' ? (
+        <View style={{ alignItems: 'flex-start' }}>
+          <Button label="Publish now" icon={Rocket} compact loading={publish.isPending} onPress={() => run(() => publish.mutateAsync(a.id), 'Published')} />
         </View>
+      ) : null}
+      {a.status === 'scheduled' ? <Text variant="meta" color="muted">Scheduled to publish {a.publish_at ? dateTimeLabel(a.publish_at) : 'soon'}.</Text> : null}
+      {isWide ? (
+        <View style={{ flexDirection: 'row', gap: 40, alignItems: 'flex-start' }}>
+          <View style={{ flex: 1.5, minWidth: 0, gap: 16 }}>
+            <SectionHeader title="Submissions" count={a.submitted_count ?? undefined} />
+            {submissionsPane}
+          </View>
+          <View style={{ flex: 1, minWidth: 0 }}>{overview}</View>
+        </View>
+      ) : (
+        <>
+          <Tabs<Tab> tabs={[{ key: 'submissions', label: 'Submissions', count: a.submitted_count ?? undefined }, { key: 'overview', label: 'Overview' }]} value={tab} onChange={setTab} />
+          {tab === 'submissions' ? submissionsPane : overview}
+        </>
       )}
       <Sheet visible={menu} onClose={() => setMenu(false)} title="Assignment">
         <SheetAction label="Edit" icon={Pencil} onPress={() => { setMenu(false); setEditing(true); }} />

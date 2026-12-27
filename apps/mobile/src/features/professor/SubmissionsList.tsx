@@ -6,7 +6,7 @@ import { View } from 'react-native';
 import { EmptyState, QueryBoundary, SkeletonRows } from '@/components/ui/feedback';
 import { SearchField } from '@/components/ui/forms';
 import { Row, Section } from '@/components/ui/layout';
-import { Badge, Button, IconButton } from '@/components/ui/primitives';
+import { Button, IconButton } from '@/components/ui/primitives';
 import { Sheet, SheetAction } from '@/components/ui/sheet';
 import { StatusPill } from '@/components/ui/status-pill';
 import { Text } from '@/components/ui/text';
@@ -56,13 +56,8 @@ export function SubmissionsList({ assignmentId, points }: { assignmentId: string
                   key={s.id}
                   avatar={{ name: s.student_name }}
                   title={s.student_name}
-                  secondary={`${s.roll_no ?? ''}${s.roll_no ? ' · ' : ''}${s.submitted_at ? dateTimeLabel(s.submitted_at) : ''}${s.version > 1 ? ` · v${s.version}` : ''}${s.similarity_max ? ` · ${Math.round(s.similarity_max * 100)}% similar` : ''}`}
-                  trailing={
-                    <View style={{ alignItems: 'flex-end', gap: 4 }}>
-                      <StatusPill status={s.status === 'graded' && !s.grade_published_at ? 'graded' : s.my_status} compact label={s.status === 'graded' && s.score != null ? `${formatScore(s.score, points)}${s.grade_published_at ? '' : ' draft'}` : undefined} />
-                      {s.risk !== 'low' ? <Badge label={`${s.risk} risk`} tone={s.risk === 'high' ? 'danger' : 'warn'} icon={ShieldAlert} /> : s.is_late ? <Badge label="Late" tone="warn" icon={Clock} /> : null}
-                    </View>
-                  }
+                  secondary={`${s.roll_no ?? ''}${s.roll_no ? ' · ' : ''}${s.submitted_at ? dateTimeLabel(s.submitted_at) : ''}${s.version > 1 ? ` · v${s.version}` : ''}${s.similarity_max ? ` · ${Math.round(s.similarity_max * 100)}% similar` : ''}${s.risk !== 'low' ? ` · ${s.risk} risk` : ''}${s.is_late ? ' · late' : ''}`}
+                  trailing={<StatusPill status={s.status === 'graded' && !s.grade_published_at ? 'graded' : s.my_status} compact label={s.status === 'graded' && s.score != null ? `${formatScore(s.score, points)}${s.grade_published_at ? '' : ' draft'}` : undefined} />}
                   onPress={() => router.push({ pathname: '/submission/[id]', params: { id: s.id } })}
                 />
               ))}
@@ -72,18 +67,18 @@ export function SubmissionsList({ assignmentId, points }: { assignmentId: string
       </QueryBoundary>
       <Sheet visible={open} onClose={() => setOpen(false)} title="Filter and sort">
         <Text size={12} weight="semibold" color="muted" style={{ paddingHorizontal: 14, paddingTop: 6 }}>
-          STATUS
+          Status
         </Text>
         {STATUS.map((s) => (
           <SheetAction key={s.v} label={s.l} selected={f.status === s.v} onPress={() => set({ status: s.v })} />
         ))}
         <Text size={12} weight="semibold" color="muted" style={{ paddingHorizontal: 14, paddingTop: 10 }}>
-          SHOW ONLY
+          Show only
         </Text>
         <SheetAction label="Late submissions" icon={Clock} selected={f.lateOnly} onPress={() => set({ lateOnly: !f.lateOnly })} />
         <SheetAction label="Flagged (risk, similarity or open case)" icon={ShieldAlert} selected={f.flaggedOnly} onPress={() => set({ flaggedOnly: !f.flaggedOnly })} />
         <Text size={12} weight="semibold" color="muted" style={{ paddingHorizontal: 14, paddingTop: 10 }}>
-          SORT
+          Sort
         </Text>
         {SORT.map((s) => (
           <SheetAction key={s.v} label={s.l} selected={f.sort === s.v} onPress={() => set({ sort: s.v })} />

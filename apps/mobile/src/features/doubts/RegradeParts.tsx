@@ -30,7 +30,7 @@ export function GradeContextCard({ ctx }: { ctx: RegradeContext }) {
   return (
     <Card style={{ gap: 12 }}>
       <View style={{ gap: 2 }}>
-        <Text size={12} weight="semibold" color="muted" style={{ textTransform: 'uppercase', letterSpacing: 0.9 }}>
+        <Text size={12} weight="semibold" color="muted">
           {[a?.course_code, 'Graded work'].filter(Boolean).join(' · ')}
         </Text>
         <Text variant="section" accessibilityRole="header">

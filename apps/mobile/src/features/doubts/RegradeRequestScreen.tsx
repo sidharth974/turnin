@@ -67,7 +67,7 @@ function StudentForm({ ctx, requests, submissionId }: { ctx: RegradeContext; req
         <EmptyState compact icon={Scale} title="No published grade yet" message="You can ask for a regrade once your professor publishes the grade." />
       ) : open ? (
         <Section title="Your open request">
-          <View style={{ padding: 16, gap: 10 }}>
+          <View style={{ paddingHorizontal: 16, paddingVertical: 12, gap: 10 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
               <Text size={13} weight="semibold">
                 Sent {dateTimeLabel(open.created_at)}
@@ -231,7 +231,7 @@ export function RegradeRequestScreen() {
   }
 
   return (
-    <ScreenScaffold title={title} back width="reading" onRefresh={refresh} refreshing={(ctx.isRefetching || reqs.isRefetching) && !ctx.isLoading}>
+    <ScreenScaffold title={title} back width="narrow" onRefresh={refresh} refreshing={(ctx.isRefetching || reqs.isRefetching) && !ctx.isLoading}>
       {body}
     </ScreenScaffold>
   );

@@ -6,7 +6,9 @@ import { Text } from '@/components/ui/text';
 import { SaveIndicator } from '@/features/student/SaveIndicator';
 import type { useAnswerDraft } from '@/features/student/useAnswerDraft';
 import { useEditorTelemetry } from '@/features/student/useEditorTelemetry';
+import { AttachmentList } from '@/features/coursework/AttachmentList';
 import type { AssignmentRow } from '@/lib/api/assignments';
+import type { AttachmentRef } from '@/lib/api/files';
 import type { useAttachmentUploader } from '@/lib/api/uploads';
 import { countWords } from '@/lib/drafts';
 import { useToast } from '@/providers/toast-provider';
@@ -17,7 +19,7 @@ type Draft = ReturnType<typeof useAnswerDraft>;
 type Uploader = ReturnType<typeof useAttachmentUploader>;
 
 /** Written + file assignments: typed answer (autosaved, paste blocked and reported) and file attachments. */
-export function WrittenPanel({ assignment, draft, uploader, editable }: { assignment: AssignmentRow; draft: Draft; uploader: Uploader; editable: boolean }) {
+export function WrittenPanel({ assignment, draft, uploader, editable, submitted }: { assignment: AssignmentRow; draft: Draft; uploader: Uploader; editable: boolean; /** Files already on the submission (shown read-only when not editable). */ submitted?: AttachmentRef[] }) {
   const { colors } = useTheme();
   const toast = useToast();
   const isFile = assignment.kind === 'file';
@@ -52,9 +54,35 @@ export function WrittenPanel({ assignment, draft, uploader, editable }: { assign
   const maxFiles = s.max_files ?? (isFile ? 5 : 3);
   const showFiles = isFile || maxFiles > 0;
   const words = countWords(draft.text);
+  if (!editable) {
+    // Closed, graded, submitted or excused: show what was turned in, read-only (no box, no Add file).
+    const files = submitted ?? [];
+    if (!draft.text.trim() && files.length === 0) {
+      return (
+        <Text variant="meta" color="muted">
+          Nothing was submitted.
+        </Text>
+      );
+    }
+    return (
+      <View style={{ gap: 16 }}>
+        {draft.text.trim() ? (
+          <View style={{ gap: 6 }}>
+            <Text size={13} weight="semibold" color="muted">
+              {isFile ? 'Note to your professor' : 'Your answer'} · {words} word{words === 1 ? '' : 's'}
+            </Text>
+            <Text variant="body" selectable>
+              {draft.text}
+            </Text>
+          </View>
+        ) : null}
+        <AttachmentList items={files} />
+      </View>
+    );
+  }
   return (
     <View style={{ gap: 14 }}>
-      {isFile && !editable && !draft.text ? null : (
+      {(
         <View style={{ gap: 6 }}>
           <Text size={13} weight="semibold" color="text2">
             {isFile ? 'Note to your professor (optional)' : 'Your answer'}
@@ -73,12 +101,12 @@ export function WrittenPanel({ assignment, draft, uploader, editable }: { assign
             placeholderTextColor={colors.muted}
             accessibilityLabel={isFile ? 'Note to your professor' : 'Your answer'}
             style={[
-              { minHeight: isFile ? 96 : 280, paddingHorizontal: 14, paddingVertical: 12, borderRadius: radius.field, backgroundColor: colors.surface, color: colors.text, fontFamily: fonts.regular, fontSize: 16, lineHeight: 24, opacity: editable ? 1 : 0.75 },
+              { minHeight: isFile ? 96 : 280, paddingHorizontal: 14, paddingVertical: 12, borderRadius: radius.field, backgroundColor: colors.surface2, color: colors.text, fontFamily: fonts.regular, fontSize: 16, lineHeight: 24 },
               Platform.OS === 'web' ? ({ outlineStyle: 'none', resize: 'vertical' } as object) : null,
             ]}
           />
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-            {editable ? <SaveIndicator status={draft.status} savedAt={draft.savedAt} error={draft.error} /> : <View />}
+            <SaveIndicator status={draft.status} savedAt={draft.savedAt} error={draft.error} />
             <Text variant="caption" color="muted">
               {words} word{words === 1 ? '' : 's'} · {draft.text.length.toLocaleString()} characters
             </Text>
@@ -87,7 +115,7 @@ export function WrittenPanel({ assignment, draft, uploader, editable }: { assign
       )}
       {showFiles ? (
         <>
-          <FilePickerRow label={isFile ? 'Files' : 'Attachments'} items={uploader.items} onPick={uploader.add} onRemove={uploader.remove} disabled={!editable} />
+          <FilePickerRow label={isFile ? 'Files' : 'Attachments'} items={uploader.items} onPick={uploader.add} onRemove={uploader.remove} />
           <Text variant="caption" color="muted">
             {s.allowed_ext?.length ? `Allowed: ${s.allowed_ext.join(', ')}. ` : ''}Up to {maxFiles} file{maxFiles === 1 ? '' : 's'}, {s.max_mb ?? 25} MB each. Files are scanned before they attach.
           </Text>

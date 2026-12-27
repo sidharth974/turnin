@@ -1,6 +1,8 @@
+import { Users } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
+import { Row, Section } from '@/components/ui/layout';
 import { Button } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { useTheme } from '@/theme/theme-provider';
@@ -8,6 +10,7 @@ import { radius, space, TOUCH, withAlpha } from '@/theme/tokens';
 
 import { clusters as buildClusters, matrix as buildMatrix, participants as buildParticipants, type MatchLite } from './cohort';
 import { percentLabel } from './copy';
+import { MatchBadge } from './MatchBadge';
 
 const MATRIX_MAX = 14;
 
@@ -34,24 +37,26 @@ export function CohortHeat({ matches, onPick }: { matches: (MatchLite & { id: st
     return <Text variant="meta" color="muted">No open similarity matches to summarise.</Text>;
   }
   return (
-    <View style={{ gap: space.lg }}>
-      {groups.length > 0 ? (
-        <View style={{ gap: space.sm }}>
-          <Text variant="caption" weight="semibold" color="muted">GROUPS WITH SHARED WORK (60% OR MORE)</Text>
-          {groups.slice(0, 6).map((g, i) => (
-            <View key={i} accessible accessibilityLabel={`${g.ids.length} students with shared work, up to ${percentLabel(g.max)}: ${g.names.join(', ')}`} style={{ backgroundColor: colors.surface2, borderRadius: radius.thumb, padding: space.md, gap: 2 }}>
-              <Text weight="semibold">{g.ids.length} students · up to {percentLabel(g.max)}</Text>
-              <Text variant="meta" color="muted">{g.names.join(', ')}</Text>
-            </View>
-          ))}
-        </View>
-      ) : (
-        <Text variant="meta" color="muted">No group of students shares 60% or more of their work.</Text>
-      )}
-      <View style={{ gap: space.sm }}>
-        <Text variant="caption" weight="semibold" color="muted">HIGHEST SIMILARITY PER STUDENT</Text>
+    <View style={{ gap: space.xl }}>
+      <Section title="Groups with shared work (60% or more)" card={groups.length > 0}>
+        {groups.length > 0 ? (
+          groups.slice(0, 6).map((g, i) => (
+            <Row
+              key={i}
+              icon={Users}
+              title={`${g.ids.length} students`}
+              secondary={g.names.join(', ')}
+              trailing={<MatchBadge score={g.max} />}
+              accessibilityLabel={`${g.ids.length} students with shared work, up to ${percentLabel(g.max)}: ${g.names.join(', ')}`}
+            />
+          ))
+        ) : (
+          <Text variant="meta" color="muted">No group of students shares 60% or more of their work.</Text>
+        )}
+      </Section>
+      <Section title="Highest similarity per student" card={false}>
         {ps.slice(0, 8).map((p) => (
-          <View key={p.id} style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }} accessible accessibilityLabel={`${p.name}, highest similarity ${percentLabel(p.max)}`}>
+          <View key={p.id} style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 32 }} accessible accessibilityLabel={`${p.name}, highest similarity ${percentLabel(p.max)}`}>
             <Text variant="meta" style={{ width: 120 }} numberOfLines={1}>{p.name}</Text>
             <View style={{ flex: 1, height: 8, borderRadius: radius.pill, backgroundColor: colors.surface2 }}>
               <View style={{ width: `${Math.round(p.max * 100)}%`, height: 8, borderRadius: radius.pill, backgroundColor: p.max >= 0.85 ? colors.danger : p.max >= 0.6 ? colors.warn : colors.accentInk }} />
@@ -59,7 +64,7 @@ export function CohortHeat({ matches, onPick }: { matches: (MatchLite & { id: st
             <Text variant="meta" weight="bold" style={{ width: 44 }} align="right">{percentLabel(p.max)}</Text>
           </View>
         ))}
-      </View>
+      </Section>
       {top.length >= 2 ? (
         <View style={{ gap: space.sm }}>
           <Button label={showMatrix ? 'Hide matrix' : `Show matrix (top ${top.length})`} variant="ghost" compact onPress={() => setShowMatrix((v) => !v)} />

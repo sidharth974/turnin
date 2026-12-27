@@ -70,7 +70,7 @@ export function PostCard({ post, groupId, meId, isMember, log }: { post: GroupPo
   };
 
   return (
-    <Card style={{ gap: 10 }}>
+    <Card style={{ gap: 10, paddingVertical: 16 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
         <Avatar name={post.author_name} code={post.avatar_code} size={36} />
         <View style={{ flex: 1 }}>

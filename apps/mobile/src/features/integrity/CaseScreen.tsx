@@ -21,7 +21,7 @@ import { useMe } from '@/lib/api/profile';
 import { useQuery } from '@tanstack/react-query';
 import { useToast } from '@/providers/toast-provider';
 import { useTheme } from '@/theme/theme-provider';
-import { radius, space } from '@/theme/tokens';
+import { space } from '@/theme/tokens';
 import type { CaseOutcome } from '@/types/db';
 
 import { CASE_OUTCOME_LABEL, CASE_STATUS_LABEL } from './copy';
@@ -32,8 +32,8 @@ const OUTCOMES: CaseOutcome[] = ['cleared', 'warning', 'penalty', 'referred'];
 function Block({ title, children }: { title: string; children: string }) {
   const { colors } = useTheme();
   return (
-    <View style={{ gap: 4, backgroundColor: colors.surface2, borderRadius: radius.thumb, padding: space.md }}>
-      <Text variant="caption" weight="semibold" color="muted">{title.toUpperCase()}</Text>
+    <View style={{ gap: 4, borderLeftWidth: 3, borderLeftColor: colors.border, paddingLeft: space.md }}>
+      <Text variant="caption" weight="semibold" color="muted">{title}</Text>
       <Text selectable color="text2">{children}</Text>
     </View>
   );
@@ -181,7 +181,7 @@ function ProfessorCase({ id }: { id: string }) {
         <Text variant="caption" color="muted">Opened {dateTimeLabel(c.created_at)}{c.responded_at ? ` · responded ${dateTimeLabel(c.responded_at)}` : ''}{c.resolved_at ? ` · resolved ${dateTimeLabel(c.resolved_at)}` : ''}</Text>
       </View>
 
-      <Section title="Evidence" card>
+      <Section title="Evidence">
         <Row title="Submission and integrity signals" secondary="Drafts, typing and paste attempts" icon={FileText} chevron onPress={() => router.push({ pathname: '/submission/[id]', params: { id: c.submission_id } })} />
         {c.match_id ? <Row title="Similarity match" secondary="Compare side by side" icon={ShieldCheck} chevron onPress={() => router.push({ pathname: '/similarity/[assignmentId]', params: { assignmentId: c.assignment_id, match: c.match_id! } })} /> : null}
       </Section>

@@ -13,11 +13,11 @@ import { radius } from '@/theme/tokens';
 export function EmptyState({ title, message, icon: Icon = Inbox, action, compact }: { title: string; message?: string; icon?: LucideIcon; action?: ReactNode; compact?: boolean }) {
   const { colors } = useTheme();
   return (
-    <View accessibilityRole="summary" style={{ alignItems: 'center', paddingVertical: compact ? 20 : 48, paddingHorizontal: 24, gap: 8 }}>
-      <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: colors.accentSoft, alignItems: 'center', justifyContent: 'center', marginBottom: 4 }}>
-        <Icon size={24} color={colors.accentInk} strokeWidth={1.7} />
+    <View accessibilityRole="summary" style={{ alignItems: 'center', paddingVertical: compact ? 20 : 36, paddingHorizontal: 24, gap: 8 }}>
+      <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: colors.accentSoft, alignItems: 'center', justifyContent: 'center', marginBottom: 4 }}>
+        <Icon size={28} color={colors.accentInk} strokeWidth={1.8} />
       </View>
-      <Text variant="rowTitle" align="center" accessibilityRole="header">
+      <Text variant="rowTitle" weight="bold" align="center" accessibilityRole="header">
         {title}
       </Text>
       {message ? (
@@ -38,7 +38,7 @@ export function ErrorState({ error, message, onRetry }: { error?: unknown; messa
       <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: `${colors.danger}1F`, alignItems: 'center', justifyContent: 'center', marginBottom: 4 }}>
         <CircleAlert size={24} color={colors.danger} strokeWidth={1.7} />
       </View>
-      <Text variant="rowTitle" align="center">
+      <Text variant="rowTitle" weight="bold" align="center">
         Something went wrong
       </Text>
       <Text variant="meta" color="muted" align="center" style={{ maxWidth: 340 }}>
@@ -90,13 +90,13 @@ export function Skeleton({ width = '100%', height = 16, round = radius.thumb, st
 /** List placeholder: `count` rows with an avatar-sized lead and two text lines. */
 export function SkeletonRows({ count = 4 }: { count?: number }) {
   return (
-    <View accessibilityRole="progressbar" accessibilityLabel="Loading" style={{ gap: 14, paddingVertical: 8 }}>
+    <View accessibilityRole="progressbar" accessibilityLabel="Loading" style={{ paddingVertical: 4 }}>
       {Array.from({ length: count }, (_, i) => (
-        <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, paddingVertical: 10 }}>
           <Skeleton width={40} height={40} round={20} />
           <View style={{ flex: 1, gap: 8 }}>
-            <Skeleton width="62%" height={14} />
-            <Skeleton width="38%" height={12} />
+            <Skeleton width={`${62 - (i % 3) * 8}%`} height={14} />
+            <Skeleton width={`${38 + (i % 2) * 10}%`} height={12} />
           </View>
         </View>
       ))}

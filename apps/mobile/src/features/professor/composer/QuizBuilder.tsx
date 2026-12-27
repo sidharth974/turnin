@@ -2,11 +2,11 @@ import { ArrowDown, ArrowUp, Plus, Square, SquareCheck, Circle, CircleDot, Trash
 import { Pressable, View } from 'react-native';
 
 import { Segmented, TextArea, TextField } from '@/components/ui/forms';
-import { Button, IconButton } from '@/components/ui/primitives';
+import { Button, HAIRLINE, IconButton } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { moveItem, newDraftQuestion, type DraftQuestion, type QuizKind } from '@/lib/quiz';
 import { useTheme } from '@/theme/theme-provider';
-import { radius, TOUCH } from '@/theme/tokens';
+import { TOUCH } from '@/theme/tokens';
 
 /** Question builder: mcq / multi / short with answer key, explanation, points and reordering. */
 export function QuizBuilder({ questions, onChange, error }: { questions: DraftQuestion[]; onChange: (q: DraftQuestion[]) => void; error?: string }) {
@@ -20,7 +20,7 @@ export function QuizBuilder({ questions, onChange, error }: { questions: DraftQu
   return (
     <View style={{ gap: 12 }}>
       {questions.map((q, i) => (
-        <View key={q.key} style={{ backgroundColor: colors.surface2, borderRadius: radius.card, padding: 14, gap: 10 }}>
+        <View key={q.key} style={{ borderTopWidth: HAIRLINE, borderTopColor: colors.border, paddingTop: 14, gap: 10 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
             <Text size={14} weight="semibold" style={{ flex: 1 }}>
               Question {i + 1}

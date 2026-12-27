@@ -18,7 +18,7 @@ import { useTheme } from '@/theme/theme-provider';
 export function TransparencyNote({ compact }: { compact?: boolean }) {
   const { colors } = useTheme();
   return (
-    <Card style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }} accessibilityLabel="How the community works">
+    <Card variant="feature" style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }} accessibilityLabel="How the community works">
       <ShieldCheck size={22} color={colors.accentInk} strokeWidth={1.8} />
       <View style={{ flex: 1, gap: 4 }}>
         <Text size={14} weight="semibold">

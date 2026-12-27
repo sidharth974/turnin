@@ -1,10 +1,11 @@
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { useEffect, useState } from 'react';
-import { Animated, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Platform, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { NAV, type NavRole } from '@/components/shell/nav';
 import { USE_NATIVE_DRIVER, useReducedMotion } from '@/components/ui/motion';
+import { HAIRLINE } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { useBreakpoint } from '@/components/ui/layout';
 import { useTourTarget } from '@/providers/tour-provider';
@@ -21,11 +22,11 @@ function TabItem({ id, focused, label, Icon, onPress }: { id: string; focused: b
   const ref = useTourTarget(id);
   return (
     <Pressable ref={ref} collapsable={false} accessibilityRole="tab" accessibilityLabel={label} accessibilityState={{ selected: focused }} onPress={onPress} style={{ flex: 1, alignItems: 'center', gap: 3, paddingTop: 4, minHeight: 48 }}>
-      <Animated.View style={{ width: 52, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.accentSoft, opacity: t, position: 'absolute', top: 4 }} />
-      <View style={{ height: 28, alignItems: 'center', justifyContent: 'center' }}>
-        <Icon size={21} strokeWidth={focused ? 2.2 : 1.7} color={focused ? colors.accentInk : colors.muted} />
+      <Animated.View style={{ width: 60, height: 32, borderRadius: 16, backgroundColor: colors.accentSoft, opacity: t, position: 'absolute', top: 4 }} />
+      <View style={{ height: 32, alignItems: 'center', justifyContent: 'center' }}>
+        <Icon size={22} strokeWidth={focused ? 2.2 : 1.8} color={focused ? colors.accentInk : colors.muted} />
       </View>
-      <Text size={11} weight={focused ? 'semibold' : 'medium'} style={{ color: focused ? colors.text : colors.muted }} lineHeight={14}>
+      <Text size={11} weight={focused ? 'semibold' : 'medium'} style={{ color: focused ? colors.accentInk : colors.muted }} lineHeight={14}>
         {label}
       </Text>
     </Pressable>
@@ -44,7 +45,7 @@ export function makeTabBar(role: NavRole) {
     return (
       <View
         accessibilityRole="tablist"
-        style={{ flexDirection: 'row', backgroundColor: colors.surface, borderTopWidth: StyleSheet.hairlineWidth * 2, borderTopColor: colors.border, paddingTop: 6, paddingHorizontal: 4, paddingBottom: Math.max(insets.bottom, Platform.OS === 'web' ? 6 : 8) }}>
+        style={{ flexDirection: 'row', backgroundColor: colors.bg, borderTopWidth: HAIRLINE, borderTopColor: colors.border, paddingTop: 6, paddingHorizontal: 4, paddingBottom: Math.max(insets.bottom, Platform.OS === 'web' ? 6 : 8) }}>
         {items.map((it) => {
           const route = state.routes.find((r) => r.name === it.key);
           if (!route) return null;

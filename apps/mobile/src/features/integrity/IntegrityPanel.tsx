@@ -17,21 +17,11 @@ import { errorMessage } from '@/lib/errors';
 import { useCaseForSubmission, useIntegritySummary, useOpenCase, useRevisions, useSubmissionFlags, useSubmissionMatches, type IntegritySummaryRow, type SimilarityMatchesRow } from '@/lib/api/integrity';
 import { useToast } from '@/providers/toast-provider';
 import { useTheme } from '@/theme/theme-provider';
-import { radius, space } from '@/theme/tokens';
+import { space } from '@/theme/tokens';
 
-import { matchTone, percentLabel, reasonText, RISK_HINT, RISK_LABEL, SIGNALS_DISCLAIMER } from './copy';
+import { percentLabel, reasonText, RISK_HINT, RISK_LABEL, SIGNALS_DISCLAIMER } from './copy';
+import { MatchBadge } from './MatchBadge';
 import { ReplayPlayer } from './ReplayPlayer';
-
-function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
-  const { colors } = useTheme();
-  return (
-    <View accessible accessibilityLabel={`${label}: ${value}`} style={{ flexGrow: 1, flexBasis: 140, backgroundColor: colors.surface2, borderRadius: radius.thumb, padding: space.md, gap: 2 }}>
-      <Text variant="caption" color="muted">{label}</Text>
-      <Text size={22} weight="bold">{value}</Text>
-      {hint ? <Text variant="caption" color="muted">{hint}</Text> : null}
-    </View>
-  );
-}
 
 const fmtSeconds = (s: number) => (s < 120 ? `${s} s` : `${Math.round(s / 60)} min`);
 
@@ -73,72 +63,54 @@ export function IntegrityPanel({ submissionId }: { submissionId: string }) {
 
   return (
     <View style={{ gap: space.lg }}>
-      <Section title="Integrity" card>
-        <View style={{ padding: space.lg, gap: space.md }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md }}>
-            <Icon size={28} color={tone === 'danger' ? colors.danger : tone === 'warn' ? colors.warn : colors.ok} strokeWidth={1.8} />
-            <View style={{ flex: 1 }}>
-              <Text variant="rowTitle">{RISK_LABEL[s.risk]}</Text>
-              <Text variant="meta" color="muted">{RISK_HINT[s.risk]}</Text>
-            </View>
-            <Badge label={s.risk === 'high' ? 'High' : s.risk === 'medium' ? 'Medium' : 'Low'} tone={tone} />
-          </View>
-          {s.reasons.length > 0 ? (
-            <View style={{ gap: 6 }}>
-              {s.reasons.map((r) => (
-                <View key={r} style={{ flexDirection: 'row', gap: 8 }}>
-                  <Text color="muted">•</Text>
-                  <Text variant="meta" color="text2" style={{ flex: 1 }}>{reasonText(r, s)}</Text>
-                </View>
-              ))}
-            </View>
-          ) : (
-            <Text variant="meta" color="muted">No reasons were recorded.</Text>
-          )}
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
-            <Stat label="Typed in the editor" value={String(s.typed_chars)} hint="characters" />
-            <Stat label="Paste blocked" value={String(s.blocked_paste_chars)} hint={`${s.paste_attempts} attempt${s.paste_attempts === 1 ? '' : 's'}`} />
-            <Stat label="Appeared without typing" value={String(s.unexplained_chars)} hint="characters in saved drafts" />
-            <Stat label="Left the editor" value={`${s.blur_count}×`} hint={fmtSeconds(s.blur_seconds) + ' away'} />
-            <Stat label="Active time" value={`${s.active_minutes} min`} hint={`${s.revisions} saved drafts · ${s.run_count} runs`} />
-          </View>
-          <Text variant="caption" color="muted">{SIGNALS_DISCLAIMER}</Text>
-        </View>
+      <Section title="Integrity" footer={SIGNALS_DISCLAIMER}>
+        <Row
+          leading={<Icon size={28} color={tone === 'danger' ? colors.danger : tone === 'warn' ? colors.warn : colors.ok} strokeWidth={1.8} />}
+          title={RISK_LABEL[s.risk]}
+          secondary={RISK_HINT[s.risk]}
+          trailing={<Badge label={s.risk === 'high' ? 'High' : s.risk === 'medium' ? 'Medium' : 'Low'} tone={tone} icon={Icon} />}
+        />
+        {s.reasons.map((r) => <Row key={r} title={reasonText(r, s)} />)}
+        <Row title="Typed in the editor" secondary="characters" value={String(s.typed_chars)} />
+        <Row title="Paste blocked" secondary={`${s.paste_attempts} attempt${s.paste_attempts === 1 ? '' : 's'}`} value={`${s.blocked_paste_chars} chars`} />
+        <Row title="Appeared without typing" secondary="characters in saved drafts" value={String(s.unexplained_chars)} />
+        <Row title="Left the editor" secondary={fmtSeconds(s.blur_seconds) + ' away'} value={`${s.blur_count}×`} />
+        <Row title="Active time" secondary={`${s.revisions} saved drafts · ${s.run_count} runs`} value={`${s.active_minutes} min`} />
       </Section>
 
-      <Section title="Writing timeline" card>
-        <View style={{ padding: space.lg, gap: space.md }}>
-          {replay ? (
-            revs.isLoading ? (
-              <Skeleton height={200} />
-            ) : revs.isError ? (
-              <ErrorState error={revs.error} onRetry={() => revs.refetch()} />
-            ) : (
-              <>
-                <ReplayPlayer revisions={revs.data ?? []} />
-                <Button label="Open full screen" variant="ghost" icon={Eye} onPress={() => router.push({ pathname: '/replay/[submissionId]', params: { submissionId } })} />
-              </>
-            )
+      <Section title="Writing timeline" card={false}>
+        {replay ? (
+          revs.isLoading ? (
+            <Skeleton height={200} />
+          ) : revs.isError ? (
+            <ErrorState error={revs.error} onRetry={() => revs.refetch()} />
           ) : (
             <>
-              <Text variant="meta" color="muted">
-                Replay how the work grew, draft by draft, with the text added in each step highlighted. {s.revisions} saved {s.revisions === 1 ? 'draft' : 'drafts'}.
-              </Text>
-              <Button label="Show timeline" icon={Clock} variant="secondary" onPress={() => setReplay(true)} disabled={s.revisions === 0} />
+              <ReplayPlayer revisions={revs.data ?? []} />
+              <View style={{ alignItems: 'flex-start' }}>
+                <Button label="Open full screen" variant="ghost" icon={Eye} onPress={() => router.push({ pathname: '/replay/[submissionId]', params: { submissionId } })} />
+              </View>
             </>
-          )}
-        </View>
+          )
+        ) : (
+          <>
+            <Text variant="meta" color="muted">
+              Replay how the work grew, draft by draft, with the text added in each step highlighted. {s.revisions} saved {s.revisions === 1 ? 'draft' : 'drafts'}.
+            </Text>
+            <View style={{ alignItems: 'flex-start' }}>
+              <Button label="Show timeline" icon={Clock} variant="secondary" onPress={() => setReplay(true)} disabled={s.revisions === 0} />
+            </View>
+          </>
+        )}
       </Section>
 
-      <Section title="Similar work" card>
+      <Section title="Similar work" card={mlist.length > 0 && !matches.isLoading && !matches.isError}>
         {matches.isLoading ? (
-          <View style={{ padding: space.lg }}><Skeleton height={44} /></View>
+          <Skeleton height={44} />
         ) : matches.isError ? (
           <ErrorState error={matches.error} onRetry={() => matches.refetch()} />
         ) : mlist.length === 0 ? (
-          <View style={{ padding: space.lg }}>
-            <Text variant="meta" color="muted">No similarity match involves this submission. Run the cohort check from the assignment to compare all submissions.</Text>
-          </View>
+          <Text variant="meta" color="muted">No similarity match involves this submission. Run the cohort check from the assignment to compare all submissions.</Text>
         ) : (
           mlist.map((m) => {
             const mine = m.submission_a === submissionId ? 'a' : 'b';
@@ -149,7 +121,7 @@ export function IntegrityPanel({ submissionId }: { submissionId: string }) {
                 title={other}
                 secondary={`${m.kind === 'code' ? 'Code' : 'Text'} · ${m.status === 'confirmed' ? 'confirmed' : 'open'}`}
                 icon={Flag}
-                trailing={<Badge label={percentLabel(m.score)} tone={matchTone(m.score) === 'neutral' ? 'neutral' : matchTone(m.score)} />}
+                trailing={<MatchBadge score={m.score} />}
                 chevron
                 onPress={() => router.push({ pathname: '/similarity/[assignmentId]', params: { assignmentId: m.assignment_id, match: m.id } })}
               />
@@ -158,20 +130,24 @@ export function IntegrityPanel({ submissionId }: { submissionId: string }) {
         )}
       </Section>
 
-      <Section title="Academic review" card>
-        <View style={{ padding: space.lg, gap: space.md }}>
-          {caseOpen ? (
-            <>
-              <Text variant="meta" color="text2">A review is already open for this submission.</Text>
-              {caseQ.data ? <Button label="Open the review" icon={ChevronRight} variant="secondary" onPress={() => router.push({ pathname: '/case/[id]', params: { id: caseQ.data!.id } })} /> : null}
-            </>
-          ) : (
-            <>
-              <Text variant="meta" color="muted">Open a review to ask the student to explain, with a note. They are told that a review exists and can respond. The other student in a match is never named to them.</Text>
+      <Section title="Academic review" card={false}>
+        {caseOpen ? (
+          <>
+            <Text variant="meta" color="text2">A review is already open for this submission.</Text>
+            {caseQ.data ? (
+              <View style={{ alignItems: 'flex-start' }}>
+                <Button label="Open the review" icon={ChevronRight} variant="secondary" onPress={() => router.push({ pathname: '/case/[id]', params: { id: caseQ.data!.id } })} />
+              </View>
+            ) : null}
+          </>
+        ) : (
+          <>
+            <Text variant="meta" color="muted">Open a review to ask the student to explain, with a note. They are told that a review exists and can respond. The other student in a match is never named to them.</Text>
+            <View style={{ alignItems: 'flex-start' }}>
               <Button label="Open an academic review" icon={Gavel} variant="secondary" onPress={() => setSheet(true)} />
-            </>
-          )}
-        </View>
+            </View>
+          </>
+        )}
       </Section>
 
       <Sheet visible={sheet} onClose={() => setSheet(false)} title="Open an academic review">

@@ -1,67 +1,39 @@
-# Design system (principles from Opinion Threads, re-skinned for Turnin)
+# Turnin design system v2 (supersedes v1)
 
-Same architecture of tokens, primitives and motion. The *look* should be its own: pick a Turnin accent (suggest a calm blue or green; the lime `#D1FE17` is Opinion Threads' identity). Everything below is a tokens-first system: change the tokens, not the screens.
+Goal: the calm, full-screen, flat feel of Opinion Threads, with Google Classroom's friendly colour. No UI kit: our own primitives on **lucide** icons and **Reanimated**, all values from `theme/tokens.ts`.
 
-## 1. Principles
-1. **Tokens only.** No hard-coded colours, sizes or fonts in screens. Everything comes from `theme/tokens.ts`.
-2. **Declutter.** One accent element per row. Secondary filters live in a bottom sheet. Rare actions are icon-only. Show active filters only when set.
-3. **Content first, edge to edge.** Lists run full-width with thin gaps; cards are flat surfaces, not boxed with borders.
-4. **Light by default**, dark supported, switchable (System / Light / Dark), plus accent themes.
-5. **Motion is feedback, never decoration.** Short, springy, native-driver, respects reduced motion.
-6. **Accessible by default.** 44 px touch targets, contrast >= 4.5:1 for text, never colour-only meaning.
+## 1. Rules (apply to every screen)
+1. **Flat, not cards.** The page itself is the surface. No card inside a card, no bordered boxes around sections. Content sits on the page background; separate things with whitespace, a section heading and hairline dividers. Allowed containers: (a) a list group = full-bleed rows with an inset 1 px divider, (b) one "feature surface" per screen at most (e.g. the sticky submit bar, a colour banner), (c) sheets/dialogs.
+2. **Edge to edge.** Lists and banners run to the screen edge on narrow screens. On wide screens the content area fills the space beside the sidebar up to ~1200 px (not a 720 px strip) and uses **two panes** where it fits (list | detail, instructions | work area).
+3. **One accent per row.** A row has a leading mark (course colour dot/avatar/icon), a title, one secondary line, and one trailing item (status pill or value or chevron). Never more.
+4. **Big plain headers.** Screen title 28/700 Inter, left aligned, with the primary action as a single icon or pill on the right. Section titles 17/700 (no uppercase letter-spaced captions except tiny 12/600 muted labels inside forms).
+5. **Secondary options live in bottom sheets** (filters, sort, more actions), never inline clutter. Rare actions are icon-only.
+6. **No duplicated information** on a screen (e.g. the due time appears once).
+7. **Motion is feedback**: spring press, staggered entry, no decoration; respect reduced motion.
+8. **Every state designed**: loading skeleton rows, empty state with an icon and one action, error with retry.
+9. Touch targets 44 px, text contrast >= 4.5:1, status never by colour alone (icon + label).
 
-## 2. Colour tokens (`Palette`)
-`bg, surface, surface2, border, text, text2, muted, accent, onAccent, accentInk, danger, ok, stance[6], scrim`
+## 2. Typography
+**Inter only** (400, 500, 600, 700), exactly as Opinion Threads. No serif anywhere in the app. Scale: 12 caption, 13 meta, 15 body, 17 row title / section title, 20 sheet title, 28 screen title (700). Numbers (marks, %) 700. Monospace only inside the code editor.
 
-| Token | Dark | Light |
-|---|---|---|
-| bg | #0b0c10 | #F6F7FA |
-| surface | #13151C | #FFFFFF |
-| surface2 | #191C26 | #EEF0F5 |
-| border | #242735 | #E1E4EC |
-| text | #F2F3F7 | #12141A |
-| text2 | #d6d8e2 | #2A2E3B |
-| muted | #8A8FA3 | #5F6578 |
-| danger | #FF5C6C | #D6293D |
-| ok | #3DDC97 | #14935E |
-| scrim | rgba(0,0,0,.6) | rgba(20,24,40,.4) |
+## 3. Colour (Classroom-friendly, vivid but clean)
+Light: bg `#FFFFFF`, surface `#FFFFFF`, surface2 `#F1F3F4`, border `#DADCE0`, text `#202124`, text2 `#3C4043`, muted `#5F6368`, accent `#1A73E8`, onAccent `#FFFFFF`, accentInk `#1967D2`, danger `#D93025`, ok `#188038`, warn `#E37400`, scrim rgba(32,33,36,.4).
+Dark (as Opinion Threads' base): bg `#0B0C10`, surface `#13151C`, surface2 `#191C26`, border `#242735`, text `#F2F3F7`, text2 `#D6D8E2`, muted `#9AA0B4`, accent `#8AB4F8`, onAccent `#0B0C10`, accentInk `#8AB4F8`, danger `#F28B82`, ok `#81C995`, warn `#FDD663`.
+**Course colours** (assigned per course, used for dots, avatars, banners, progress rings; each has `solid`, `soft` tint and readable `ink`): blue `#1A73E8`, green `#188038`, red `#D93025`, amber `#F9AB00`, purple `#9334E6`, teal `#12B5CB`, orange `#E8710A`, pink `#E52592`.
+**Status** (always icon + label): draft slate, submitted blue, late orange, graded green, missing red, returned amber, excused purple.
+Accent themes (Slack-style, user selectable): Blue (default), Green, Purple, Teal, Orange, Pink, Mono.
+Colour is the hero on the Classroom-style **course banner** (full-width band in the course colour with the course title in white) and on course dots/avatars; everything else stays neutral so those pop.
 
-- `accent` fills buttons/chips; `onAccent` is the text on it; `accentInk` is the accent used **as text/icon on a surface** (darker in light mode so it stays readable).
-- `stance[]` = six categorical colours. Turnin use: submission/grade status colours (submitted, late, graded, missing, returned, excused). Keep the order stable.
-- `withAlpha(hex, a)` for tints (selected rows, badges). Helper `withAccent(base, mode, id)` swaps the accent without touching the rest.
-- **Accent themes** (Slack-style): Neon, Ocean `#4CC9F0`, Sunset `#FF9F6B`, Grape `#B58CFF`, Mint `#3DDC97`, Rose `#FF7AC6`, Mono. Stored per user (`accent_theme`), mode stored as `theme_pref`.
+## 4. Shape and space
+Radius: pill 999 for chips/buttons/status, 12 for fields, 16 for sheets and the single feature surface. Row height 56-72. Screen side padding 16 narrow / 24 wide. Section gap 24. No shadows except sheets/menus.
 
-## 3. Type
-Inter via `@expo-google-fonts/inter`: Regular 400, Medium 500, SemiBold 600, Bold 700 (`fonts.*`). One `Text` component with size/weight props. Suggested scale: 12 caption, 13 meta, 15 body, 17 row title, 20 section title, 28 screen title. Numbers (marks, percentages) bold.
+## 5. Layout patterns
+- **Wide (>= 900 px)**: left sidebar (icons + labels, course list with colour dots, profile at the bottom), content area full width. Master/detail where it fits.
+- **Narrow**: bottom tab bar, full-bleed lists, sticky bottom action bar for the primary action (Submit, Save).
+- **Course page**: colour banner (title, code, term) then tabs (Stream, Assignments, People/Roster, Doubts, Grades) as plain underlined text tabs.
+- **Assignment page (student)**: wide = left pane instructions + meta, right pane the work area (editor/answer/quiz); narrow = meta line, instructions, work area, sticky submit bar. The code editor gets the width (>= 60% on wide); console/tests sit under it or in a right panel, never squeezing the editor below 480 px.
+- **Lists** (assignments, submissions, doubts, notifications, members): one row component, 1 px inset divider, tap target = whole row.
+- Forms: label above field, 12 px radius, filled `surface2` fields without borders, error text below.
 
-## 4. Shape and spacing
-- Radius: card 20, field 14, thumb 12, media 14, bar 12, pill 999.
-- Space: xs 4, sm 8, md 12, lg 16, xl 24. Screen side padding 14 (edge-to-edge cards cancel it with `bleed`).
-- Bottom sheet: grabber 36x4, corner radius 14+, spring slide-up, dims with `scrim`.
-
-## 5. Primitives (`components/ui`)
-`Text`, `Button` (primary / secondary / ghost / danger, compact), `Chip` (selected = accent bg), `Card` (+ `bleed`), `Avatar`, `Switch` (haptic), `Sheet`, `Dialog`, `Toast`, `TabBar` (animated sliding indicator), `layout` (screen, body, app bar). Rows: leading icon/avatar, title, secondary line, trailing chevron/value.
-
-## 6. Motion kit (`components/ui/motion.tsx`)
-Based on animation principles (anticipation, squash, follow-through, ease in/out, staging):
-- `APressable` + `useSquish(depth=.94)`: 80 ms press-in, spring release (friction 3.5, tension 260).
-- `useBump(trigger)`: squash-and-stretch on success (e.g. submission accepted, mark saved).
-- `FadeRise({index})`: 480 ms fade+rise, 70 ms stagger up to 6 items, curve `bezier(.2,.8,.2,1)`.
-- Progress/bars fill with animation; tab indicator slides; sheets spring.
-- Always `useNativeDriver: true`; haptics (`selectionAsync`) on toggles and confirmations only.
-
-## 7. Patterns to carry over
-- **Feed list** = edge-to-edge cards, 8 px gaps, search + one segmented sort control, filters in a "Topics"-style sheet (for Turnin: Course / Status sheet).
-- **Detail screen** = app bar with back + 1-2 icon actions, content, sticky bottom action (Submit).
-- **Bottom sheets** for secondary flows (filters, pickers, confirmations).
-- **Profile** = header + one summary card + grouped list rows; each setting opens a sheet.
-- **Empty / error / loading** states designed per screen, never blank.
-- **Guided tour**: 4 short coachmarks anchored to real elements, shown once, replay from Profile.
-- **Toasts** for success, **Dialog** only for destructive confirms.
-- **Avatar picker** in a sheet; initials fallback.
-
-## 8. Turnin screen ideas using these pieces
-Login -> role-aware home. Student: "Due soon" list (status chips from `stance`), assignment detail (instructions, files, deadline countdown, Submit sheet with attachments + progress, grade/feedback after). Instructor: courses, create assignment (composer like the prompt composer, schedule/publish later), submissions list with filters sheet, grading screen with inline feedback. Notifications bell, reminders, profile + theme.
-
-## 9. Files to copy/adapt first
-`theme/tokens.ts`, `theme/theme-provider.tsx`, `components/ui/*`, `lib/avatar*.ts` (static only), `components/streak.tsx` is NOT needed. Keep the same folder layout: `src/{app,components,features,lib,lib/api,providers,theme,types}`.
+## 6. Primitives (components/ui)
+Keep the existing export names and props (screens depend on them) but re-skin: `Card` becomes a flat container (no border, no fill by default; `variant="feature"` is the only filled one), `Row`/`ListGroup` carry dividers, `Section` is heading + content, `Chip`/`StatusPill` are pills, `Button` variants primary/secondary/ghost/danger as pills, `Sheet`/`Dialog`/`Toast` unchanged in behaviour. Add `CourseBanner`, `CourseDot`, `ListGroup`, `Tabs` (underlined text tabs), `SectionHeader`, `ScreenHeader`.

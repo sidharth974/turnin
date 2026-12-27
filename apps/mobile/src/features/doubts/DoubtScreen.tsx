@@ -9,7 +9,7 @@ import { FadeRise } from '@/components/ui/motion';
 import { Markdownish } from '@/components/ui/markdownish';
 import { Avatar } from '@/components/ui/avatar';
 import { ScreenScaffold } from '@/components/ui/layout';
-import { Badge, Button, Card, IconButton } from '@/components/ui/primitives';
+import { Badge, Button, IconButton } from '@/components/ui/primitives';
 import { Sheet, SheetAction } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { DoubtStatusBadge, SlaBadge, VisibilityBadge } from '@/features/doubts/DoubtParts';
@@ -34,7 +34,7 @@ function ReplyCard({ reply, mine, onHelpful, index, onToggleAnswer }: { reply: D
     <FadeRise index={index}>
       <View
         accessibilityLabel={`${reply.is_answer ? 'Answer. ' : ''}Reply by ${reply.author_name}`}
-        style={{ gap: 10, padding: 14, borderRadius: radius.card, backgroundColor: reply.is_answer ? withAlpha(colors.ok, 0.1) : colors.surface, borderWidth: reply.is_answer ? 1.5 : 0, borderColor: reply.is_answer ? withAlpha(colors.ok, 0.6) : 'transparent' }}>
+        style={{ gap: 10, paddingVertical: 14, paddingLeft: reply.is_answer ? 12 : 0, borderLeftWidth: reply.is_answer ? 3 : 0, borderLeftColor: colors.ok }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <Avatar name={reply.author_name} size={32} />
           <View style={{ flex: 1 }}>
@@ -104,7 +104,7 @@ export function DoubtScreen() {
 
   if (q.isLoading) {
     return (
-      <ScreenScaffold title="Doubt" back width="reading">
+      <ScreenScaffold title="Doubt" back width="narrow">
         <Skeleton height={28} width="70%" />
         <SkeletonRows count={3} />
       </ScreenScaffold>
@@ -112,14 +112,14 @@ export function DoubtScreen() {
   }
   if (q.isError && !d) {
     return (
-      <ScreenScaffold title="Doubt" back width="reading">
+      <ScreenScaffold title="Doubt" back width="narrow">
         <ErrorState error={q.error} onRetry={() => void q.refetch()} />
       </ScreenScaffold>
     );
   }
   if (!d) {
     return (
-      <ScreenScaffold title="Doubt" back width="reading">
+      <ScreenScaffold title="Doubt" back width="narrow">
         <EmptyState icon={CircleHelp} title="Doubt not found" message="It may have been removed, or it is private to someone else." action={<Button label="All doubts" variant="secondary" onPress={() => router.replace('/doubts')} />} />
       </ScreenScaffold>
     );
@@ -135,7 +135,7 @@ export function DoubtScreen() {
       title="Doubt"
       subtitle={course.data ? `${course.data.code} · ${course.data.title}` : undefined}
       back
-      width="reading"
+      width="narrow"
       onRefresh={refresh}
       refreshing={(q.isRefetching || replies.isRefetching) && !q.isLoading}
       right={canChangeStatus ? <IconButton icon={CircleCheck} label="Change status" onPress={() => setStatusSheet(true)} /> : undefined}
@@ -151,7 +151,7 @@ export function DoubtScreen() {
           <ReplyComposer doubtId={d.id} courseId={d.course_id} staff={staff} defaultAnswer={staff && d.status === 'open'} placeholder={staff ? 'Write your answer' : 'Add a reply'} />
         )
       }>
-      <Card style={{ gap: 12 }}>
+      <View style={{ gap: 12 }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
           <DoubtStatusBadge status={d.status} />
           <VisibilityBadge visibility={d.visibility} />
@@ -178,10 +178,10 @@ export function DoubtScreen() {
             Your professor always sees who asked, even when your name is hidden from classmates.
           </Text>
         ) : null}
-      </Card>
+      </View>
 
-      <View style={{ gap: 12 }}>
-        <Text size={12} weight="semibold" color="muted" accessibilityRole="header" style={{ letterSpacing: 0.9, textTransform: 'uppercase', paddingHorizontal: 4 }}>
+      <View style={{ gap: 4 }}>
+        <Text variant="section" accessibilityRole="header">
           {plural(replies.data?.length ?? d.reply_count, 'reply', 'replies')}
         </Text>
         {replies.isLoading ? (

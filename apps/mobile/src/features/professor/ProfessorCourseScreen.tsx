@@ -1,13 +1,16 @@
 import { useLocalSearchParams } from 'expo-router';
 import { Archive, ArchiveRestore, Pencil } from 'lucide-react-native';
 import { useState } from 'react';
+import { View } from 'react-native';
 
 import { confirm } from '@/components/ui/dialog';
 import { EmptyState, ErrorState, Skeleton, SkeletonRows } from '@/components/ui/feedback';
-import { Badge, IconButton } from '@/components/ui/primitives';
+import { IconButton } from '@/components/ui/primitives';
+import { CourseBanner } from '@/components/ui/course';
+import { Tabs } from '@/components/ui/tabs';
+import { plural } from '@/lib/format';
 import { ScreenScaffold } from '@/components/ui/layout';
 import { CourseDoubtsTab } from '@/features/coursework/CourseDoubtsTab';
-import { TabStrip } from '@/features/coursework/TabStrip';
 import { AssignmentsTab } from '@/features/professor/AssignmentsTab';
 import { CourseFormSheet } from '@/features/professor/CourseFormSheet';
 import { GradebookTab } from '@/features/professor/GradebookTab';
@@ -57,34 +60,35 @@ export function ProfessorCourseScreen() {
   };
   return (
     <ScreenScaffold
-      title={c.title}
-      subtitle={`${c.code}${c.term ? ` · ${c.term}` : ''} · ${c.student_count} students`}
+      title={c.code}
       back
       width="wide"
       onRefresh={() => void q.refetch()}
       refreshing={q.isRefetching}
       right={
         <>
-          {c.archived ? <Badge label="Archived" /> : null}
           <IconButton icon={Pencil} label="Edit course" onPress={() => setEdit(true)} />
           <IconButton icon={c.archived ? ArchiveRestore : Archive} label={c.archived ? 'Restore course' : 'Archive course'} onPress={toggleArchive} />
         </>
       }>
-      <TabStrip<Tab>
-        tabs={[
-          { value: 'stream', label: 'Stream' },
-          { value: 'assignments', label: 'Assignments' },
-          { value: 'roster', label: 'Roster' },
-          { value: 'members', label: 'Members' },
-          { value: 'gradebook', label: 'Gradebook' },
-          { value: 'health', label: 'Class health' },
-          { value: 'doubts', label: 'Doubts' },
-        ]}
-        value={tab}
-        onChange={setTab}
-      />
+      <View style={{ gap: 8 }}>
+        <CourseBanner title={c.title} term={[c.term, plural(c.student_count, 'student'), c.archived ? 'Archived' : null].filter(Boolean).join('  ·  ')} color={c.color ?? c.id} />
+        <Tabs<Tab>
+          tabs={[
+            { key: 'stream', label: 'Stream' },
+            { key: 'assignments', label: 'Assignments' },
+            { key: 'roster', label: 'Roster' },
+            { key: 'members', label: 'People' },
+            { key: 'gradebook', label: 'Gradebook' },
+            { key: 'health', label: 'Class health' },
+            { key: 'doubts', label: 'Doubts' },
+          ]}
+          value={tab}
+          onChange={setTab}
+        />
+      </View>
       {tab === 'stream' ? <StreamTab courseId={c.id} archived={c.archived} /> : null}
-      {tab === 'assignments' ? <AssignmentsTab courseId={c.id} archived={c.archived} /> : null}
+      {tab === 'assignments' ? <AssignmentsTab courseId={c.id} archived={c.archived} color={c.color ?? c.id} /> : null}
       {tab === 'roster' ? <RosterTab course={c} /> : null}
       {tab === 'members' ? <MembersTab courseId={c.id} /> : null}
       {tab === 'gradebook' ? <GradebookTab courseId={c.id} code={c.code} /> : null}

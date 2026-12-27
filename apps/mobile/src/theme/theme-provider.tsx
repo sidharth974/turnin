@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { Platform, useColorScheme } from 'react-native';
 
 import { isThemePref, resolveTheme, type ThemePref } from '@/theme/resolve';
-import { buildPalette, DEFAULT_ACCENT, isAccentId, type AccentId, type Palette, type ThemeName } from '@/theme/tokens';
+import { buildPalette, courseColor, DEFAULT_ACCENT, isAccentId, type AccentId, type CourseColor, type Palette, type ThemeName } from '@/theme/tokens';
 
 export type { ThemePref } from '@/theme/resolve';
 export const THEME_KEY = 'turnin.theme_pref';
@@ -36,9 +36,12 @@ function useWebChrome(colors: Palette, name: ThemeName) {
     }
     el.textContent = `
       :focus { outline: none; }
-      :focus-visible { outline: 2px solid ${colors.accentInk}; outline-offset: 2px; border-radius: 6px; }
+      :focus-visible { outline: 2px solid ${colors.accentInk}; outline-offset: 2px; }
       html, body, #root { background: ${colors.bg}; height: 100%; }
-      body { color-scheme: ${name}; -webkit-font-smoothing: antialiased; }
+      body { color-scheme: ${name}; -webkit-font-smoothing: antialiased; font-family: Inter_400Regular, Inter, system-ui, sans-serif; }
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-thumb { background: ${colors.border}; border-radius: 8px; border: 2px solid ${colors.bg}; }
+      ::-webkit-scrollbar-track { background: transparent; }
       ::selection { background: ${colors.accentSoft}; }
       textarea, input { outline: none; }
     `;
@@ -82,4 +85,10 @@ export function useTheme(): ThemeCtx {
   const v = useContext(Ctx);
   if (!v) throw new Error('useTheme must be used inside <ThemeProvider>');
   return v;
+}
+
+/** Course colour (solid/soft/ink/onSolid) for the current mode. `key` = course id, colour id, hex or index. */
+export function useCourseColor(key: string | number | null | undefined): CourseColor {
+  const { name } = useTheme();
+  return courseColor(key, name);
 }

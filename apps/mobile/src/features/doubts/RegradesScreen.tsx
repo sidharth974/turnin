@@ -60,7 +60,7 @@ export function RegradesScreen() {
   }
 
   return (
-    <ScreenScaffold title="Regrade requests" subtitle={staff ? 'Redressal queue' : 'Ask for a second look at a grade'} back width="reading" onRefresh={() => void q.refetch()} refreshing={q.isRefetching && !q.isLoading}>
+    <ScreenScaffold title="Regrade requests" subtitle={staff ? 'Redressal queue' : 'Ask for a second look at a grade'} back width="wide" onRefresh={() => void q.refetch()} refreshing={q.isRefetching && !q.isLoading}>
       <Segmented
         value={tab}
         onChange={setTab}

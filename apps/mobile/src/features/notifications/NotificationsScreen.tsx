@@ -1,11 +1,11 @@
 import { useRouter } from 'expo-router';
 import { Award, Bell, BellOff, BookOpen, CalendarClock, CheckCheck, CircleHelp, Scale, Settings2, Users, type LucideIcon } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { EmptyState, ErrorState, SkeletonRows } from '@/components/ui/feedback';
 import { Segmented } from '@/components/ui/forms';
-import { ScreenScaffold, Section } from '@/components/ui/layout';
+import { Row, ScreenScaffold, Section } from '@/components/ui/layout';
 import { FadeRise } from '@/components/ui/motion';
 import { IconButton } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
@@ -18,7 +18,7 @@ import { categoryFor, groupByDay, unreadCount, type NotifCategory } from '@/lib/
 import { relativeTime } from '@/lib/format';
 import { useToast } from '@/providers/toast-provider';
 import { useTheme } from '@/theme/theme-provider';
-import { radius, withAlpha } from '@/theme/tokens';
+import { radius } from '@/theme/tokens';
 
 const ICONS: Record<NotifCategory, LucideIcon> = { deadlines: CalendarClock, grades: Award, doubts: CircleHelp, regrades: Scale, course: BookOpen, community: Users, other: Bell };
 
@@ -27,31 +27,26 @@ function NotificationRowItem({ n, onPress }: { n: NotificationRow; onPress: () =
   const Icon = ICONS[categoryFor(n.kind, n.ref?.type)];
   const unread = !n.read_at;
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${unread ? 'Unread. ' : ''}${n.title}${n.body ? `. ${n.body}` : ''}. ${relativeTime(n.created_at)}`}
+    <Row
+      title={n.title}
+      secondary={n.body || undefined}
       onPress={onPress}
-      style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, paddingVertical: 12, paddingHorizontal: 16, backgroundColor: pressed || hovered ? colors.surface2 : unread ? withAlpha(colors.accent, 0.06) : 'transparent' })}>
-      <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: unread ? colors.accentSoft : colors.surface2, alignItems: 'center', justifyContent: 'center' }}>
-        <Icon size={19} color={unread ? colors.accentInk : colors.text2} strokeWidth={1.8} />
-      </View>
-      <View style={{ flex: 1, gap: 2 }}>
-        <Text size={15} weight={unread ? 'semibold' : 'regular'} numberOfLines={2}>
-          {n.title}
-        </Text>
-        {n.body ? (
-          <Text variant="meta" color="muted" numberOfLines={2}>
-            {n.body}
+      selected={false}
+      accessibilityLabel={`${unread ? 'Unread. ' : ''}${n.title}${n.body ? `. ${n.body}` : ''}. ${relativeTime(n.created_at)}`}
+      leading={
+        <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: colors.surface2, alignItems: 'center', justifyContent: 'center' }}>
+          <Icon size={19} color={colors.text2} strokeWidth={1.8} />
+        </View>
+      }
+      trailing={
+        <View style={{ alignItems: 'flex-end', gap: 6, minWidth: 44 }}>
+          <Text variant="caption" color="muted">
+            {relativeTime(n.created_at)}
           </Text>
-        ) : null}
-      </View>
-      <View style={{ alignItems: 'flex-end', gap: 6, minWidth: 44 }}>
-        <Text variant="caption" color="muted">
-          {relativeTime(n.created_at)}
-        </Text>
-        {unread ? <View accessibilityLabel="Unread" style={{ width: 10, height: 10, borderRadius: radius.pill, backgroundColor: colors.accent }} /> : <View style={{ height: 10 }} />}
-      </View>
-    </Pressable>
+          {unread ? <View accessibilityLabel="Unread" style={{ width: 10, height: 10, borderRadius: radius.pill, backgroundColor: colors.accent }} /> : <View style={{ height: 10 }} />}
+        </View>
+      }
+    />
   );
 }
 
@@ -69,7 +64,15 @@ export function NotificationsScreen() {
 
   const all = q.data;
   const unread = all ? unreadCount(all) : 0;
-  const groups = useMemo(() => groupByDay((all ?? []).filter((n) => filter === 'all' || !n.read_at)), [all, filter]);
+  const groups = useMemo(() => {
+    const days = groupByDay((all ?? []).filter((n) => filter === 'all' || !n.read_at));
+    const today = days.filter((g) => g.label === 'Today');
+    const earlier = days.filter((g) => g.label !== 'Today').flatMap((g) => g.items);
+    const out: { key: string; label: string; items: NotificationRow[] }[] = [];
+    if (today.length) out.push({ key: 'today', label: 'Today', items: today.flatMap((g) => g.items) });
+    if (earlier.length) out.push({ key: 'earlier', label: 'Earlier', items: earlier });
+    return out;
+  }, [all, filter]);
 
   const open = (n: NotificationRow) => {
     if (!n.read_at) mark.mutate([n.id], { onError: (e) => toast.error(errorMessage(e)) });
@@ -92,7 +95,7 @@ export function NotificationsScreen() {
   else if (groups.length === 0) body = <EmptyState compact icon={CheckCheck} title="Nothing unread" message="Every notification has been read." />;
   else {
     body = (
-      <View style={{ gap: 18 }}>
+      <View style={{ gap: 24 }}>
         {groups.map((g, gi) => (
           <FadeRise key={g.key} index={gi}>
             <Section title={g.label}>
@@ -111,7 +114,7 @@ export function NotificationsScreen() {
       title="Notifications"
       subtitle={unread > 0 ? `${unread} unread` : undefined}
       back
-      width="reading"
+      width="narrow"
       onRefresh={() => void q.refetch()}
       refreshing={q.isRefetching && !q.isLoading}
       right={

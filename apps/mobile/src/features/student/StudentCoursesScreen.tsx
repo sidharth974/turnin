@@ -1,24 +1,19 @@
 import { useRouter } from 'expo-router';
 import { BookOpen, Plus } from 'lucide-react-native';
 import { useState } from 'react';
-import { View } from 'react-native';
 
 import { EmptyState, QueryBoundary, SkeletonRows } from '@/components/ui/feedback';
 import { FadeRise } from '@/components/ui/motion';
-import { ScreenScaffold, useBreakpoint } from '@/components/ui/layout';
-import { Button, Card, IconButton } from '@/components/ui/primitives';
-import { ProgressRing } from '@/components/ui/progress-ring';
-import { Text } from '@/components/ui/text';
+import { ListGroup, Row, ScreenScaffold } from '@/components/ui/layout';
+import { Button, IconButton } from '@/components/ui/primitives';
 import { JoinCourseSheet } from '@/features/student/JoinCourseSheet';
-import { courseColor } from '@/lib/agenda';
 import { useCourseProgress } from '@/lib/api/grading';
 import { useCourseList } from '@/lib/api/posts';
-import { plural } from '@/lib/format';
+import { percent, plural } from '@/lib/format';
 
-/** Courses the student belongs to, with progress rings. */
+/** Courses the student belongs to: one flat row each, course colour tile, progress as the trailing value. */
 export function StudentCoursesScreen() {
   const router = useRouter();
-  const { isWide } = useBreakpoint();
   const q = useCourseList();
   const prog = useCourseProgress();
   const [join, setJoin] = useState(false);
@@ -37,30 +32,22 @@ export function StudentCoursesScreen() {
           />
         }>
         {(courses) => (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+          <ListGroup>
             {courses.map((c, i) => {
               const p = prog.data?.find((x) => x.course_id === c.id);
               return (
-                <FadeRise key={c.id} index={i} style={{ width: isWide ? '48.8%' : '100%' }}>
-                  <Card onPress={() => router.push({ pathname: '/course/[id]', params: { id: c.id } })} accessibilityLabel={`${c.code} ${c.title}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 14, borderLeftWidth: 5, borderLeftColor: courseColor(c.color, c.code) }}>
-                    <View style={{ flex: 1, gap: 3 }}>
-                      <Text size={12.5} weight="semibold" color="muted">
-                        {c.code}
-                        {c.term ? ` · ${c.term}` : ''}
-                      </Text>
-                      <Text size={17} weight="semibold" numberOfLines={2}>
-                        {c.title}
-                      </Text>
-                      <Text variant="meta" color="muted" numberOfLines={1}>
-                        {c.owner_name} · {plural(c.open_assignments, 'open assignment')}
-                      </Text>
-                    </View>
-                    <ProgressRing progress={p?.progress ?? 0} size={52} stroke={6} label={`${c.code} progress`} />
-                  </Card>
+                <FadeRise key={c.id} index={i}>
+                  <Row
+                    color={c.color ?? c.id}
+                    title={c.title}
+                    secondary={`${c.code}${c.term ? ` · ${c.term}` : ''} · ${c.owner_name} · ${plural(c.open_assignments, 'open assignment')}`}
+                    value={p ? percent(p.progress) : undefined}
+                    onPress={() => router.push({ pathname: '/course/[id]', params: { id: c.id } })}
+                  />
                 </FadeRise>
               );
             })}
-          </View>
+          </ListGroup>
         )}
       </QueryBoundary>
       <JoinCourseSheet visible={join} onClose={() => setJoin(false)} />

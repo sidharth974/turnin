@@ -1,6 +1,6 @@
 /** `/similarity/[assignmentId]` (professor): run the cohort check, review matches side by side, decide. */
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { ArrowLeft, Gavel, ListFilter, Play, ShieldCheck, X } from 'lucide-react-native';
+import { ArrowLeft, Flag, Gavel, ListFilter, Play, ShieldCheck, X } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
@@ -15,11 +15,11 @@ import { errorMessage } from '@/lib/errors';
 import { useAssignmentLite, useDecideMatch, useMatches, useMatchSubmissions, useOpenCase, useRunSimilarity, type SimilarityMatchesRow } from '@/lib/api/integrity';
 import { useToast } from '@/providers/toast-provider';
 import { useTheme } from '@/theme/theme-provider';
-import { radius, space } from '@/theme/tokens';
+import { space } from '@/theme/tokens';
 
 import { CohortHeat } from './CohortHeat';
 import { activeFilterCount, DEFAULT_FILTER, filterMatches, type MatchFilter } from './cohort';
-import { matchTone, percentLabel } from './copy';
+import { MatchBadge } from './MatchBadge';
 import { SideBySide } from './SideBySide';
 
 const STATUS_LABEL = { open: 'Open', dismissed: 'Dismissed', confirmed: 'Confirmed' } as const;
@@ -74,11 +74,7 @@ export function SimilarityScreen() {
   ) : all.length === 0 ? (
     <EmptyState icon={ShieldCheck} title="No matches yet" message="Run the check to compare every submission of this assignment. Matches above the threshold appear here." action={<Button label="Run check" icon={Play} onPress={runCheck} loading={run.isPending} />} />
   ) : view === 'cohort' ? (
-    <Section title="Cohort" card>
-      <View style={{ padding: space.lg }}>
-        <CohortHeat matches={all} onPick={(id) => (setSelected(id), setView('matches'))} />
-      </View>
-    </Section>
+    <CohortHeat matches={all} onPick={(id) => (setSelected(id), setView('matches'))} />
   ) : list.length === 0 ? (
     <EmptyState compact title="Nothing matches these filters" message="Loosen the filters to see more." action={<Button label="Reset filters" variant="secondary" onPress={() => setFilter({ status: 'all', kind: 'all', min: 0 })} />} />
   ) : (
@@ -88,7 +84,7 @@ export function SimilarityScreen() {
           key={m.id}
           title={`${m.name_a} and ${m.name_b}`}
           secondary={`${m.kind === 'code' ? 'Code' : 'Text'} · ${STATUS_LABEL[m.status]}${m.note ? ' · note added' : ''}`}
-          trailing={<Badge label={percentLabel(m.score)} tone={matchTone(m.score) === 'neutral' ? 'neutral' : matchTone(m.score)} />}
+          trailing={<MatchBadge score={m.score} />}
           selected={m.id === activeId}
           onPress={() => setSelected(m.id)}
           chevron
@@ -148,7 +144,7 @@ function Segment({ value, onChange }: { value: 'matches' | 'cohort'; onChange: (
 function FilterGroup({ label, options, value, onChange }: { label: string; options: [string, string][]; value: string; onChange: (v: string) => void }) {
   return (
     <View style={{ gap: space.sm }}>
-      <Text variant="caption" weight="semibold" color="muted">{label.toUpperCase()}</Text>
+      <Text variant="caption" weight="semibold" color="muted">{label}</Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
         {options.map(([v, l]) => (
           <Chip key={v} label={l} selected={value === v} onPress={() => onChange(v)} />
@@ -179,11 +175,11 @@ function MatchViewer({ match, subs, onClose, showClose, onOpenCase, onDecide }: 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm, flexWrap: 'wrap' }}>
         {showClose ? <Button label="All matches" icon={ArrowLeft} variant="ghost" compact onPress={onClose} /> : null}
         <Text weight="semibold" style={{ flex: 1 }} numberOfLines={2}>{match.name_a} and {match.name_b}</Text>
-        <Badge label={STATUS_LABEL[match.status]} tone={match.status === 'confirmed' ? 'danger' : match.status === 'dismissed' ? 'neutral' : 'accent'} />
+        <Badge label={STATUS_LABEL[match.status]} tone={match.status === 'confirmed' ? 'danger' : match.status === 'dismissed' ? 'neutral' : 'accent'} icon={match.status === 'confirmed' ? ShieldCheck : match.status === 'dismissed' ? X : Flag} />
       </View>
       {match.note ? (
-        <View style={{ backgroundColor: colors.surface2, borderRadius: radius.thumb, padding: space.md }}>
-          <Text variant="caption" color="muted">YOUR NOTE</Text>
+        <View style={{ borderLeftWidth: 3, borderLeftColor: colors.border, paddingLeft: space.md }}>
+          <Text variant="caption" weight="semibold" color="muted">Your note</Text>
           <Text variant="meta">{match.note}</Text>
         </View>
       ) : null}

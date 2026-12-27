@@ -1,22 +1,21 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
-import { CircleHelp, Copy, Gavel, RotateCcw, Send } from 'lucide-react-native';
+import { CircleHelp, Clock, Copy, Gavel, RotateCcw, Send } from 'lucide-react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, View } from 'react-native';
 
 import { CountdownLabel } from '@/components/ui/countdown-label';
 import { confirm } from '@/components/ui/dialog';
 import { EmptyState, ErrorState, Skeleton } from '@/components/ui/feedback';
-import { ScreenScaffold, Section, Row } from '@/components/ui/layout';
+import { ListGroup, Row, ScreenScaffold, Section, useBreakpoint } from '@/components/ui/layout';
 import { Markdownish } from '@/components/ui/markdownish';
-import { Badge, Button, IconButton } from '@/components/ui/primitives';
+import { Button, Card, IconButton } from '@/components/ui/primitives';
 import { StatusPill } from '@/components/ui/status-pill';
 import { Text } from '@/components/ui/text';
 import { useBump } from '@/components/ui/motion';
 import { AskDoubtSheet } from '@/features/coursework/AskDoubtSheet';
 import { AttachmentList } from '@/features/coursework/AttachmentList';
 import { GradeSummary } from '@/features/coursework/GradeSummary';
-import { KIND_ICON } from '@/features/coursework/AssignmentRowItem';
 import { CodeLabPanel } from '@/features/codelab/CodeLabPanel';
 import { QuizPanel } from '@/features/student/QuizPanel';
 import { SubmitSheet } from '@/features/student/SubmitSheet';
@@ -34,7 +33,6 @@ import { canUnsubmit, editState, shortHash } from '@/lib/submission-rules';
 import { KIND_LABEL } from '@/lib/composer';
 import { useToast } from '@/providers/toast-provider';
 import { useTheme } from '@/theme/theme-provider';
-import { radius } from '@/theme/tokens';
 
 /** Student assignment page: instructions, deadline, the submission experience for the kind, grade, history. */
 export function StudentAssignmentScreen() {
@@ -43,6 +41,7 @@ export function StudentAssignmentScreen() {
   const toast = useToast();
   const qc = useQueryClient();
   const { colors } = useTheme();
+  const { isWide } = useBreakpoint();
   const aq = useAssignment(id);
   const sq = useMySubmission(id);
   const a = aq.data ?? null;
@@ -107,7 +106,6 @@ export function StudentAssignmentScreen() {
     );
   }
 
-  const KindIcon = KIND_ICON[a.kind];
   const openCase = (cases.data ?? []).find((c) => c.status !== 'resolved');
   const published = !!sub?.grade_published_at && sub.score != null;
   const questions = quizQ.data;
@@ -156,47 +154,32 @@ export function StudentAssignmentScreen() {
     <Button label="Unsubmit to edit" icon={RotateCcw} variant="secondary" full loading={unsubmit.isPending} onPress={doUnsubmit} />
   ) : undefined;
 
-  return (
-    <ScreenScaffold
-      title={a.title}
-      subtitle={`${a.course_code} · ${KIND_LABEL[a.kind]}`}
-      back
-      onRefresh={() => {
-        void aq.refetch();
-        void sq.refetch();
-      }}
-      refreshing={aq.isRefetching || sq.isRefetching}
-      width="reading"
-      footer={footer}
-      right={<IconButton icon={CircleHelp} label="Ask a doubt about this assignment" onPress={() => setAsk(true)} />}>
+  const showCountdown = state === 'editable';
+  const metaLine = [`${a.points} points`, a.allow_resubmit ? 'Resubmission allowed' : null].filter(Boolean).join(' · ');
+
+  const left = (
+    <View style={{ gap: 24 }}>
       {openCase ? (
-        <View accessibilityRole="alert" style={{ backgroundColor: `${colors.warn}1F`, borderRadius: radius.card, padding: 14, gap: 8 }}>
-          <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-            <Gavel size={18} color={colors.warn} strokeWidth={2} />
-            <Text size={14.5} weight="semibold" style={{ flex: 1 }}>
-              Your professor opened an academic integrity case on this work
-            </Text>
-          </View>
-          <Text variant="meta" color="text2">
-            You can read the concern and respond with your side.
-          </Text>
-          <Button label="View case" variant="secondary" compact onPress={() => router.push(`/case/${openCase.id}` as Href)} />
-        </View>
+        <ListGroup>
+          <Row icon={Gavel} danger title="Academic integrity case open" secondary="Read the concern and respond with your side" onPress={() => router.push(`/case/${openCase.id}` as Href)} />
+        </ListGroup>
       ) : null}
 
-      <View style={{ backgroundColor: colors.surface, borderRadius: radius.card, padding: 16, gap: 10 }}>
+      <View style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <KindIcon size={18} color={colors.text2} strokeWidth={1.8} />
-          <StatusPill status={sub?.my_status ?? a.my_status ?? 'missing'} label={published ? `Graded ${formatScore(sub!.score, a.points)}` : undefined} />
-          <Badge label={`${a.points} points`} />
-          {a.allow_resubmit ? <Badge label="Resubmit allowed" /> : null}
+          <StatusPill status={sub?.my_status ?? a.my_status ?? 'missing'} label={undefined} />
+          <Text variant="meta" color="muted">
+            {metaLine}
+          </Text>
         </View>
         {a.due_at ? (
-          <View style={{ gap: 2 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <Clock size={16} color={colors.muted} strokeWidth={1.9} />
             <Text size={15} weight="semibold">
-              Due {dateTimeLabel(a.due_at)}
+              {showCountdown ? '' : 'Due '}
+              {dateTimeLabel(a.due_at)}
             </Text>
-            {state === 'editable' || state === 'submitted' ? <CountdownLabel iso={a.due_at} /> : null}
+            {showCountdown ? <CountdownLabel iso={a.due_at} /> : null}
           </View>
         ) : (
           <Text size={15} weight="semibold">
@@ -217,7 +200,7 @@ export function StudentAssignmentScreen() {
           </Text>
         ) : null}
         {sub?.status === 'returned' && sub.returned_note ? (
-          <View style={{ backgroundColor: colors.surface2, borderRadius: radius.field, padding: 12, gap: 4 }}>
+          <View style={{ gap: 2 }}>
             <Text size={13} weight="semibold" color="status.returned">
               Sent back for rework
             </Text>
@@ -230,13 +213,15 @@ export function StudentAssignmentScreen() {
 
       {a.instructions?.trim() || (a.attachments && a.attachments.length > 0) ? (
         <Section title="Instructions" card={false}>
-          <View style={{ backgroundColor: colors.surface, borderRadius: radius.card, padding: 16, gap: 12 }}>
-            <Markdownish text={a.instructions} />
-            <AttachmentList items={a.attachments} />
-          </View>
+          <Markdownish text={a.instructions} />
+          <AttachmentList items={a.attachments} />
         </Section>
       ) : null}
+    </View>
+  );
 
+  const right = (
+    <View style={{ gap: 24 }}>
       {state === 'not_open' ? (
         <EmptyState compact title="Not open yet" message="This assignment is not published." />
       ) : kind === 'code' ? (
@@ -257,15 +242,15 @@ export function StudentAssignmentScreen() {
           {kind === 'quiz' ? (
             <QuizPanel questions={questions} loading={quizQ.isLoading} error={quizQ.isError} onRetry={() => void quizQ.refetch()} draft={draft} editable={editable} />
           ) : (
-            <WrittenPanel assignment={a} draft={draft} uploader={uploader} editable={editable} />
+            <WrittenPanel assignment={a} draft={draft} uploader={uploader} editable={editable} submitted={sub?.attachments ?? []} />
           )}
         </Section>
       )}
 
       {receipt ? (
         <Animated.View style={{ transform: [{ scaleX: bump.scaleX }, { scaleY: bump.scaleY }] }}>
-          <View accessibilityRole="summary" style={{ backgroundColor: colors.accentSoft, borderRadius: radius.card, padding: 16, gap: 6 }}>
-            <Text size={15} weight="bold" color="accentInk">
+          <Card variant="feature" accessibilityRole="summary" style={{ gap: 6 }}>
+            <Text size={15} weight="bold">
               Submitted. Here is your receipt.
             </Text>
             <Text variant="meta" color="text2">
@@ -280,7 +265,7 @@ export function StudentAssignmentScreen() {
                 Auto score: {formatScore(receipt.auto_score, a.points)}
               </Text>
             ) : null}
-          </View>
+          </Card>
         </Animated.View>
       ) : null}
 
@@ -307,6 +292,33 @@ export function StudentAssignmentScreen() {
             ))}
         </Section>
       ) : null}
+    </View>
+  );
+
+  return (
+    <ScreenScaffold
+      title={a.title}
+      subtitle={`${a.course_code} · ${KIND_LABEL[a.kind]}`}
+      back
+      onRefresh={() => {
+        void aq.refetch();
+        void sq.refetch();
+      }}
+      refreshing={aq.isRefetching || sq.isRefetching}
+      width={kind === 'code' ? 'full' : 'wide'}
+      footer={footer}
+      right={<IconButton icon={CircleHelp} label="Ask a doubt about this assignment" onPress={() => setAsk(true)} />}>
+      {isWide && kind !== 'code' ? (
+        <View style={{ flexDirection: 'row', gap: 40, alignItems: 'flex-start' }}>
+          <View style={{ flex: 1 }}>{left}</View>
+          <View style={{ flex: 1.3, minWidth: 0 }}>{right}</View>
+        </View>
+      ) : (
+        <>
+          {left}
+          {right}
+        </>
+      )}
 
       <SubmitSheet visible={sheet} onClose={() => setSheet(false)} onConfirm={doSubmit} busy={submit.isPending} title={a.title} lines={lines.length ? lines : ['Nothing added yet']} warnings={warnings} dueAt={a.due_at} policy={a.late_policy} resubmit={a.allow_resubmit} />
       <AskDoubtSheet visible={ask} onClose={() => setAsk(false)} courseId={a.course_id} assignmentId={a.id} assignmentTitle={a.title} />

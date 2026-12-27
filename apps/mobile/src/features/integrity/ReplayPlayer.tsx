@@ -1,8 +1,8 @@
-import { Pause, Play, SkipBack, SkipForward } from 'lucide-react-native';
+import { CircleAlert, Clock, Pause, Play, ShieldAlert, SkipBack, SkipForward } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
-import { Chip, IconButton } from '@/components/ui/primitives';
+import { Badge, Chip, IconButton } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { MONO } from '@/features/codelab/mono';
 import { dateTimeLabel } from '@/lib/format';
@@ -91,9 +91,7 @@ export function ReplayPlayer({ revisions, height = 360 }: { revisions: RevisionL
       {f.markers.length > 0 ? (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }} accessibilityLiveRegion="polite">
           {f.markers.map((m) => (
-            <View key={m} style={{ paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: withAlpha(m === 'paste' ? colors.danger : m === 'unexplained' ? colors.warn : colors.muted, 0.16) }}>
-              <Text variant="caption" weight="semibold" color={m === 'paste' ? 'danger' : m === 'unexplained' ? 'warn' : 'text2'}>{MARKER_TEXT[m]}</Text>
-            </View>
+            <Badge key={m} label={MARKER_TEXT[m]} tone={m === 'paste' ? 'danger' : m === 'unexplained' ? 'warn' : 'neutral'} icon={m === 'paste' ? ShieldAlert : m === 'unexplained' ? CircleAlert : Clock} />
           ))}
         </View>
       ) : null}

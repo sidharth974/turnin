@@ -22,7 +22,6 @@ import { draftQuestionsFrom, questionsPayload, validateQuestions } from '@/lib/q
 import { roundUpMinutes } from '@/lib/datetime';
 import { useToast } from '@/providers/toast-provider';
 import { useTheme } from '@/theme/theme-provider';
-import { radius } from '@/theme/tokens';
 
 /** Create or edit an assignment. Full screen on narrow, form + live preview on wide. */
 export function AssignmentComposer({ courseId, assignment, onDone, onCancel }: { courseId: string; assignment?: AssignmentRow | null; onDone: (id: string) => void; onCancel: () => void }) {
@@ -105,10 +104,7 @@ export function AssignmentComposer({ courseId, assignment, onDone, onCancel }: {
   }
 
   const preview = (
-    <View style={{ backgroundColor: colors.surface, borderRadius: radius.card, padding: 18, gap: 10 }}>
-      <Text size={12} weight="semibold" color="muted" style={{ letterSpacing: 0.9, textTransform: 'uppercase' }}>
-        Student view
-      </Text>
+    <View style={{ gap: 10 }}>
       <Text variant="section" accessibilityRole="header">
         {draft.title || 'Untitled assignment'}
       </Text>
@@ -137,7 +133,7 @@ export function AssignmentComposer({ courseId, assignment, onDone, onCancel }: {
       <TextField label="Title" value={draft.title} onChangeText={(v) => set({ title: v })} maxLength={200} required error={errors.title} />
       <Field label="Instructions" hint="Supports **bold**, *italic*, lists, `code`, headings and links.">
         {isWide ? null : <Segmented accessibilityLabel="Instructions mode" options={[{ value: 'edit', label: 'Write' }, { value: 'preview', label: 'Preview' }]} value={showPreview ? 'preview' : 'edit'} onChange={(v) => setShowPreview(v === 'preview')} />}
-        {showPreview && !isWide ? <View style={{ backgroundColor: colors.surface, borderRadius: radius.field, padding: 14 }}><Markdownish text={draft.instructions || '_Nothing yet_'} /></View> : <TextArea value={draft.instructions} onChangeText={(v) => set({ instructions: v })} minLines={8} accessibilityLabel="Instructions" />}
+        {showPreview && !isWide ? <View><Markdownish text={draft.instructions || '_Nothing yet_'} /></View> : <TextArea value={draft.instructions} onChangeText={(v) => set({ instructions: v })} minLines={8} accessibilityLabel="Instructions" />}
       </Field>
       <FilePickerRow label="Attachments for students" items={up.items} onPick={up.add} onRemove={up.remove} />
       <View style={{ flexDirection: 'row', gap: 10, flexWrap: 'wrap' }}>

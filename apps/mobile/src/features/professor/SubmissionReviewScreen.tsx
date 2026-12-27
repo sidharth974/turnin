@@ -5,9 +5,10 @@ import { View } from 'react-native';
 
 import { confirm } from '@/components/ui/dialog';
 import { EmptyState, ErrorState, Skeleton } from '@/components/ui/feedback';
-import { Segmented, TextArea, TextField } from '@/components/ui/forms';
+import { TextArea, TextField } from '@/components/ui/forms';
 import { Row, ScreenScaffold, Section, useBreakpoint } from '@/components/ui/layout';
-import { Badge, Button, IconButton } from '@/components/ui/primitives';
+import { Tabs } from '@/components/ui/tabs';
+import { Badge, Button, IconButton, PadContext } from '@/components/ui/primitives';
 import { Sheet } from '@/components/ui/sheet';
 import { StatusPill } from '@/components/ui/status-pill';
 import { Text } from '@/components/ui/text';
@@ -105,9 +106,9 @@ export function SubmissionReviewScreen() {
   const published = !!s.grade_published_at;
 
   const gradePanel = (
-    <View style={{ gap: 14, backgroundColor: colors.surface, borderRadius: radius.card, padding: 16 }}>
+    <View style={{ gap: 16 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-        <Text size={15} weight="semibold" style={{ flex: 1 }}>
+        <Text variant="section" style={{ flex: 1 }}>
           Grade
         </Text>
         <StatusPill status={s.status === 'graded' && !published ? 'graded' : s.my_status} compact label={s.status === 'graded' ? (published ? 'Published' : 'Not published') : undefined} />
@@ -129,6 +130,7 @@ export function SubmissionReviewScreen() {
                   style={{ width: 84 }}
                   accessibilityLabel={`${r.label} points out of ${r.points}`}
                   value={rubric[r.id] ? String(rubric[r.id].points) : ''}
+                  placeholder="0"
                   onChangeText={(v) => setRubric((m) => ({ ...m, [r.id]: { ...(m[r.id] ?? { id: r.id }), id: r.id, points: Math.min(r.points, parseScoreInput(v) ?? 0) } }))}
                   keyboardType="decimal-pad"
                   editable={canGrade}
@@ -179,7 +181,7 @@ export function SubmissionReviewScreen() {
   );
 
   const content = (
-    <View style={{ gap: 16 }}>
+    <View style={{ gap: 24 }}>
       {a ? <SubmissionView kind={a.kind} content={s} questions={questions.data} keys={keys.data} /> : <Skeleton height={160} />}
       <IntegrityPanel submissionId={s.id} />
     </View>
@@ -187,23 +189,26 @@ export function SubmissionReviewScreen() {
 
   return (
     <ScreenScaffold title={s.student_name} subtitle={`${s.roll_no ?? ''}${s.roll_no ? ' · ' : ''}${a?.title ?? ''}`} back width="wide" onRefresh={() => void sq.refetch()} refreshing={sq.isRefetching}>
-      <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-        {s.submitted_at ? <Badge label={`Submitted ${dateTimeLabel(s.submitted_at)}`} /> : null}
+      <View style={{ flexDirection: 'row', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
         {s.is_late ? <Badge label={`Late${s.flags?.late_days ? ` ${s.flags.late_days}d` : ''}`} tone="warn" icon={Clock} /> : null}
-        {s.version > 1 ? <Badge label={`Version ${s.version}`} /> : null}
+        <Text variant="meta" color="muted">
+          {[s.submitted_at ? `Submitted ${dateTimeLabel(s.submitted_at)}` : null, s.version > 1 ? `Version ${s.version}` : null].filter(Boolean).join(' · ')}
+        </Text>
       </View>
       {isWide ? (
-        <View style={{ flexDirection: 'row', gap: 20, alignItems: 'flex-start' }}>
-          <View style={{ flex: 1.5, gap: 16 }}>
-            {content}
-            {versionList}
-          </View>
-          <View style={{ flex: 1 }}>{gradePanel}</View>
+        <View style={{ flexDirection: 'row', gap: 40, alignItems: 'flex-start' }}>
+          <PadContext.Provider value={0}>
+            <View style={{ flex: 1.5, minWidth: 0, gap: 24 }}>
+              {content}
+              {versionList}
+            </View>
+          </PadContext.Provider>
+          <View style={{ flex: 1, minWidth: 0 }}>{gradePanel}</View>
         </View>
       ) : (
         <>
           {gradePanel}
-          <Segmented accessibilityLabel="Section" options={[{ value: 'work', label: 'Work' }, { value: 'history', label: 'Versions' }]} value={tab} onChange={setTab} />
+          <Tabs tabs={[{ key: 'work', label: 'Work' }, { key: 'history', label: 'Versions' }]} value={tab} onChange={setTab} />
           {tab === 'work' ? content : versionList}
         </>
       )}

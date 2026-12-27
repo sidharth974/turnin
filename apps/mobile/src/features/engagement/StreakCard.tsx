@@ -14,7 +14,7 @@ import { radius } from '@/theme/tokens';
  * On-time streak. Pass `current`/`best` to render without a request, or omit both and the card reads `v_my_stats`
  * itself. Squashes gently when the streak grows. Renders nothing if the stats cannot be loaded.
  */
-export function StreakCard({ current, best, onPress }: { current?: number; best?: number; onPress?: () => void }) {
+export function StreakCard({ current, best, onPress, feature }: { current?: number; best?: number; onPress?: () => void; feature?: boolean }) {
   const { colors } = useTheme();
   const provided = current !== undefined;
   const q = useEngagementStats(!provided);
@@ -24,7 +24,7 @@ export function StreakCard({ current, best, onPress }: { current?: number; best?
   if (!provided && q.isLoading) return <Skeleton height={84} round={radius.card} />;
   if (!provided && !q.data) return null;
   return (
-    <Card onPress={onPress} accessibilityLabel={`${cur} day streak. ${streakMessage(cur, top)}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+    <Card variant={feature ? 'feature' : 'flat'} onPress={onPress} accessibilityLabel={`${cur} day streak. ${streakMessage(cur, top)}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
       <Animated.View style={{ width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center', backgroundColor: cur > 0 ? colors.accentSoft : colors.surface2, transform: [{ scaleX: bump.scaleX }, { scaleY: bump.scaleY }] }}>
         <Flame size={26} color={cur > 0 ? colors.accentInk : colors.muted} strokeWidth={1.9} />
       </Animated.View>

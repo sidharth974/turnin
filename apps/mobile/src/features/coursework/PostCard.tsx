@@ -1,39 +1,42 @@
 import { CalendarClock, ExternalLink, FileText, Megaphone, MapPin, Pin } from 'lucide-react-native';
+import { Fragment } from 'react';
 import { Linking, Platform, Pressable, View } from 'react-native';
 
 import { Markdownish } from '@/components/ui/markdownish';
-import { Badge } from '@/components/ui/primitives';
+import { Divider } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { AttachmentList } from '@/features/coursework/AttachmentList';
 import type { PostRow } from '@/lib/api/posts';
 import { dateTimeLabel, relativeTime } from '@/lib/format';
 import { safeHref } from '@/lib/markdownish';
 import { useTheme } from '@/theme/theme-provider';
-import { radius } from '@/theme/tokens';
 
 const ICON = { announcement: Megaphone, note: FileText, schedule: CalendarClock } as const;
 const LABEL = { announcement: 'Announcement', note: 'Note', schedule: 'Class' } as const;
 
-/** One stream entry (announcement / note / schedule) with attachments. `actions` slot is for the professor's edit control. */
+/** One stream entry (announcement / note / schedule), flat on the page. `actions` slot is for the professor's edit control. */
 export function PostCard({ post, actions }: { post: PostRow; actions?: React.ReactNode }) {
   const { colors } = useTheme();
   const Icon = ICON[post.kind];
   const href = post.link ? safeHref(post.link) : null;
   return (
-    <View style={{ backgroundColor: colors.surface, borderRadius: radius.card, padding: 16, gap: 10 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: colors.surface2, alignItems: 'center', justifyContent: 'center' }}>
-          <Icon size={18} color={colors.text2} strokeWidth={1.8} />
+    <View style={{ paddingVertical: 16, gap: 10 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: colors.surface2, alignItems: 'center', justifyContent: 'center' }}>
+          <Icon size={19} color={colors.text2} strokeWidth={1.9} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text size={15.5} weight="semibold" accessibilityRole="header">
+          <Text size={16} weight="semibold" accessibilityRole="header">
             {post.title}
           </Text>
-          <Text variant="caption" color="muted">
-            {LABEL[post.kind]} · {post.author_name} · {relativeTime(post.created_at)}
-          </Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+            {post.pinned ? <Pin size={12} color={colors.muted} strokeWidth={2.2} /> : null}
+            <Text variant="caption" color="muted" numberOfLines={1} style={{ flexShrink: 1 }}>
+              {post.pinned ? 'Pinned · ' : ''}
+              {LABEL[post.kind]} · {post.author_name} · {relativeTime(post.created_at)}
+            </Text>
+          </View>
         </View>
-        {post.pinned ? <Badge label="Pinned" icon={Pin} /> : null}
         {actions}
       </View>
       {post.kind === 'schedule' && post.starts_at ? (
@@ -66,6 +69,20 @@ export function PostCard({ post, actions }: { post: PostRow; actions?: React.Rea
         </Pressable>
       ) : null}
       <AttachmentList items={post.attachments} />
+    </View>
+  );
+}
+
+/** Posts separated by hairlines. */
+export function PostList({ posts, renderActions }: { posts: PostRow[]; renderActions?: (p: PostRow) => React.ReactNode }) {
+  return (
+    <View>
+      {posts.map((p, i) => (
+        <Fragment key={p.id}>
+          {i > 0 ? <Divider /> : null}
+          <PostCard post={p} actions={renderActions?.(p)} />
+        </Fragment>
+      ))}
     </View>
   );
 }

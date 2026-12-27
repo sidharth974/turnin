@@ -10,7 +10,7 @@ import { Segmented, TextArea, TextField } from '@/components/ui/forms';
 import { Button, IconButton, Switch } from '@/components/ui/primitives';
 import { Sheet, SheetAction } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
-import { PostCard } from '@/features/coursework/PostCard';
+import { PostList } from '@/features/coursework/PostCard';
 import { useCreatePost, useDeletePost, usePosts, useUpdatePost, type PostKind, type PostRow } from '@/lib/api/posts';
 import { useAttachmentUploader, type UploadItem } from '@/lib/api/uploads';
 import { errorMessage } from '@/lib/errors';
@@ -43,15 +43,15 @@ export function StreamTab({ courseId, archived }: { courseId: string; archived: 
     }
   };
   return (
-    <View style={{ gap: 12 }}>
-      {!archived ? <Button label="New post" icon={Plus} onPress={() => setCompose({ post: null })} /> : null}
+    <View style={{ gap: 16 }}>
+      {!archived ? (
+        <View style={{ alignItems: 'flex-start' }}>
+          <Button label="New post" icon={Plus} compact onPress={() => setCompose({ post: null })} />
+        </View>
+      ) : null}
       <QueryBoundary q={q} skeleton={<SkeletonRows />} isEmpty={(d) => d.length === 0} empty={<EmptyState icon={Megaphone} title="Nothing posted yet" message="Share an announcement, upload lecture notes, or schedule a class. Students see it instantly." />}>
         {(rows) => (
-          <View style={{ gap: 12 }}>
-            {rows.map((p) => (
-              <PostCard key={p.id} post={p} actions={<IconButton icon={MoreHorizontal} label={`Options for ${p.title}`} onPress={() => setMenu(p)} />} />
-            ))}
-          </View>
+          <PostList posts={rows} renderActions={(p) => <IconButton icon={MoreHorizontal} label={`Options for ${p.title}`} onPress={() => setMenu(p)} />} />
         )}
       </QueryBoundary>
       <Sheet visible={!!menu} onClose={() => setMenu(null)} title={menu?.title}>

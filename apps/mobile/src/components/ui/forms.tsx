@@ -12,9 +12,9 @@ export function Field({ label, hint, error, required, children, style }: { label
   return (
     <View style={[{ gap: 6 }, style]}>
       {label ? (
-        <Text size={13} weight="semibold" color="text2">
+        <Text size={12} weight="semibold" color="muted">
           {label}
-          {required ? <Text size={13} color="danger"> *</Text> : null}
+          {required ? <Text size={12} color="danger"> *</Text> : null}
         </Text>
       ) : null}
       {children}
@@ -183,7 +183,7 @@ export function Segmented<T extends string>({ options, value, onChange, accessib
             accessibilityLabel={o.label}
             accessibilityState={{ selected: on }}
             onPress={() => onChange(o.value)}
-            style={{ flex: 1, minHeight: 38, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: on ? colors.surface : 'transparent' }}>
+            style={{ flex: 1, minHeight: 38, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: on ? colors.bg : 'transparent' }}>
             <Text size={13} weight={on ? 'semibold' : 'medium'} color={on ? 'text' : 'muted'}>
               {o.label}
             </Text>

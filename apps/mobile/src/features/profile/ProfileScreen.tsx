@@ -22,7 +22,7 @@ import { ACCENT_IDS, accentThemes, buildPalette, type AccentId } from '@/theme/t
 
 const MODES: { value: ThemePref; label: string; subtitle: string; icon: typeof Sun }[] = [
   { value: 'system', label: 'System', subtitle: 'Follow your device setting', icon: SunMoon },
-  { value: 'light', label: 'Light', subtitle: 'Warm paper (default)', icon: Sun },
+  { value: 'light', label: 'Light', subtitle: 'Clean and bright (default)', icon: Sun },
   { value: 'dark', label: 'Dark', subtitle: 'Easy on the eyes at night', icon: Moon },
 ];
 
@@ -64,39 +64,41 @@ export function ProfileScreen() {
   };
 
   return (
-    <ScreenScaffold title="Profile" tabRoot width="reading">
-      <View style={{ alignItems: 'center', gap: 10, paddingVertical: 8 }}>
-        <Avatar name={me.full_name} code={me.avatar_code} size={88} />
-        <Text variant="screenTitle" align="center" accessibilityRole="header">
-          {me.full_name}
-        </Text>
-        <Text variant="meta" color="muted" align="center">
-          {[roleLabel, me.institution_name, me.role === 'student' && me.roll_no ? `Roll ${me.roll_no}` : null].filter(Boolean).join(' · ')}
-        </Text>
-        {me.email ? (
-          <Text variant="caption" color="muted">
-            {me.email}
+    <ScreenScaffold title="Profile" tabRoot width="narrow">
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Avatar name={me.full_name} code={me.avatar_code} size={72} />
+        <View style={{ flex: 1, gap: 2, minWidth: 0 }}>
+          <Text size={20} lineHeight={26} weight="bold" numberOfLines={2} accessibilityRole="header">
+            {me.full_name}
           </Text>
-        ) : null}
-        <Button label="Edit profile" icon={Pencil} variant="secondary" compact onPress={() => setSheet('edit')} />
+          <Text variant="meta" color="muted" numberOfLines={2}>
+            {[roleLabel, me.institution_name, me.role === 'student' && me.roll_no ? `Roll ${me.roll_no}` : null].filter(Boolean).join(' · ')}
+          </Text>
+          {me.email ? (
+            <Text variant="caption" color="muted" numberOfLines={1}>
+              {me.email}
+            </Text>
+          ) : null}
+        </View>
+        <Button label="Edit" icon={Pencil} variant="secondary" compact onPress={() => setSheet('edit')} />
       </View>
 
       {me.role === 'student' ? (
         <Section title="Your streak">
-          <Row icon={Flame} title={`${me.streak_current}-day on-time streak`} secondary={`Best: ${me.streak_best} days. Submit before the deadline to keep it going.`} />
+          <Row icon={Flame} color="orange" title={`${me.streak_current}-day on-time streak`} secondary={`Best: ${me.streak_best} days. Submit before the deadline to keep it going.`} />
         </Section>
       ) : null}
 
       <Section title="Help and updates">
-        <Row icon={Bell} title="Notifications" secondary="Reminders, grades and replies" onPress={() => router.push('/notifications')} />
-        <Row icon={CircleHelp} title="Doubts" secondary={me.role === 'student' ? 'Ask your professor, see your questions' : 'Your inbox of student questions'} onPress={() => router.push('/doubts')} />
-        <Row icon={Scale} title="Regrade requests" secondary={me.role === 'student' ? 'Ask for a review of a grade' : 'Review and decide on requests'} onPress={() => router.push('/regrades')} />
-        {me.role === 'student' ? <Row icon={CalendarRange} title="Weekly recap" secondary="How your week went" onPress={() => router.push('/weekly-recap')} /> : null}
+        <Row icon={Bell} color="blue" title="Notifications" secondary="Reminders, grades and replies" onPress={() => router.push('/notifications')} />
+        <Row icon={CircleHelp} color="amber" title="Doubts" secondary={me.role === 'student' ? 'Ask your professor, see your questions' : 'Your inbox of student questions'} onPress={() => router.push('/doubts')} />
+        <Row icon={Scale} color="purple" title="Regrade requests" secondary={me.role === 'student' ? 'Ask for a review of a grade' : 'Review and decide on requests'} onPress={() => router.push('/regrades')} />
+        {me.role === 'student' ? <Row icon={CalendarRange} color="teal" title="Weekly recap" secondary="How your week went" onPress={() => router.push('/weekly-recap')} /> : null}
       </Section>
 
       <Section title="Appearance">
-        <Row icon={SunMoon} title="Theme" value={MODES.find((m) => m.value === pref)?.label} onPress={() => setSheet('mode')} />
-        <Row icon={Palette} title="Accent colour" value={accentThemes[accent].label} onPress={() => setSheet('accent')} />
+        <Row icon={SunMoon} color="green" title="Theme" value={MODES.find((m) => m.value === pref)?.label} onPress={() => setSheet('mode')} />
+        <Row icon={Palette} color="pink" title="Accent colour" value={accentThemes[accent].label} onPress={() => setSheet('accent')} />
       </Section>
 
       <Section title="Account">
@@ -107,7 +109,7 @@ export function ProfileScreen() {
       </Section>
 
       <Section title="About">
-        <Row icon={GraduationCap} title="Turnin" secondary="Calm assignment submission for colleges." value={`v${APP_VERSION}`} />
+        <Row icon={GraduationCap} color="blue" title="Turnin" secondary="Assignments, deadlines and grades in one place." value={`v${APP_VERSION}`} />
       </Section>
 
       <Sheet visible={sheet === 'mode'} onClose={() => setSheet(null)} title="Theme">

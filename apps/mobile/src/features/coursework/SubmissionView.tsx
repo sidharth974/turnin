@@ -2,6 +2,7 @@ import { Check, X } from 'lucide-react-native';
 import { View } from 'react-native';
 
 import { Section } from '@/components/ui/layout';
+import { Divider } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { AttachmentList } from '@/features/coursework/AttachmentList';
 import { CodeBlock } from '@/features/coursework/CodeBlock';
@@ -9,7 +10,6 @@ import type { AttachmentRef } from '@/lib/api/files';
 import { isAnswered, isCorrect, type QuizAnswer, type QuizKeyRow, type QuizQuestion } from '@/lib/quiz';
 import { countWords } from '@/lib/drafts';
 import { useTheme } from '@/theme/theme-provider';
-import { radius } from '@/theme/tokens';
 
 export type SubmissionContent = {
   answer_text?: string | null;
@@ -34,11 +34,9 @@ export function SubmissionView({ kind, content, questions, keys }: { kind: strin
     <View style={{ gap: 16 }}>
       {content.answer_text?.trim() ? (
         <Section title={`Answer · ${countWords(content.answer_text)} words`} card={false}>
-          <View style={{ backgroundColor: colors.surface, borderRadius: radius.card, padding: 16 }}>
-            <Text variant="body" selectable>
-              {content.answer_text}
-            </Text>
-          </View>
+          <Text variant="body" selectable>
+            {content.answer_text}
+          </Text>
         </Section>
       ) : null}
       {kind === 'code' ? (
@@ -59,7 +57,9 @@ export function SubmissionView({ kind, content, questions, keys }: { kind: strin
             const k = keyById.get(q.id);
             const ok = k ? isCorrect(q, k, a) : null;
             return (
-              <View key={q.id} style={{ backgroundColor: colors.surface, borderRadius: radius.card, padding: 14, gap: 6 }}>
+              <View key={q.id} style={{ gap: 6 }}>
+                {i > 0 ? <Divider /> : null}
+                <View style={{ height: 4 }} />
                 <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
                   {ok != null ? (
                     <View accessible accessibilityLabel={ok ? 'Correct' : 'Incorrect'} style={{ marginTop: 2 }}>

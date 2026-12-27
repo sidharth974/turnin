@@ -44,10 +44,10 @@ export function ReplyComposer({ doubtId, courseId, staff, defaultAnswer = false,
     <View style={{ gap: 8 }}>
       {files || up.items.length > 0 ? <FilePickerRow items={up.items} onPick={up.add} onRemove={up.remove} label="Attachments" /> : null}
       <TextArea value={text} onChangeText={setText} placeholder={placeholder} minLines={2} maxLength={REPLY_MAX} accessibilityLabel="Reply text" />
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 8 }}>
         <IconButton icon={Paperclip} label={files ? 'Hide attachments' : 'Add attachment'} onPress={() => setFiles((f) => !f)} />
         {staff ? <Chip label="Mark as the answer" icon={CheckCheck} selected={answer} onPress={() => setAnswer((a) => !a)} /> : null}
-        <View style={{ flex: 1 }} />
+        <View style={{ flexGrow: 1, flexBasis: 0, minWidth: 8 }} />
         <Button label={staff && answer ? 'Post answer' : 'Reply'} icon={Send} loading={reply.isPending} disabled={!can} onPress={() => void send()} />
       </View>
     </View>

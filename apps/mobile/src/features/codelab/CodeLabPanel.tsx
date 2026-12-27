@@ -5,13 +5,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Check, Cloud, CloudOff, Clock, FlaskConical, Lock, Minus, Play, Plus, RotateCcw, Send, Settings2, ShieldCheck, Type } from 'lucide-react-native';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { useLatest } from './use-latest';import { Platform, ScrollView, View } from 'react-native';
+import { useLatest } from './use-latest';import { Platform, ScrollView, View, type LayoutChangeEvent } from 'react-native';
 
 import { confirm } from '@/components/ui/dialog';
 import { ErrorState } from '@/components/ui/feedback';
-import { Segmented, TextArea } from '@/components/ui/forms';
+import { TextArea } from '@/components/ui/forms';
+import { Tabs } from '@/components/ui/tabs';
 import { useBreakpoint } from '@/components/ui/layout';
-import { Badge, Button, Chip, IconButton, Note } from '@/components/ui/primitives';
+import { Badge, Button, Chip, HAIRLINE, IconButton, Note } from '@/components/ui/primitives';
 import { Sheet, SheetAction } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { CountdownLabel } from '@/components/ui/countdown-label';
@@ -166,6 +167,7 @@ function Lab({
   const [now, setNow] = useState(() => Date.now());
   const [receipt, setReceipt] = useState<SubmitResult | null>(null);
   const [editorReady, setEditorReady] = useState(false);
+  const [cw, setCw] = useState(0);
 
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 20_000);
@@ -178,12 +180,14 @@ function Lab({
     }).catch(() => {});
   }, []);
 
-  const wide = bp.isWide;
   const policy = useMemo<EditorPolicy>(() => ({ ...DEFAULT_POLICY, block: assignment.settings.paste_policy === 'block' }), [assignment.settings.paste_policy]);
   const cutoff = cutoffOf(assignment);
   const pastCutoff = isStudent && isPastCutoff(cutoff, now);
   const submitted = !!receipt || submission?.status === 'submitted' || submission?.status === 'graded';
-  const published = assignment.status === 'published' || !isStudent;
+  const notOpen = isStudent && (assignment.status === 'draft' || assignment.status === 'scheduled');
+  const closed = isStudent && assignment.status === 'closed';
+  const graded = submission?.status === 'graded';
+  const published = !notOpen && !closed;
   const canEdit = !readOnly && published && !pastCutoff && (!isStudent || !submitted);
   const canRun = published && !pastCutoff && !readOnly;
   const canSubmit = isStudent && canEdit;
@@ -191,6 +195,14 @@ function Lab({
   const visibleTests = assignment.visible_tests ?? [];
   const history = useCodeRuns(assignment.id, { limit: 25 });
   const saveDraft = useSaveCodeDraft();
+  const gradeRun = useMemo(() => (history.data ?? []).find((r) => r.kind === 'grade' && r.results && r.results.length > 0) ?? null, [history.data]);
+  const shownGrade = useRef(false);
+  useEffect(() => {
+    if (!canRun && gradeRun && !shownGrade.current) {
+      shownGrade.current = true;
+      setSideTab('tests');
+    }
+  }, [canRun, gradeRun]);
 
   // ------------------------------------------------------------------ telemetry (students only)
   const telemetry = useEditorTelemetry(assignment.id, {
@@ -457,8 +469,11 @@ function Lab({
   }, [actionsRef]);
 
   // ------------------------------------------------------------------ view pieces
-  const height = wide ? Math.min(760, Math.max(520, bp.height - 240)) : Math.min(620, Math.max(380, Math.round(bp.height * 0.58)));
-  const showEditor = wide || tab === 'code';
+  // Layout follows the width of this panel (not the window): the screen may give us a reading column.
+  const layout: 'side' | 'under' | 'tabs' = cw >= 960 ? 'side' : cw >= 600 ? 'under' : 'tabs';
+  const height = layout === 'tabs' ? Math.min(620, Math.max(380, Math.round(bp.height * 0.58))) : Math.min(760, Math.max(520, bp.height - 240));
+  const showEditor = layout !== 'tabs' || tab === 'code';
+  const sidePane = Math.round(Math.max(320, Math.min(420, cw * 0.36)));
   const stats = telemetry.stats;
   const status =
     saveState === 'saving'
@@ -492,24 +507,38 @@ function Lab({
 
   const banner = (() => {
     if (readOnly) return null;
-    if (!published) return <Note>This assignment is not open yet. You cannot run or submit code.</Note>;
-    if (pastCutoff && !submitted) {
+    if (notOpen) {
       return (
         <Note>
-          <Lock size={14} color={colors.text2} /> The deadline has passed, so this code is read-only. Late submissions are closed.
+          <Clock size={14} color={colors.text2} /> Not open yet. You can read the starter code, but running and submitting unlock when your professor publishes this assignment.
         </Note>
       );
     }
     if (isStudent && submitted) {
       const r = receipt ?? (submission && submission.receipt_hash ? { version: submission.version, receipt_hash: submission.receipt_hash } : null);
+      const lead = graded
+        ? 'Graded. This is the code you submitted, shown read-only; your results are under Tests.'
+        : closed || pastCutoff
+          ? 'Closed. This is the code you submitted, shown read-only.'
+          : 'Submitted';
       return (
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.sm, backgroundColor: colors.accentSoft, borderRadius: radius.thumb, padding: space.md }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.sm, paddingVertical: space.sm }}>
           <ShieldCheck size={18} color={colors.accentInk} />
           <Text variant="meta" color="text2" style={{ flex: 1 }}>
-            Submitted{r ? ` (version ${r.version}, receipt ${r.receipt_hash.slice(0, 12)}...)` : ''}. Your code is locked.
+            {lead}
+            {r ? ` Version ${r.version}, receipt ${r.receipt_hash.slice(0, 12)}...` : ''}
+            {!graded && !closed && !pastCutoff ? '. Your code is locked.' : ''}
           </Text>
-          {assignment.allow_resubmit && submission?.status !== 'graded' && !pastCutoff ? <Button label="Edit again" variant="secondary" compact onPress={reopen} /> : null}
+          {assignment.allow_resubmit && !graded && !closed && !pastCutoff ? <Button label="Edit again" variant="secondary" compact onPress={reopen} /> : null}
         </View>
+      );
+    }
+    if (closed || pastCutoff) {
+      return (
+        <Note>
+          <Lock size={14} color={colors.text2} /> {closed ? 'This assignment is closed, so the code is read-only.' : 'The deadline has passed, so this code is read-only. Late submissions are closed.'}
+          {!submitted && isStudent ? ' You did not submit.' : ''}
+        </Note>
       );
     }
     return null;
@@ -523,11 +552,10 @@ function Lab({
   ) : null;
 
   const editorPane = (
-    <View style={{ flex: 1, flexDirection: wide ? 'row' : 'column', display: showEditor ? 'flex' : 'none', borderRadius: radius.thumb, overflow: 'hidden', borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface }}>
-      {wide ? <FileTree column files={fileNames} active={active} onOpen={openFile} onAdd={() => setSheet('add')} onRename={(n) => (setRenameTarget(n), setSheet('rename'))} onDelete={deleteFile} locked={!canEdit} /> : null}
-      <View style={{ flex: 1 }}>
-        {!wide ? <FileTree column={false} files={fileNames} active={active} onOpen={openFile} onAdd={() => setSheet('add')} onRename={(n) => (setRenameTarget(n), setSheet('rename'))} onDelete={deleteFile} locked={!canEdit} /> : null}
-        <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, flexDirection: 'column', display: showEditor ? 'flex' : 'none', minWidth: 0, borderRadius: radius.thumb, overflow: 'hidden', borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface }}>
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <FileTree column={false} files={fileNames} active={active} onOpen={openFile} onAdd={() => setSheet('add')} onRename={(n) => (setRenameTarget(n), setSheet('rename'))} onDelete={deleteFile} locked={!canEdit} />
+        <View style={{ flex: 1, minHeight: 240 }}>
           <CodeEditor
             ref={bridge}
             initialFiles={boot.files}
@@ -549,7 +577,7 @@ function Lab({
             testID="code-editor"
           />
         </View>
-        {(Platform.OS !== 'web' || !wide) && canEdit ? <EditorToolbar onCommand={(c, t) => bridge.current?.command(c, t)} disabled={!editorReady} /> : null}
+        {(Platform.OS !== 'web' || layout === 'tabs') && canEdit ? <EditorToolbar onCommand={(c, t) => bridge.current?.command(c, t)} disabled={!editorReady} /> : null}
       </View>
     </View>
   );
@@ -558,7 +586,7 @@ function Lab({
   void solved;
   const consoleBody = (
     <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: space.lg }}>
-      <View style={{ paddingHorizontal: space.lg, paddingTop: space.lg }}>
+      <View style={{ paddingHorizontal: space.lg, paddingTop: space.lg, display: canRun ? 'flex' : 'none' }}>
         <TextArea label="Input (stdin)" hint="Typed into your program when it reads input." value={stdin} onChangeText={setStdin} minLines={2} placeholder="Optional" maxLength={65000} editable={canRun} />
       </View>
       {runner.problem ? (
@@ -580,6 +608,8 @@ function Lab({
         <View style={{ padding: space.lg }} accessibilityLiveRegion="polite"><Text color="muted">Running the tests...</Text></View>
       ) : historyRun ? (
         <TestsPanel results={historyRun.results as unknown as TestResultView[]} status={historyRun.status} title={`Run from ${new Date(historyRun.created_at).toLocaleString()}`} />
+      ) : !runner.test && gradeRun ? (
+        <TestsPanel results={gradeRun.results as unknown as TestResultView[]} status={gradeRun.status} title={`Submission check, ${new Date(gradeRun.created_at).toLocaleString()}`} />
       ) : (
         <TestsPanel results={runner.test?.results ?? null} status={runner.test?.status} compileOutput={runner.test?.compile_output} />
       )}
@@ -600,53 +630,65 @@ function Lab({
   );
   const paneBody = (t: Exclude<PaneTab, 'code'>) => (t === 'console' ? consoleBody : t === 'tests' ? testsBody : historyBody);
 
-  const actions = (
-    <View style={{ flexDirection: 'row', gap: space.sm, flexWrap: 'wrap', alignItems: 'center', paddingTop: space.md }}>
-      <Button label="Run" icon={Play} onPress={run} loading={runner.busy === 'run'} disabled={!canRun || runner.busy !== null} variant="secondary" />
-      <Button label="Run tests" icon={FlaskConical} onPress={runTests} loading={runner.busy === 'test'} disabled={!canRun || runner.busy !== null} variant="secondary" />
+  const actions = canRun || canSubmit ? (
+    <View
+      style={[
+        { flexDirection: 'row', gap: space.sm, flexWrap: 'wrap', alignItems: 'center', paddingVertical: space.sm, backgroundColor: colors.bg },
+        Platform.OS === 'web' ? ({ position: 'sticky', bottom: 0, zIndex: 5, borderTopWidth: HAIRLINE, borderTopColor: colors.border } as object) : null,
+      ]}>
+      {canRun ? <Button label="Run" icon={Play} onPress={run} loading={runner.busy === 'run'} disabled={runner.busy !== null} variant="secondary" /> : null}
+      {canRun ? <Button label={layout === 'tabs' ? 'Tests' : 'Run tests'} icon={FlaskConical} onPress={runTests} loading={runner.busy === 'test'} disabled={runner.busy !== null} variant="secondary" /> : null}
       <View style={{ flex: 1 }} />
       {isStudent ? <Button label="Submit" icon={Send} onPress={openSubmit} disabled={!canSubmit || runner.busy !== null} /> : null}
+    </View>
+  ) : null;
+
+  const resultTabs = (
+    <Tabs<Exclude<PaneTab, 'code'>>
+      tabs={[
+        { key: 'console', label: 'Console' },
+        { key: 'tests', label: 'Tests' },
+        { key: 'history', label: 'History' },
+      ]}
+      value={sideTab}
+      onChange={(v) => {
+        setSideTab(v);
+        if (v !== 'tests') setHistoryRun(null);
+      }}
+    />
+  );
+  const resultPane = (h: number | undefined) => (
+    <View style={[{ minWidth: 0 }, h ? { height: h } : { flex: 1 }]}>
+      {resultTabs}
+      <View style={{ flex: 1 }}>{paneBody(sideTab)}</View>
     </View>
   );
 
   return (
-    <View style={{ gap: space.sm }}>
+    <View style={{ gap: space.sm }} onLayout={(e: LayoutChangeEvent) => setCw(Math.round(e.nativeEvent.layout.width))}>
       {header}
       {banner}
       {notice ? (
         <Pressable2 text={notice} onDismiss={() => setNotice(null)} />
       ) : null}
-      {wide ? (
-        <View style={{ flexDirection: 'row', gap: space.md, height }}>
-          <View style={{ flex: 3 }}>{editorPane}</View>
-          <View style={{ flex: 2, minWidth: 320, borderRadius: radius.thumb, overflow: 'hidden', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }}>
-            <View style={{ padding: space.sm }}>
-              <Segmented<Exclude<PaneTab, 'code'>>
-                accessibilityLabel="Results"
-                options={[
-                  { value: 'console', label: 'Console' },
-                  { value: 'tests', label: 'Tests' },
-                  { value: 'history', label: 'History' },
-                ]}
-                value={sideTab}
-                onChange={(v) => {
-                  setSideTab(v);
-                  if (v !== 'tests') setHistoryRun(null);
-                }}
-              />
-            </View>
-            {paneBody(sideTab)}
-          </View>
+      {cw === 0 ? null : layout === 'side' ? (
+        <View style={{ flexDirection: 'row', gap: space.lg, height }}>
+          <View style={{ flex: 1, minWidth: 480 }}>{editorPane}</View>
+          <View style={{ width: sidePane }}>{resultPane(undefined)}</View>
+        </View>
+      ) : layout === 'under' ? (
+        <View style={{ gap: space.md }}>
+          <View style={{ height }}>{editorPane}</View>
+          {resultPane(380)}
         </View>
       ) : (
         <View style={{ height: tab === 'code' ? height : undefined, gap: space.sm }}>
-          <Segmented<PaneTab>
-            accessibilityLabel="Panels"
-            options={[
-              { value: 'code', label: 'Code' },
-              { value: 'console', label: 'Console' },
-              { value: 'tests', label: 'Tests' },
-              { value: 'history', label: 'History' },
+          <Tabs<PaneTab>
+            tabs={[
+              { key: 'code', label: 'Code' },
+              { key: 'console', label: 'Console' },
+              { key: 'tests', label: 'Tests' },
+              { key: 'history', label: 'History' },
             ]}
             value={tab}
             onChange={(v) => {
@@ -656,7 +698,7 @@ function Lab({
             }}
           />
           {editorPane}
-          {tab !== 'code' ? <View style={{ height, borderRadius: radius.thumb, overflow: 'hidden', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }}>{paneBody(tab)}</View> : null}
+          {tab !== 'code' ? <View style={{ height }}>{paneBody(tab)}</View> : null}
         </View>
       )}
       {pasteNote}

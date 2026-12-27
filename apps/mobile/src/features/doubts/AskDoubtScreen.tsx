@@ -69,7 +69,7 @@ export function AskDoubtScreen() {
 
   if (me && me.role !== 'student') {
     return (
-      <ScreenScaffold title="Ask a doubt" back width="reading">
+      <ScreenScaffold title="Ask a doubt" back width="narrow">
         <EmptyState title="Students ask doubts" message="You answer them from the doubt inbox." action={<Button label="Open inbox" onPress={() => router.replace('/doubts')} />} />
       </ScreenScaffold>
     );
@@ -79,7 +79,7 @@ export function AskDoubtScreen() {
     <ScreenScaffold
       title="Ask a doubt"
       back
-      width="reading"
+      width="narrow"
       footer={<Button label="Post doubt" icon={Send} full loading={ask.isPending} disabled={up.busy} onPress={() => void submit()} />}>
       {myCourses.length > 1 ? (
         <View style={{ gap: 8 }}>

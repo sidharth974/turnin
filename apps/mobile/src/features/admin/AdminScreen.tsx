@@ -16,14 +16,14 @@ import { useToast } from '@/providers/toast-provider';
 
 function Count({ label, value }: { label: string; value: number | undefined }) {
   return (
-    <Card style={{ flex: 1, minWidth: 130, gap: 2 }} accessibilityLabel={`${label}: ${value ?? 0}`}>
-      <Text size={24} weight="bold">
+    <View style={{ flexGrow: 1, flexBasis: 110, gap: 2 }} accessible accessibilityLabel={`${label}: ${value ?? 0}`}>
+      <Text size={26} weight="bold">
         {compactNumber(value ?? 0)}
       </Text>
       <Text variant="caption" color="muted">
         {label}
       </Text>
-    </Card>
+    </View>
   );
 }
 
@@ -62,17 +62,17 @@ export function AdminScreen() {
       ) : ov.isError ? (
         <ErrorState error={ov.error} onRetry={() => void ov.refetch()} />
       ) : (
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+        <Card variant="feature" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
           <Count label="Users" value={ov.data?.users} />
           <Count label="Students" value={ov.data?.students} />
           <Count label="Professors" value={ov.data?.professors} />
           <Count label="Courses" value={ov.data?.courses} />
           <Count label="Submissions" value={ov.data?.submissions} />
           <Count label="Open reports" value={ov.data?.open_reports} />
-        </View>
+        </Card>
       )}
-      <View style={{ flexDirection: isWide ? 'row' : 'column', gap: 18, alignItems: 'flex-start' }}>
-        <View style={{ flex: 1, width: '100%', gap: 18 }}>
+      <View style={{ flexDirection: isWide ? 'row' : 'column', gap: isWide ? 40 : 24, alignItems: 'flex-start' }}>
+        <View style={{ flex: isWide ? 1 : undefined, width: '100%', gap: 24 }}>
           <Section title={`Faculty awaiting approval${pending.data ? ` · ${pending.data.length}` : ''}`}>
             {pending.isLoading ? <SkeletonRows count={2} /> : pending.isError ? <ErrorState error={pending.error} onRetry={() => void pending.refetch()} /> : (pending.data ?? []).length === 0 ? (
               <EmptyState compact icon={UserCheck} title="No pending requests" message="New professors appear here until you approve them." />
@@ -101,7 +101,7 @@ export function AdminScreen() {
             )}
           </Section>
         </View>
-        <View style={{ flex: 1, width: '100%' }}>
+        <View style={{ flex: isWide ? 1 : undefined, width: '100%' }}>
           <Section title="App settings" footer="Only safe keys can be edited here. Secrets and rate limits are managed in the database.">
             {cfg.isLoading ? <SkeletonRows count={3} /> : cfg.isError ? <ErrorState error={cfg.error} message="Settings could not be loaded. The admin config view must be installed on the database." onRetry={() => void cfg.refetch()} /> : safe.length === 0 ? (
               <EmptyState compact icon={Settings2} title="No editable settings" />

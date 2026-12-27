@@ -1,28 +1,30 @@
 import { usePathname, useRouter } from 'expo-router';
 import { LogOut, Play, Shield, User } from 'lucide-react-native';
 import { useState } from 'react';
-import { Image } from 'expo-image';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Logo } from '@/components/brand/logo';
+import { CourseDot } from '@/components/ui/course';
 import { NAV, type NavRole } from '@/components/shell/nav';
 import { NotificationBell } from '@/components/shell/notification-bell';
 import { Avatar } from '@/components/ui/avatar';
 import { isHovered, useHover } from '@/components/ui/motion';
 import { Sheet, SheetAction } from '@/components/ui/sheet';
+import { HAIRLINE } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { useCourses } from '@/lib/api/courses';
 import { signOut } from '@/lib/auth';
 import { useProfile } from '@/providers/profile-provider';
 import { useTour, useTourTarget } from '@/providers/tour-provider';
 import { useTheme } from '@/theme/theme-provider';
-import { radius, withAlpha } from '@/theme/tokens';
+import { radius } from '@/theme/tokens';
 import type { Href } from 'expo-router';
 import type { LucideIcon } from 'lucide-react-native';
 
-export const SIDEBAR_WIDTH = 256;
+export const SIDEBAR_WIDTH = 264;
 
-function NavLink({ id, label, Icon, active, onPress }: { id?: string; label: string; Icon?: LucideIcon; active: boolean; onPress: () => void }) {
+function NavLink({ id, label, Icon, dot, active, onPress }: { id?: string; label: string; Icon?: LucideIcon; /** Course id / colour: renders a colour dot instead of an icon. */ dot?: string; active: boolean; onPress: () => void }) {
   const { colors } = useTheme();
   const { hovered, handlers } = useHover();
   const ref = useTourTarget(id ?? `nav-x-${label}`);
@@ -35,9 +37,9 @@ function NavLink({ id, label, Icon, active, onPress }: { id?: string; label: str
       accessibilityState={{ selected: active }}
       onPress={onPress}
       {...handlers}
-      style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44, paddingHorizontal: 12, borderRadius: radius.field, backgroundColor: active ? colors.accentSoft : hovered ? colors.surface2 : 'transparent' }}>
-      {Icon ? <Icon size={19} color={active ? colors.accentInk : colors.muted} strokeWidth={active ? 2.2 : 1.8} /> : <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: active ? colors.accentInk : withAlpha(colors.muted, 0.5), marginHorizontal: 5.5 }} />}
-      <Text size={14.5} weight={active ? 'semibold' : 'medium'} color={active ? 'text' : 'text2'} numberOfLines={1} style={{ flex: 1 }}>
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: active ? colors.accentSoft : hovered ? colors.surface2 : 'transparent' }}>
+      {Icon ? <Icon size={20} color={active ? colors.accentInk : colors.text2} strokeWidth={active ? 2.2 : 1.8} /> : <CourseDot color={dot} size={12} style={{ marginHorizontal: 4 }} />}
+      <Text size={14.5} weight={active ? 'semibold' : 'medium'} style={{ flex: 1, color: active ? colors.accentInk : colors.text2 }} numberOfLines={1}>
         {label}
       </Text>
     </Pressable>
@@ -57,10 +59,10 @@ export function Sidebar({ role }: { role: NavRole }) {
   const base = role === 'student' ? '/student' : '/prof';
 
   return (
-    <View style={{ width: SIDEBAR_WIDTH, backgroundColor: colors.surface, borderRightWidth: StyleSheet.hairlineWidth * 2, borderRightColor: colors.border, paddingTop: insets.top + 16, paddingBottom: 12 + insets.bottom }}>
+    <View style={{ width: SIDEBAR_WIDTH, backgroundColor: colors.bg, borderRightWidth: HAIRLINE, borderRightColor: colors.border, paddingTop: insets.top + 16, paddingBottom: 12 + insets.bottom }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 18, paddingBottom: 16 }}>
-        <Image source={require('../../../assets/images/icon.png')} style={{ width: 30, height: 30, borderRadius: 8 }} accessibilityLabel="Turnin" />
-        <Text variant="section" serif style={{ flex: 1 }}>
+        <Logo size={32} color={colors.accent} />
+        <Text size={20} weight="bold" style={{ flex: 1 }}>
           Turnin
         </Text>
         <NotificationBell />
@@ -70,12 +72,12 @@ export function Sidebar({ role }: { role: NavRole }) {
           <NavLink key={it.key} id={`nav-${it.key}`} label={it.label} Icon={it.icon} active={path === `${base}/${it.key}` || path.startsWith(`${base}/${it.key}/`)} onPress={() => router.navigate(it.href)} />
         ))}
         {courses.data && courses.data.length > 0 ? (
-          <View style={{ marginTop: 18, gap: 2 }}>
-            <Text size={11} weight="semibold" color="muted" style={{ letterSpacing: 0.9, textTransform: 'uppercase', paddingHorizontal: 12, paddingBottom: 4 }}>
-              Your courses
+          <View style={{ marginTop: 20, gap: 2, borderTopWidth: HAIRLINE, borderTopColor: colors.border, paddingTop: 14 }}>
+            <Text size={12} weight="semibold" color="muted" style={{ paddingHorizontal: 14, paddingBottom: 4 }}>
+              Courses
             </Text>
             {courses.data.slice(0, 12).map((c) => (
-              <NavLink key={c.id} label={`${c.code} · ${c.title}`} active={path === `/course/${c.id}`} onPress={() => router.navigate({ pathname: '/course/[id]', params: { id: c.id } })} />
+              <NavLink key={c.id} label={`${c.code} · ${c.title}`} dot={c.color ?? c.id} active={path === `/course/${c.id}`} onPress={() => router.navigate({ pathname: '/course/[id]', params: { id: c.id } })} />
             ))}
           </View>
         ) : null}
@@ -84,7 +86,7 @@ export function Sidebar({ role }: { role: NavRole }) {
         accessibilityRole="button"
         accessibilityLabel="Account menu"
         onPress={() => setMenu(true)}
-        style={(st) => ({ flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: 10, padding: 10, borderRadius: radius.field, backgroundColor: isHovered(st) ? colors.surface2 : 'transparent' })}>
+        style={(st) => ({ flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: 10, padding: 10, borderRadius: radius.pill, backgroundColor: isHovered(st) ? colors.surface2 : 'transparent' })}>
         <Avatar name={me?.full_name} code={me?.avatar_code} size={36} />
         <View style={{ flex: 1 }}>
           <Text size={14} weight="semibold" numberOfLines={1}>

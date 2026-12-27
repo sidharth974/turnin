@@ -29,9 +29,9 @@ function RoleCard({ role, selected, onPress }: { role: Pick; selected: boolean; 
       accessibilityState={{ selected }}
       accessibilityLabel={role === 'student' ? 'I am a student' : 'I am a professor'}
       onPress={onPress}
-      style={{ flex: 1, minWidth: 150, gap: 8, padding: 16, borderRadius: radius.card, backgroundColor: selected ? colors.accentSoft : colors.surface, borderWidth: 2, borderColor: selected ? colors.accentInk : 'transparent' }}>
+      style={{ flex: 1, minWidth: 150, gap: 8, padding: 16, borderRadius: radius.feature, backgroundColor: selected ? colors.accentSoft : colors.surface2, borderWidth: 2, borderColor: selected ? colors.accentInk : 'transparent' }}>
       <Icon size={26} color={selected ? colors.accentInk : colors.text2} strokeWidth={1.7} />
-      <Text variant="rowTitle">{role === 'student' ? 'Student' : 'Professor'}</Text>
+      <Text variant="rowTitle" weight="bold">{role === 'student' ? 'Student' : 'Professor'}</Text>
       <Text variant="meta" color="muted">
         {role === 'student' ? 'Submit work, ask doubts, track grades.' : 'Create courses, assign work, review and grade.'}
       </Text>
@@ -73,13 +73,13 @@ export function OnboardingScreen() {
   };
 
   return (
-    <ScreenScaffold title="Set up your profile" width="reading" footer={<Button label="Continue" full loading={onboard.isPending} onPress={() => void submit()} />}>
+    <ScreenScaffold title="Set up your profile" width="narrow" footer={<Button label="Continue" full loading={onboard.isPending} onPress={() => void submit()} />}>
       <Text variant="body" color="muted">
         Two minutes, once. Your name and roll number are shown to your professors, so use your real details.
       </Text>
 
       {notRegistered ? (
-        <Card accessibilityRole="alert" style={{ gap: 8 }}>
+        <Card variant="feature" accessibilityRole="alert" style={{ gap: 8 }}>
           <Text variant="rowTitle">We could not find your institution</Text>
           <Text variant="body" color="text2">
             Your email or phone number is not registered with an institution. Ask your professor to add your email or phone to the class roster, then tap Check again.
@@ -114,7 +114,7 @@ export function OnboardingScreen() {
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
         <Avatar name={name} code={avatar} size={64} />
         <View style={{ flex: 1, alignItems: 'flex-start' }}>
-          <Text size={13} weight="semibold" color="text2">
+          <Text size={12} weight="semibold" color="muted">
             Avatar
           </Text>
           <Button label="Change avatar" variant="secondary" compact onPress={() => setPicker(true)} />

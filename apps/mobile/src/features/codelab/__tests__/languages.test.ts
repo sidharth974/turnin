@@ -115,7 +115,7 @@ describe('test results presentation', () => {
 describe('editor theme', () => {
   it('produces a theme the editor accepts, with readable code colours in every mode', () => {
     for (const mode of ['light', 'dark'] as const) {
-      const colors = buildPalette(mode, 'indigo');
+      const colors = buildPalette(mode, 'blue');
       const t = editorThemeFor(colors, mode);
       expect(parseTheme(t)).not.toBeNull();
       for (const k of ['text', 'keyword', 'string', 'number', 'comment', 'type', 'operator'] as const) {

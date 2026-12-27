@@ -7,14 +7,15 @@ export type TextColor = 'text' | 'text2' | 'muted' | 'accentInk' | 'accent' | 'o
 type Weight = 'regular' | 'medium' | 'semibold' | 'bold';
 export type TextVariant = keyof typeof typeScale;
 
-const VARIANTS: Record<TextVariant, { size: number; lineHeight: number; weight: Weight; serif?: boolean }> = {
+const VARIANTS: Record<TextVariant, { size: number; lineHeight: number; weight: Weight }> = {
   caption: { size: 12, lineHeight: 16, weight: 'regular' },
   meta: { size: 13, lineHeight: 18, weight: 'regular' },
   body: { size: 15, lineHeight: 22, weight: 'regular' },
   rowTitle: { size: 17, lineHeight: 23, weight: 'semibold' },
-  section: { size: 20, lineHeight: 26, weight: 'semibold', serif: true },
-  screenTitle: { size: 28, lineHeight: 34, weight: 'semibold', serif: true },
-  hero: { size: 40, lineHeight: 46, weight: 'semibold', serif: true },
+  section: { size: 17, lineHeight: 24, weight: 'bold' },
+  sheetTitle: { size: 20, lineHeight: 26, weight: 'bold' },
+  screenTitle: { size: 28, lineHeight: 34, weight: 'bold' },
+  hero: { size: 40, lineHeight: 46, weight: 'bold' },
 };
 
 export type AppTextProps = TextProps & {
@@ -24,7 +25,7 @@ export type AppTextProps = TextProps & {
   weight?: Weight;
   color?: TextColor;
   lineHeight?: number;
-  /** Serif display face (headings). Set automatically by section/screenTitle/hero variants. */
+  /** Deprecated no-op: the app is Inter only. Kept so old call sites compile. */
   serif?: boolean;
   align?: TextStyle['textAlign'];
 };
@@ -35,12 +36,11 @@ export function resolveColor(colors: Palette, c: TextColor): string {
 }
 
 /** The one text component. Never use RN `Text` directly (it would skip the theme and fonts). */
-export function Text({ variant, size, weight, color = 'text', lineHeight, serif, align, style, ...rest }: AppTextProps) {
+export function Text({ variant, size, weight, color = 'text', lineHeight, serif: _serif, align, style, ...rest }: AppTextProps) {
   const { colors } = useTheme();
   const v = variant ? VARIANTS[variant] : null;
   const w = weight ?? v?.weight ?? 'regular';
-  const useSerif = serif ?? v?.serif ?? false;
-  const family = useSerif ? (w === 'bold' ? fonts.displayBold : fonts.display) : fonts[w];
+  const family = fonts[w];
   const s = size ?? v?.size ?? 15;
   const base: TextStyle = {
     fontFamily: family,
@@ -52,7 +52,7 @@ export function Text({ variant, size, weight, color = 'text', lineHeight, serif,
   return <RNText {...rest} style={[base, style]} />;
 }
 
-/** Small uppercase label ("DUE THIS WEEK"). */
+/** Tiny muted label (12/600), e.g. inside forms. No uppercase letter-spacing (design v2). */
 export function Tag({ style, color = 'muted', ...rest }: AppTextProps) {
-  return <Text size={11} weight="semibold" color={color} accessibilityRole="header" style={[{ letterSpacing: 0.9, textTransform: 'uppercase' }, style]} {...rest} />;
+  return <Text size={12} weight="semibold" color={color} accessibilityRole="header" style={style} {...rest} />;
 }

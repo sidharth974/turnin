@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { EmptyState, ErrorState, SkeletonRows } from '@/components/ui/feedback';
 import { Row, ScreenScaffold, Section } from '@/components/ui/layout';
 import { Badge } from '@/components/ui/primitives';
+import { useCourseList } from '@/lib/api/posts';
 import { useNeedsReview, useProfessorQueues } from '@/lib/api/stats';
 import { dateTimeLabel, plural } from '@/lib/format';
 
@@ -13,6 +14,8 @@ export function ProfessorReviewsScreen() {
   const router = useRouter();
   const review = useNeedsReview();
   const queues = useProfessorQueues();
+  const courses = useCourseList();
+  const colorOf = new Map((courses.data ?? []).map((c) => [c.id, c.color ?? c.id]));
   const regrades = queues.data?.regrades ?? [];
   return (
     <ScreenScaffold title="Reviews" tabRoot onRefresh={() => { void review.refetch(); void queues.refetch(); }} refreshing={review.isRefetching}>
@@ -23,9 +26,9 @@ export function ProfessorReviewsScreen() {
       ) : review.rows.length === 0 && regrades.length === 0 ? (
         <EmptyState icon={ClipboardCheck} title="All caught up" message="Submissions to grade and regrade requests will show up here." />
       ) : (
-        <View style={{ gap: 18 }}>
+        <View style={{ gap: 24 }}>
           <Section title={`To grade · ${review.totalWaiting}`}>
-            {review.rows.length === 0 ? <Row title="Nothing waiting" /> : review.rows.map(({ a, waiting }) => <Row key={a.id} title={a.title} secondary={`${a.course_code} · ${a.due_at ? dateTimeLabel(a.due_at) : 'no deadline'}`} trailing={<Badge label={`${waiting} to grade`} tone="accent" />} onPress={() => router.push({ pathname: '/assignment/[id]', params: { id: a.id } })} />)}
+            {review.rows.length === 0 ? <Row title="Nothing waiting" /> : review.rows.map(({ a, waiting }) => <Row key={a.id} icon={ClipboardCheck} color={colorOf.get(a.course_id) ?? a.course_id} title={a.title} secondary={`${a.course_code} · ${a.due_at ? dateTimeLabel(a.due_at) : 'no deadline'}`} trailing={<Badge label={`${waiting} to grade`} tone="accent" />} onPress={() => router.push({ pathname: '/assignment/[id]', params: { id: a.id } })} />)}
           </Section>
           <Section title={`Regrade requests · ${regrades.length}`} footer={queues.isError ? 'Could not load regrade requests. Pull to refresh.' : undefined}>
             {regrades.length === 0 ? <Row title="No open requests" /> : regrades.map((r) => <Row key={r.id} title={r.assignment_title} secondary={`${r.student_name ?? 'A student'} · ${plural(1, 'request')}: ${r.reason}`} onPress={() => router.push(`/regrade/${r.submission_id}` as Href)} />)}

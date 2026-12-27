@@ -43,7 +43,7 @@ export function NewGroupScreen() {
   useSubmitShortcut(name.length > 0, () => void submit());
 
   return (
-    <ScreenScaffold title="Start a group" back width="reading" footer={<Button label="Create group" full loading={create.isPending} onPress={() => void submit()} />}>
+    <ScreenScaffold title="Start a group" back width="narrow" footer={<Button label="Create group" full loading={create.isPending} onPress={() => void submit()} />}>
       <TransparencyNote compact />
       <TextField label="Name" required value={name} onChangeText={setName} placeholder="Rust study circle" maxLength={60} error={tried ? errors.name : null} />
       <View style={{ gap: 8 }}>

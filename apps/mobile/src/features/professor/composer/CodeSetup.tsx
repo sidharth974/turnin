@@ -2,12 +2,11 @@ import { Plus, Trash2 } from 'lucide-react-native';
 import { View } from 'react-native';
 
 import { Field, Segmented, TextArea, TextField } from '@/components/ui/forms';
-import { Button, Chip, IconButton, Switch } from '@/components/ui/primitives';
+import { Button, Chip, HAIRLINE, IconButton, Switch } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import type { LanguageRow } from '@/lib/api/assignments';
 import { newStarter, newTest, type AssignmentDraft, type CompareMode, type TestDraft } from '@/lib/composer';
 import { useTheme } from '@/theme/theme-provider';
-import { radius } from '@/theme/tokens';
 
 /** Code assignment setup: languages, limits, hidden-result policy, starter files, test cases. */
 export function CodeSetup({ draft, set, languages, errors }: { draft: AssignmentDraft; set: (p: Partial<AssignmentDraft>) => void; languages: LanguageRow[]; errors: { tests?: string; starter?: string; limits?: string } }) {
@@ -40,7 +39,7 @@ export function CodeSetup({ draft, set, languages, errors }: { draft: Assignment
       <Field label="Starter files" hint="Students begin with these files." error={errors.starter}>
         <View style={{ gap: 10 }}>
           {draft.starter_files.map((f, i) => (
-            <View key={f.key} style={{ gap: 6, backgroundColor: colors.surface2, borderRadius: radius.field, padding: 10 }}>
+            <View key={f.key} style={{ gap: 6, borderTopWidth: HAIRLINE, borderTopColor: colors.border, paddingTop: 14 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                 <TextField style={{ flex: 1 }} accessibilityLabel={`Starter file ${i + 1} name`} value={f.name} onChangeText={(v) => set({ starter_files: draft.starter_files.map((x, j) => (j === i ? { ...x, name: v } : x)) })} placeholder="main.py" autoCapitalize="none" autoCorrect={false} />
                 <IconButton icon={Trash2} label={`Remove starter file ${i + 1}`} onPress={() => set({ starter_files: draft.starter_files.filter((_, j) => j !== i) })} />
@@ -55,7 +54,7 @@ export function CodeSetup({ draft, set, languages, errors }: { draft: Assignment
       <Field label="Test cases" hint="Visible tests are shown to students. Hidden tests only count toward the grade." error={errors.tests}>
         <View style={{ gap: 10 }}>
           {draft.tests.map((t, i) => (
-            <View key={t.key} style={{ gap: 8, backgroundColor: colors.surface2, borderRadius: radius.field, padding: 12 }}>
+            <View key={t.key} style={{ gap: 8, borderTopWidth: HAIRLINE, borderTopColor: colors.border, paddingTop: 14 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                 <TextField style={{ flex: 1 }} accessibilityLabel={`Test ${i + 1} name`} value={t.name} onChangeText={(v) => setTest(i, { name: v })} />
                 <TextField style={{ width: 80 }} accessibilityLabel={`Test ${i + 1} points`} value={t.points} onChangeText={(v) => setTest(i, { points: v })} keyboardType="decimal-pad" />

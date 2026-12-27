@@ -9,7 +9,7 @@ import { FilePickerRow } from '@/components/ui/file-picker-row';
 import { Segmented, TextArea, TextField } from '@/components/ui/forms';
 import { Row, ScreenScaffold, Section } from '@/components/ui/layout';
 import { FadeRise } from '@/components/ui/motion';
-import { Badge, Button, Card, IconButton } from '@/components/ui/primitives';
+import { Badge, Button, Divider, IconButton } from '@/components/ui/primitives';
 import { Sheet } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { MemberActionSheets } from '@/features/community/MemberActions';
@@ -111,21 +111,21 @@ export function GroupScreen() {
 
   if (g.isLoading) {
     return (
-      <ScreenScaffold title="Group" back width="reading">
+      <ScreenScaffold title="Group" back width="narrow">
         <SkeletonRows count={4} />
       </ScreenScaffold>
     );
   }
   if (g.isError && !group) {
     return (
-      <ScreenScaffold title="Group" back width="reading">
+      <ScreenScaffold title="Group" back width="narrow">
         <ErrorState error={g.error} onRetry={() => void g.refetch()} />
       </ScreenScaffold>
     );
   }
   if (!group) {
     return (
-      <ScreenScaffold title="Group" back width="reading">
+      <ScreenScaffold title="Group" back width="narrow">
         <EmptyState icon={Users} title="Group not found" message="It may be private or no longer exists." action={<Button label="Browse groups" variant="secondary" onPress={() => router.replace('/student/community')} />} />
       </ScreenScaffold>
     );
@@ -138,9 +138,10 @@ export function GroupScreen() {
     else if ((posts.data?.length ?? 0) === 0) body = <EmptyState compact icon={PenSquare} title="No posts yet" message={isMember ? 'Start the conversation.' : 'Join the group to post.'} action={isMember ? <Button label="Write a post" onPress={() => setCompose(true)} /> : undefined} />;
     else {
       body = (
-        <View style={{ gap: 12 }}>
+        <View>
           {posts.data!.map((p, i) => (
             <FadeRise key={p.id} index={i}>
+              {i > 0 ? <Divider /> : null}
               <PostCard post={p} groupId={group.id} meId={me?.id} isMember={isMember} log={log.data ?? []} />
             </FadeRise>
           ))}
@@ -178,7 +179,7 @@ export function GroupScreen() {
       title={group.name}
       subtitle={[group.topic, plural(group.member_count, 'member')].filter(Boolean).join(' · ')}
       back
-      width="reading"
+      width="narrow"
       onRefresh={refresh}
       refreshing={(posts.isRefetching || g.isRefetching) && !posts.isLoading}
       right={
@@ -187,7 +188,7 @@ export function GroupScreen() {
           {mod ? <IconButton icon={Shield} label="Moderation console" onPress={() => router.push({ pathname: '/group/[id]/moderation', params: { id: group.id } })} /> : null}
         </>
       }>
-      <Card style={{ gap: 10 }}>
+      <View style={{ gap: 12 }}>
         <Text variant="body" color="text2">
           {group.description}
         </Text>
@@ -202,7 +203,7 @@ export function GroupScreen() {
           )}
           <Button label="Read the rules" variant="secondary" icon={ScrollText} onPress={() => setRules(true)} />
         </View>
-      </Card>
+      </View>
       <TransparencyNote compact />
       <Segmented value={tab} onChange={setTab} accessibilityLabel="Group sections" options={[{ value: 'posts', label: 'Posts' }, { value: 'members', label: 'Members' }, { value: 'log', label: 'Moderation log' }]} />
       {body}

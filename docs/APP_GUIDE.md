@@ -17,7 +17,7 @@ src/providers/            auth, profile, toast, tour
 src/theme/                tokens.ts, theme-provider.tsx, resolve.ts
 src/types/db.ts           DB row types (DB agent owns; never edit)
 ```
-Rules: no hard-coded colours/sizes/fonts in screens (tokens only); never use RN `Text` directly (use our `Text`); clients never write tables (RPC only); every list has loading/empty/error states; only ONE accent element per row; secondary options go in a `Sheet`; success = toast, `confirm()` only for destructive actions; `@/` alias = `src/`.
+Rules: no hard-coded colours/sizes/fonts in screens (tokens only); never use RN `Text` directly (use our `Text`); clients never write tables (RPC only); every list has loading/empty/error states; only ONE accent element per row; **no card inside card: use `ListGroup`/`Row`/`Section` (flat, edge-to-edge, hairline dividers); at most one `Card variant="feature"` per screen**; secondary options go in a `Sheet`; success = toast, `confirm()` only for destructive actions; `@/` alias = `src/`.
 
 ## 2. Route table (who replaces what)
 Role shells live under real URL segments `student/` and `prof/` (not `(student)` groups) so `/home` is not ambiguous between roles: URLs are `/student/home`, `/prof/courses`, ... Admin users get the `prof` shell plus `/admin`. A student opening `/prof/*` (or vice versa) is redirected home.
@@ -55,31 +55,39 @@ Role shells live under real URL segments `student/` and `prof/` (not `(student)`
 
 All files marked "TEMPORARY placeholder" in `features/` render an `EmptyState`; replace the component body, KEEP the file name and the named export (the route imports it). Screens read their params with `useLocalSearchParams<{ id: string }>()`. Add new routes by creating a file under `src/app/(app)/` (see 6).
 
-## 3. Theme and tokens (`@/theme/tokens`, `@/theme/theme-provider`)
-- `useTheme()` -> `{ colors, name: 'light'|'dark', pref: 'system'|'light'|'dark', setPref, accent, setAccent }`. Persisted in AsyncStorage keys `turnin.theme_pref`, `turnin.accent`; the server profile (`theme_pref`, `accent_theme`) overrides after sign-in (ProfileProvider).
-- `colors`: `bg surface surface2 border text text2 muted accent onAccent accentInk accentSoft ok warn danger onDanger scrim` and `colors.status.{draft,submitted,late,graded,missing,returned,excused}`. `accent` is a FILL (text on it = `onAccent`); `accentInk` is accent as text/icon on `bg`/`surface`. All pairs are contrast-tested (>= 4.5:1) in `src/lib/__tests__/tokens.test.ts`.
-- Accents: `ACCENT_IDS` = indigo (default), teal, forest, amber, rose, slate; `accentThemes[id].label`; `buildPalette(mode, accent)`.
-- Helpers: `withAlpha(hex, a)`, `contrast(a, b)`. Constants: `radius {card 18, field 12, thumb, media, bar, sheet 24, pill}`, `space {xs 4 .. xxl 32}`, `TOUCH` (44), `GUTTER` (16), `BREAKPOINT_WIDE` (900), `CONTENT_MAX {reading 720, default 880, wide 1120}`, `typeScale`, `fonts` (Inter regular/medium/semibold/bold, serif `display`, `displayBold`).
-- Web gets keyboard focus rings and selection colours automatically (ThemeProvider injects them).
+## 3. Theme and tokens (`@/theme/tokens`, `@/theme/theme-provider`) - design v2 (see `docs/DESIGN.md`)
+- `useTheme()` -> `{ colors, name: 'light'|'dark', pref: 'system'|'light'|'dark', setPref, accent, setAccent }`. Default pref = light. Persisted in AsyncStorage keys `turnin.theme_pref`, `turnin.accent`; the server profile (`theme_pref`, `accent_theme`) overrides after sign-in (ProfileProvider). A stored old accent id (`indigo`, ...) is ignored and falls back to blue.
+- `colors`: `bg surface surface2 border text text2 muted accent onAccent accentInk accentSoft ok warn danger onDanger scrim` and `colors.status.{draft,submitted,late,graded,missing,returned,excused}`. Light: white page, `surface2 #F1F3F4` for fields/chips. `accent` is a FILL (text on it = `onAccent`); `accentInk` is accent as text/icon on `bg`/`surface`; `accentSoft` is the tint for selected rows/pills. All text/accent pairs are contrast-tested (>= 4.5:1) in `src/lib/__tests__/tokens.test.ts`. (`warn`/`status.late` are `#B06000` rather than spec `#E37400` so orange text passes 4.5:1.)
+- Accents: `ACCENT_IDS` = blue (default), green, purple, teal, orange, pink, mono; `accentThemes[id].label`; `buildPalette(mode, accent)`; `DEFAULT_ACCENT`.
+- **Course colours**: `courseColors[mode][id]` = `{ id, solid, soft, ink, onSolid }` for ids blue green red amber purple teal orange pink. `solid` = dot/banner/avatar fill, `soft` = pale tint, `ink` = text/icon colour on the page, `onSolid` = text colour ON `solid` (white, or dark ink on amber/teal/orange). `courseColor(key, mode)` accepts a colour id, a hex (snaps to the nearest, so `CoursesRow.color` works), a number (palette index) or any string such as a course id (stable hash); `useCourseColor(key)` (theme-provider) does the same for the current mode.
+- Helpers: `withAlpha(hex, a)`, `contrast(a, b)`. Constants: `radius {card 16, feature 16, field 12, thumb, media, bar, sheet 16, pill}`, `space {xs 4 .. xxl 32}`, `TOUCH` (44), `GUTTER` (16 narrow), `GUTTER_WIDE` (24), `SECTION_GAP` (24), `BREAKPOINT_WIDE` (900), `CONTENT_MAX {narrow 720, reading 720, default 1200, wide 1200}`, `typeScale {caption 12, meta 13, body 15, rowTitle 17, section 17, sheetTitle 20, screenTitle 28, hero 40}`, `fonts` (Inter only: regular/medium/semibold/bold; `display`/`displayBold` are aliases of Inter 700, there is no serif).
+- Web gets keyboard focus rings, thin scrollbars and selection colours automatically (ThemeProvider injects them).
 
 ## 4. Primitives (`@/components/ui`, barrel in `index.ts`)
-**Text** (`text.tsx`): `<Text variant="body|meta|caption|rowTitle|section|screenTitle|hero" size weight="regular|medium|semibold|bold" color="text|text2|muted|accentInk|onAccent|danger|ok|warn|status.late..." serif lineHeight align />`. `section`/`screenTitle`/`hero` use the serif face. `<Tag>` = small uppercase label.
+**Text** (`text.tsx`): `<Text variant="body|meta|caption|rowTitle|section|sheetTitle|screenTitle|hero" size weight="regular|medium|semibold|bold" color="text|text2|muted|accentInk|onAccent|danger|ok|warn|status.late..." lineHeight align />`. All Inter; `serif` prop is a deprecated no-op. `section` = 17/700, `screenTitle` = 28/700. `<Tag>` = tiny 12/600 muted label (no uppercase).
 
-**Button** (`primitives.tsx`): `{ label, onPress, variant: 'primary'|'secondary'|'ghost'|'danger', icon, loading, disabled, compact, full }` (44 px min, spring press, web hover). `IconButton { icon, label (required), onPress, badge?: number|boolean }`. `Chip { label, selected, onPress, icon }`, `Card { bleed, onPress }` (flat), `Switch { value, onValueChange, accessibilityLabel }`, `Badge { label, tone: neutral|accent|ok|warn|danger, icon }`, `Divider`, `Note`, `tick()` (haptic).
+**Button** (`primitives.tsx`): `{ label, onPress, variant: 'primary'|'secondary'|'ghost'|'danger', icon, loading, disabled, compact, full }` (pill, 44 px min, spring press, web hover; `secondary` = accent-tinted pill). `IconButton { icon, label (required), onPress, badge?: number|boolean }`. `Chip { label, selected, onPress, icon }` (pill, selected = accent tint + accentInk text), `Card { variant: 'flat'|'feature', bleed, onPress }` (**flat = no fill, no border, no padding**, just a grouping view; `feature` = the single filled surface2 block per screen, 16 radius/padding; `bleed` = edge to edge), `Switch`, `Badge { label, tone, icon }`, `Divider { inset }`, `Note`, `tick()` (haptic), `HAIRLINE`, `PadContext` (current screen side padding; set by ScreenScaffold).
 
 **Layout** (`layout.tsx`):
 - `useBreakpoint()` -> `{ width, height, name: 'narrow'|'wide', isWide, isNarrow }` (narrow < 900, wide >= 900; pure `breakpointFor(width)` in `@/lib/layout`).
-- `ScreenScaffold { title, subtitle, back, onBack, right, tabRoot, children, scroll=true, refreshing, onRefresh, footer, width: 'reading'|'default'|'wide'|'full', gap, contentStyle, bare }` is THE root of every screen: background, safe areas, app bar, centred max-width on wide screens, pull-to-refresh, keyboard avoidance, sticky `footer` (put the Submit button there). Use `tabRoot` on the 5 tab screens (adds the notifications bell on narrow layouts) and `back` on detail screens. Pass `scroll={false}` when the child is a `FlatList`.
-- `AppBar`, `Section { title, action: {label,onPress}, card=true, footer }` (children on one flat rounded surface with hairlines; `card={false}` for free content), `Row { title, secondary, icon | avatar:{name,code} | leading, trailing, value, onPress, chevron, danger, disabled, selected }`.
+- `ScreenScaffold { title, subtitle, back, onBack, right, tabRoot, children, scroll=true, refreshing, onRefresh, footer, width: 'wide'|'narrow'|'full', gap=24, contentStyle, bare }` is THE root of every screen: white page, safe areas, `ScreenHeader`, content filling the width beside the sidebar up to 1200 px (`wide`, default), ~720 px for forms/reading (`narrow`), unlimited for editors/two-pane work areas (`full`). Old values `reading` (= narrow) and `default` still work. Also: pull-to-refresh, keyboard avoidance, sticky `footer` (put the Submit button there; this is the allowed second surface). Use `tabRoot` on the 5 tab screens and `back` on detail screens. `right` = ONE action (`IconButton` or compact `Button`). Pass `scroll={false}` when the child is a `FlatList`. Side padding is 16 narrow / 24 wide and is exposed through `PadContext`.
+- `ScreenHeader` (alias `AppBar`) `{ title, subtitle, back, onBack, right }`: 28/700 left aligned (22 on narrow detail screens).
+- `SectionHeader { title, action: {label,onPress}, count }` (17/700 + text action), `ListGroup { bleed=true }` (rows edge to edge with inset hairline dividers; no fill/radius), `Section { title, action, count, card=true, footer }` = `SectionHeader` + `ListGroup` (use `card={false}` for free-form content, gap 12). There is no card surface any more despite the prop name.
+- `Row { title, secondary, icon | avatar:{name,code} | color | leading, trailing, value, onPress, chevron, danger, disabled, selected }`: leading mark, title, ONE secondary line, ONE trailing item. `color` (course id / colour id / hex / index) turns the icon mark into a solid course-colour disc, or renders a `CourseTile` (coloured letter) when there is no icon.
+- `Tabs { tabs: [{key,label,count?}], value, onChange }` (`tabs.tsx`): plain underlined text tabs, scrolls sideways.
+- `CourseBanner { title, code, term, color, right, children, compact }`, `CourseDot { color, size }`, `CourseTile { color, label, size }` (`course.tsx`): the Classroom-style coloured band (bleeds on narrow, rounded on wide) and the colour marks.
 ```tsx
-<ScreenScaffold title="Courses" tabRoot onRefresh={q.refetch} refreshing={q.isRefetching}>
+<ScreenScaffold title="Courses" tabRoot right={<IconButton icon={Plus} label="Join course" onPress={join} />} onRefresh={q.refetch} refreshing={q.isRefetching}>
   <Section title="This term">
-    {courses.map(c => <Row key={c.id} title={c.title} secondary={`${c.code} · ${c.owner_name}`} icon={BookOpen}
-        trailing={<StatusPill status="submitted" compact />} onPress={() => router.push({ pathname: '/course/[id]', params: { id: c.id } })} />)}
+    {courses.map(c => <Row key={c.id} title={c.title} secondary={`${c.code} · ${c.owner_name}`} color={c.color}
+        onPress={() => router.push({ pathname: '/course/[id]', params: { id: c.id } })} />)}
   </Section>
 </ScreenScaffold>
+// course page: <CourseBanner title code term color /> then <Tabs .../> then sections
 ```
-Wide screens: lay out two columns yourself with `isWide` (`flexDirection: isWide ? 'row' : 'column'`), keep `width="default"`/`"wide"` on the scaffold.
+Wide screens: use two panes yourself with `isWide` (`flexDirection: isWide ? 'row' : 'column'`, left list `width: 360`, right detail `flex: 1`) and `width="wide"`/`"full"`.
+
+**Migration rule: no card inside card.** Replace `<View style={{backgroundColor: colors.surface, borderRadius: radius.card, padding}}>` blocks with `Section`/`ListGroup`/`Row`, or plain content on the page under a `SectionHeader`. `colors.surface` equals the page background in light mode, so such boxes are invisible there anyway; use `Card variant="feature"` (surface2) only for the one highlighted block per screen.
 
 **Feedback** (`feedback.tsx`): `EmptyState { title, message, icon, action, compact }`, `ErrorState { error | message, onRetry }`, `Loading`, `Skeleton { width, height, round }`, `SkeletonRows { count }`, and `QueryBoundary { q: useQueryResult, isEmpty, empty, skeleton, children(data) }` which renders loading -> skeleton, error -> ErrorState with retry, empty -> your EmptyState, else your content.
 
@@ -87,11 +95,11 @@ Wide screens: lay out two columns yourself with `isWide` (`flexDirection: isWide
 
 **Overlays**: `Sheet { visible, onClose, title }` + `SheetAction { label, icon, subtitle, selected, danger, onPress }` (bottom sheet; centred 560 px panel on wide; Escape closes). `confirm(title, message, { confirmLabel, destructive })` -> `Promise<boolean>`; `showAlert(title, message, buttons)` (themed `Alert.alert`). Dialogs close on Escape; Enter confirms non-destructive ones. `useToast()` (provider) -> `{ show(msg, tone?), success(msg), error(msg) }`.
 
-**Display**: `Avatar { name, code, size }` (code = `db:<style>:<seed>` or null -> initials), `StatusPill { status: MyStatus, label?, compact }` (colour + icon + label), `ProgressRing { progress 0..1, size, color, children }`, `CountdownLabel { iso, prefix }` (live "Due in 3h" / "Overdue by 2d", coloured), `Markdownish { text }` (bold/italic/code/lists/headings/links; never HTML).
+**Display**: `Avatar { name, code, size, color? }` (`color` = course colour for initials-on-colour; code = `db:<style>:<seed>` or null -> initials), `StatusPill { status: MyStatus, label?, compact }` (colour + icon + label), `ProgressRing { progress 0..1, size, color, children }`, `CountdownLabel { iso, prefix }` (live "Due in 3h" / "Overdue by 2d", coloured), `Markdownish { text }` (bold/italic/code/lists/headings/links; never HTML).
 
 **Motion** (`motion.tsx`): `APressable` + `useSquish(depth)`, `useBump(trigger)`, `FadeRise { index }`, `useHover()`, `isHovered(state)`, `useReducedMotion()`, `USE_NATIVE_DRIVER` (false on web). All kits skip animation when the OS asks for reduced motion. Always pass `useNativeDriver: USE_NATIVE_DRIVER` in your own `Animated` calls.
 
-**Feature components**: `AvatarPickerSheet { visible, onClose, current, name, onPick(code|null) }`, `EditProfileSheet`, `Logo`, `AuthHero`, `NotificationBell`, tour (section 8).
+**Shell** (`components/shell`): `Sidebar` (wide: logo, bell, nav with accent-tint pill for the active item, course list with `CourseDot`s, profile menu at the bottom) and `makeTabBar(role)` (narrow bottom tabs, active = accent-tint pill). **Feature components**: `AvatarPickerSheet { visible, onClose, current, name, onPick(code|null) }`, `EditProfileSheet`, `Logo`, `AuthHero`, `NotificationBell`, tour (section 8).
 
 Accessibility checklist for new components: `accessibilityRole` + `accessibilityLabel` on every Pressable, 44 px targets (`TOUCH`), state conveyed by icon/text not colour alone, `accessibilityState` for selected/disabled/busy, errors in `Field` (role alert).
 

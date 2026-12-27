@@ -5,13 +5,14 @@ import { View } from 'react-native';
 
 import { confirm } from '@/components/ui/dialog';
 import { EmptyState, ErrorState, QueryBoundary, Skeleton, SkeletonRows } from '@/components/ui/feedback';
+import { CourseBanner } from '@/components/ui/course';
 import { Row, ScreenScaffold, Section } from '@/components/ui/layout';
+import { Tabs } from '@/components/ui/tabs';
 import { IconButton } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { StudentAssignmentRow } from '@/features/coursework/AssignmentRowItem';
 import { CourseDoubtsTab } from '@/features/coursework/CourseDoubtsTab';
-import { PostCard } from '@/features/coursework/PostCard';
-import { TabStrip } from '@/features/coursework/TabStrip';
+import { PostList } from '@/features/coursework/PostCard';
 import { groupDue } from '@/lib/agenda';
 import { useAssignments } from '@/lib/api/assignments';
 import { useCourseFull, useLeaveCourse, useMembers, usePosts } from '@/lib/api/posts';
@@ -64,29 +65,30 @@ export function StudentCourseScreen() {
     void members.refetch();
   };
   return (
-    <ScreenScaffold title={c.title} subtitle={`${c.code}${c.term ? ` · ${c.term}` : ''} · ${c.owner_name}`} back onRefresh={refresh} refreshing={posts.isRefetching || assignments.isRefetching} right={<IconButton icon={LogOut} label="Leave course" onPress={doLeave} />}>
-      <TabStrip<Tab>
-        tabs={[
-          { value: 'stream', label: 'Stream' },
-          { value: 'assignments', label: 'Assignments', count: assignments.data?.length },
-          { value: 'doubts', label: 'Doubts' },
-          { value: 'members', label: 'People' },
-        ]}
-        value={tab}
-        onChange={setTab}
-      />
+    <ScreenScaffold title={c.code} back onRefresh={refresh} refreshing={posts.isRefetching || assignments.isRefetching} right={<IconButton icon={LogOut} label="Leave course" onPress={doLeave} />}>
+      <View style={{ gap: 8 }}>
+        <CourseBanner title={c.title} term={[c.term, c.owner_name].filter(Boolean).join('  ·  ')} color={c.color ?? c.id} />
+        <Tabs<Tab>
+          tabs={[
+            { key: 'stream', label: 'Stream' },
+            { key: 'assignments', label: 'Assignments', count: assignments.data?.length },
+            { key: 'doubts', label: 'Doubts' },
+            { key: 'members', label: 'People' },
+          ]}
+          value={tab}
+          onChange={setTab}
+        />
+      </View>
       {tab === 'stream' ? (
         <QueryBoundary q={posts} skeleton={<SkeletonRows />} isEmpty={(d) => d.length === 0} empty={<EmptyState icon={Megaphone} title="Nothing posted yet" message="Announcements, notes and the class schedule from your professor appear here." />}>
           {(rows) => (
-            <View style={{ gap: 12 }}>
+            <View style={{ gap: 8 }}>
               {c.description ? (
-                <Text variant="meta" color="muted">
+                <Text variant="body" color="text2">
                   {c.description}
                 </Text>
               ) : null}
-              {rows.map((p) => (
-                <PostCard key={p.id} post={p} />
-              ))}
+              <PostList posts={rows} />
             </View>
           )}
         </QueryBoundary>
@@ -94,11 +96,11 @@ export function StudentCourseScreen() {
       {tab === 'assignments' ? (
         <QueryBoundary q={assignments} skeleton={<SkeletonRows />} isEmpty={(d) => d.length === 0} empty={<EmptyState title="No assignments yet" message="When your professor publishes one, it shows up here and in your agenda." />}>
           {(rows) => (
-            <View style={{ gap: 16 }}>
+            <View style={{ gap: 24 }}>
               {groupDue(rows, (a) => a.due_at).map((g) => (
-                <Section key={g.bucket} title={g.label}>
+                <Section key={g.bucket} title={g.label} count={g.items.length}>
                   {g.items.map((a) => (
-                    <StudentAssignmentRow key={a.id} a={a} showCourse={false} color={c.color} />
+                    <StudentAssignmentRow key={a.id} a={a} showCourse={false} color={c.color ?? c.id} />
                   ))}
                 </Section>
               ))}

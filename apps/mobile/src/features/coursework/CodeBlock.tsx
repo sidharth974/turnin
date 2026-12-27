@@ -7,7 +7,7 @@ import { radius } from '@/theme/tokens';
 export const MONO = Platform.select({ ios: 'Menlo', android: 'monospace', default: 'ui-monospace, SFMono-Regular, Menlo, monospace' });
 
 /** Read-only monospace viewer with line numbers and horizontal scroll (code, stdin, expected output). */
-export function CodeBlock({ code, title, maxHeight = 360, numbers = true }: { code: string; title?: string; maxHeight?: number; numbers?: boolean }) {
+export function CodeBlock({ code, title, maxHeight, numbers = true }: { code: string; title?: string; maxHeight?: number; numbers?: boolean }) {
   const { colors } = useTheme();
   const lines = (code || '').replace(/\r\n/g, '\n').split('\n');
   const w = String(lines.length).length;

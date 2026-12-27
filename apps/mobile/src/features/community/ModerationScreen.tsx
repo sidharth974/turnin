@@ -6,7 +6,7 @@ import { View } from 'react-native';
 import { EmptyState, ErrorState, SkeletonRows } from '@/components/ui/feedback';
 import { Segmented } from '@/components/ui/forms';
 import { Row, ScreenScaffold, Section } from '@/components/ui/layout';
-import { Badge, Card } from '@/components/ui/primitives';
+import { Badge } from '@/components/ui/primitives';
 import { Sheet, SheetAction } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { ModLogList, ReasonSheet, RoleBadge, TransparencyNote } from '@/features/community/CommunityParts';
@@ -60,14 +60,14 @@ export function ModerationScreen() {
 
   if (g.isLoading) {
     return (
-      <ScreenScaffold title="Moderation" back width="reading">
+      <ScreenScaffold title="Moderation" back width="narrow">
         <SkeletonRows count={3} />
       </ScreenScaffold>
     );
   }
   if (!g.data || !mod) {
     return (
-      <ScreenScaffold title="Moderation" back width="reading">
+      <ScreenScaffold title="Moderation" back width="narrow">
         <EmptyState icon={EyeOff} title="Moderators only" message="Only the owner and moderators of this group can open the console." />
       </ScreenScaffold>
     );
@@ -115,17 +115,15 @@ export function ModerationScreen() {
   } else body = <ModLogList entries={log.data ?? []} />;
 
   return (
-    <ScreenScaffold title="Moderation" subtitle={g.data.name} back width="reading" onRefresh={refresh} refreshing={reports.isRefetching && !reports.isLoading}>
+    <ScreenScaffold title="Moderation" subtitle={g.data.name} back width="narrow" onRefresh={refresh} refreshing={reports.isRefetching && !reports.isLoading}>
       <TransparencyNote compact />
       <Segmented value={tab} onChange={setTab} accessibilityLabel="Console" options={[{ value: 'reports', label: `Reports${reports.data ? ` (${reports.data.filter((r) => r.status === 'open').length})` : ''}` }, { value: 'members', label: 'Members' }, { value: 'log', label: 'Public log' }]} />
       {tab === 'reports' ? <Segmented value={scope} onChange={setScope} accessibilityLabel="Reports" options={[{ value: 'open', label: 'Open' }, { value: 'done', label: 'Handled' }]} /> : null}
       {body}
       {tab === 'reports' ? (
-        <Card>
-          <Text variant="caption" color="muted">
-            {plural((reports.data ?? []).length, 'report')} in total. Each action asks for a reason that every member can read in the log.
-          </Text>
-        </Card>
+        <Text variant="caption" color="muted">
+          {plural((reports.data ?? []).length, 'report')} in total. Each action asks for a reason that every member can read in the log.
+        </Text>
       ) : null}
       <Sheet visible={!!picked && !action} onClose={() => setPicked(null)} title="Handle this report">
         {picked ? (

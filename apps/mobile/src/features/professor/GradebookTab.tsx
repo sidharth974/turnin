@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { ScrollView, View } from 'react-native';
 
 import { EmptyState, QueryBoundary, SkeletonRows } from '@/components/ui/feedback';
-import { Button } from '@/components/ui/primitives';
+import { Button, HAIRLINE } from '@/components/ui/primitives';
 import { Text } from '@/components/ui/text';
 import { useAssignments } from '@/lib/api/assignments';
 import { useGradeBook } from '@/lib/api/grading';
@@ -12,7 +12,6 @@ import { formatScore } from '@/lib/format';
 import { saveTextFile } from '@/lib/share';
 import { useToast } from '@/providers/toast-provider';
 import { useTheme } from '@/theme/theme-provider';
-import { radius } from '@/theme/tokens';
 
 /** Students x assignments matrix with CSV export (download on web, share sheet on native). */
 export function GradebookTab({ courseId, code }: { courseId: string; code: string }) {
@@ -29,15 +28,17 @@ export function GradebookTab({ courseId, code }: { courseId: string; code: strin
   };
   const W = 96;
   return (
-    <View style={{ gap: 12 }}>
+    <View style={{ gap: 16 }}>
       <QueryBoundary q={book} skeleton={<SkeletonRows />} isEmpty={() => cols.length === 0 || students.length === 0} empty={<EmptyState title="No grades yet" message="Once assignments are published and students are in, the gradebook fills in here." />}>
         {() => (
           <>
-            <Button label="Export CSV" icon={Download} variant="secondary" onPress={exportCsv} />
-            <View style={{ backgroundColor: colors.surface, borderRadius: radius.card, overflow: 'hidden' }}>
+            <View style={{ alignItems: 'flex-start' }}>
+              <Button label="Export CSV" icon={Download} variant="secondary" compact onPress={exportCsv} />
+            </View>
+            <View style={{ borderTopWidth: HAIRLINE, borderTopColor: colors.border }}>
               <ScrollView horizontal showsHorizontalScrollIndicator>
                 <View>
-                  <View style={{ flexDirection: 'row', backgroundColor: colors.surface2 }}>
+                  <View style={{ flexDirection: 'row', borderBottomWidth: HAIRLINE, borderBottomColor: colors.border }}>
                     <Text size={12} weight="semibold" color="muted" style={{ width: 180, padding: 10 }}>
                       Student
                     </Text>
@@ -51,7 +52,7 @@ export function GradebookTab({ courseId, code }: { courseId: string; code: strin
                     </Text>
                   </View>
                   {students.map((s) => (
-                    <View key={s.id} style={{ flexDirection: 'row', alignItems: 'center', borderTopWidth: 1, borderTopColor: colors.border }}>
+                    <View key={s.id} style={{ flexDirection: 'row', alignItems: 'center', borderBottomWidth: HAIRLINE, borderBottomColor: colors.border }}>
                       <View style={{ width: 180, padding: 10 }}>
                         <Text size={13.5} weight="medium" numberOfLines={1}>
                           {s.name}

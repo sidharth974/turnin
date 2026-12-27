@@ -3,7 +3,7 @@ import { Pressable, View } from 'react-native';
 
 import { EmptyState, SkeletonRows } from '@/components/ui/feedback';
 import { TextField } from '@/components/ui/forms';
-import { Button } from '@/components/ui/primitives';
+import { Button, HAIRLINE } from '@/components/ui/primitives';
 import { ProgressRing } from '@/components/ui/progress-ring';
 import { Text } from '@/components/ui/text';
 import { SaveIndicator } from '@/features/student/SaveIndicator';
@@ -22,7 +22,7 @@ export function QuizPanel({ questions, loading, error, onRetry, draft, editable 
   if (questions.length === 0) return <EmptyState title="No questions yet" message="Your professor has not added questions to this quiz." />;
   const done = answeredCount(questions, draft.quiz as Record<string, QuizAnswer>);
   return (
-    <View style={{ gap: 14 }}>
+    <View style={{ gap: 20 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
         <ProgressRing progress={done / questions.length} size={52} stroke={6} label="Questions answered">
           <Text size={13} weight="bold">
@@ -39,7 +39,7 @@ export function QuizPanel({ questions, loading, error, onRetry, draft, editable 
       {questions.map((q, i) => {
         const a = draft.quiz[q.id] as QuizAnswer;
         return (
-          <View key={q.id} style={{ backgroundColor: colors.surface, borderRadius: radius.card, padding: 16, gap: 10 }} accessibilityLabel={`Question ${i + 1} of ${questions.length}`}>
+          <View key={q.id} style={{ gap: 10, paddingTop: i > 0 ? 8 : 0, borderTopWidth: i > 0 ? HAIRLINE : 0, borderTopColor: colors.border }} accessibilityLabel={`Question ${i + 1} of ${questions.length}`}>
             <View style={{ flexDirection: 'row', gap: 8 }}>
               <Text size={15.5} weight="semibold" style={{ flex: 1 }}>
                 {i + 1}. {q.prompt}
