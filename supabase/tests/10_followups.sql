@@ -1,0 +1,83 @@
+-- Follow-ups: mark_answer, mod_log targets, banned member listing, regrade windows
+begin;
+select tt.world();
+do $$
+declare ca uuid := tt.id('courseA'); a uuid; d uuid; r1 uuid; r2 uuid; g uuid; p1 uuid; q uuid; s uuid; rr uuid;
+begin
+  a := tt.mk_assignment('written', '7 days');
+  perform tt.as_user(tt.id('s1'));
+  d := turnin.ask_doubt(ca, a, null, 'Which formula applies?', 'details here');
+  perform tt.as_user(tt.id('s2'));
+  r1 := turnin.reply_doubt(d, 'maybe the first one');
+  perform tt.throws(format($q$select turnin.mark_answer(%L)$q$, r1), 'forbidden', 'students cannot mark answers');
+  perform tt.as_user(tt.id('prof2'));
+  perform tt.throws(format($q$select turnin.mark_answer(%L)$q$, r1), 'not_found', 'other course professor cannot see it');
+  perform tt.as_user(tt.id('ta'));
+  perform turnin.mark_answer(r1);
+  perform tt.eq((select is_answer from turnin.v_doubt_replies where id = r1), true, 'reply marked');
+  perform tt.eq((select status from turnin.v_doubts where id = d), 'answered', 'doubt answered');
+  perform tt.ok((select answered_at from turnin.v_doubts where id = d) is not null, 'answered_at set');
+  perform tt.as_user(tt.id('prof1'));
+  r2 := turnin.reply_doubt(d, 'second explanation', true);
+  perform turnin.mark_answer(r1, false);
+  perform tt.eq((select status from turnin.v_doubts where id = d), 'answered', 'still answered while another answer remains');
+  perform turnin.mark_answer(r2, false);
+  perform tt.eq((select status from turnin.v_doubts where id = d), 'open', 'back to open when no answer remains');
+  perform tt.ok((select answered_at from turnin.v_doubts where id = d) is null, 'answered_at cleared');
+  perform turnin.mark_answer(r2);
+  perform tt.as_user(tt.id('s1'));
+  perform tt.ok(tt.n(format('select * from turnin.v_notifications where kind = ''doubt_answered''')) >= 1, 'asker notified');
+  perform tt.ok(tt.sus('select count(*)::text from turnin.audit_log where action like ''doubt_answer_%''')::int >= 4, 'audit rows written');
+
+  -- community
+  perform tt.as_user(tt.id('s1'));
+  g := turnin.create_group('Follow Club', null, '', '', 'public');
+  perform tt.as_user(tt.id('s2'));
+  perform turnin.join_group(g);
+  p1 := turnin.create_group_post(g, 'spam post', 'buy now');
+  perform tt.as_user(tt.id('s1'));
+  perform turnin.report_content('post', p1, 'this is spam');
+  perform turnin.moderate((select id from turnin.v_reports where ref_id = p1), 'remove', 'Spam advertisement');
+  perform tt.eq((select target_ref from turnin.v_mod_log where group_id = g and action = 'remove'), p1, 'target_ref is the post');
+  perform tt.eq((select target_kind from turnin.v_mod_log where group_id = g and action = 'remove'), 'post', 'target_kind');
+  perform tt.eq((select target_user_id from turnin.v_mod_log where group_id = g and action = 'remove'), tt.id('s2'), 'target_user_id');
+  perform turnin.moderate_member(g, tt.id('s2'), 'ban', 'Repeated spam posting');
+  perform tt.eq((select is_banned from turnin.v_group_members where group_id = g and user_id = tt.id('s2')), true, 'moderator sees banned row');
+  perform tt.eq((select banned_reason from turnin.v_group_members where group_id = g and user_id = tt.id('s2')), 'Repeated spam posting', 'ban reason shown to moderators');
+  perform tt.as_user(tt.id('s3'));
+  perform turnin.join_group(g);
+  perform tt.eq(tt.n(format('select * from turnin.v_group_members where group_id = %L and is_banned', g)), 0::bigint, 'ordinary members never see banned rows');
+  perform tt.as_user(tt.id('s2'));
+  perform tt.eq(tt.n(format('select * from turnin.v_group_members where group_id = %L and is_banned', g)), 0::bigint, 'the banned user cannot list bans either');
+  perform tt.as_user(tt.id('s1'));
+  perform turnin.moderate_member(g, tt.id('s2'), 'unban', 'Appeal accepted');
+  perform tt.eq(tt.n(format('select * from turnin.v_group_members where group_id = %L and is_banned', g)), 0::bigint, 'unbanned row disappears');
+
+  -- regrade windows
+  q := tt.mk_assignment('written', '7 days');
+  perform tt.as_user(tt.id('s1')); perform turnin.save_draft(q, 'work'); perform turnin.submit(q);
+  perform tt.as_user(tt.id('prof1'));
+  s := (select id from turnin.v_submissions where assignment_id = q and student_id = tt.id('s1'));
+  perform turnin.grade_submission(s, 50, 'ok', null, false);
+  perform tt.as_user(tt.id('s1'));
+  perform tt.eq(tt.n('select * from turnin.v_regrade_windows'), 0::bigint, 'nothing before grades are published');
+  perform tt.as_user(tt.id('prof1'));
+  perform turnin.publish_grades(q);
+  perform tt.eq(tt.n('select * from turnin.v_regrade_windows'), 0::bigint, 'professors own no submissions');
+  perform tt.as_user(tt.id('s2'));
+  perform tt.eq(tt.n('select * from turnin.v_regrade_windows'), 0::bigint, 'other students see none');
+  perform tt.as_user(tt.id('s1'));
+  perform tt.eq((select can_request from turnin.v_regrade_windows where submission_id = s), true, 'can request');
+  perform tt.ok((select window_ends_at from turnin.v_regrade_windows where submission_id = s) > now() + interval '6 days', 'window about 7 days');
+  rr := turnin.request_regrade(s, 'question 3 was marked wrong');
+  perform tt.eq((select can_request from turnin.v_regrade_windows where submission_id = s), false, 'cannot while one is open');
+  perform tt.eq((select window_ends_at from turnin.v_regrade_windows where submission_id = s), (select window_ends_at from turnin.v_regrades where id = rr), 'window matches the stored request');
+  perform tt.su();
+  update turnin.submissions set grade_published_at = now() - interval '30 days' where id = s;
+  update turnin.regrade_requests set status = 'withdrawn' where id = rr;
+  perform tt.as_user(tt.id('s1'));
+  perform tt.eq((select can_request from turnin.v_regrade_windows where submission_id = s), false, 'window closed');
+  perform tt.as_anon();
+  perform tt.throws('select * from turnin.v_regrade_windows', 'permission denied', 'anon blocked');
+end $$;
+rollback;
