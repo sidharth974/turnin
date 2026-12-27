@@ -10,7 +10,7 @@ Turnin shares the Supabase project with Opinion Threads (see `CLAUDE.md`): every
 4. Settings -> API -> **Exposed schemas**: confirm `turnin` is listed (the migration appends it when the role allows). Never expose `turnin_private`.
 5. The existing `auth.users` signup trigger creates an Opinion Threads profile for every new user. Turnin does not depend on it (its own `turnin.profiles` is created at onboarding); check it still behaves for new sign-ups.
 6. Owner/admin: `scripts/set-owner.sh you@college.edu` (the owner must sign in with that verified email).
-7. Colleges: `scripts/add-institution.sh "My College" college.edu[,other.edu] [auto-approve-faculty]`. A student with an unknown email domain can still join if a professor puts their email/phone on a roster; professors need a known domain and stay `pending` until approved (Admin screen) unless auto-approve is on or their email is on the faculty allowlist.
+7. Colleges are optional. Students are genuine because a professor puts their email or phone on a class roster (they join automatically on sign-in, with any email domain). A professor on an unknown domain (independent tutor) is allowed but stays `pending` until you approve them in the Admin screen; set `professor_signup` to `open` in `turnin.app_config` to skip approval. Registered colleges (`scripts/add-institution.sh "My College" college.edu [auto-approve-faculty]`) additionally give their professors automatic approval and group students by institution.
 8. Scheduler: `scripts/setup-scheduler.sh` stores `functions_url` and the cron secret (generated and shown once if you do not pass `TURNIN_CRON_SECRET`). The pg_cron job `turnin-tick` runs every minute.
 
 ## 2. Code runner (a dedicated VM)

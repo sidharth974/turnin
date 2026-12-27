@@ -20,9 +20,24 @@ begin
 
   u := tt.mkuser('nobody@nowhere.test'); perform tt.as_user(u);
   perform tt.throws($q$select turnin.complete_onboarding('student','Nobody')$q$, 'domain_not_allowed', 'student on unknown domain refused');
-  perform tt.throws($q$select turnin.complete_onboarding('professor','Nobody')$q$, 'domain_not_allowed', 'professor on unknown domain refused');
   perform tt.throws($q$select turnin.complete_onboarding('admin','Nobody')$q$, 'forbidden', 'non-owner cannot self-assign admin');
   perform tt.throws($q$select turnin.complete_onboarding('wizard','Nobody')$q$, 'invalid_input', 'bad role refused');
+  perform turnin.complete_onboarding('professor','Independent Tutor');
+  perform tt.eq((select status from turnin.v_me), 'pending', 'professor on an unknown domain is allowed but pending owner approval');
+  perform tt.eq((select institution_id is null from turnin.v_me), true, 'independent tutor has no institution');
+  -- the owner approves the tutor; the tutor runs a course with no institution and rosters a student on any email domain
+  perform tt.as_user(tt.id('owner'));
+  perform turnin.admin_decide_faculty(u, true);
+  perform tt.as_user(u);
+  perform tt.eq((select status from turnin.v_me), 'active', 'approved tutor is active');
+  declare tc uuid; su uuid;
+  begin
+    tc := turnin.create_course('TUT1', 'Private tuition', 'Spring', '', 'indigo');
+    perform turnin.roster_add(tc, 'R1', 'Tutored Kid', 'kid@gmail.test', null);
+    su := tt.mkuser('kid@gmail.test'); perform tt.as_user(su);
+    perform turnin.complete_onboarding('student', 'Tutored Kid');
+    perform tt.eq((select count(*) from turnin.v_courses where id = tc)::int, 1, 'rostered student of an independent tutor joins without any domain');
+  end;
 
   u := tt.mkuser('unverified@tt.test', null, false); perform tt.as_user(u);
   perform tt.throws($q$select turnin.complete_onboarding('student','Unverified')$q$, 'identity_not_verified', 'unverified email refused');
